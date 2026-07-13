@@ -34,7 +34,7 @@
         <label class="grid gap-2 typo-sm text-foreground">
           Email address
           <input
-            class="h-12 rounded border-2 border-border bg-field px-4 text-[15px] font-medium text-field-foreground transition-all placeholder:text-caption hover:bg-field-accent focus-visible:border-primary focus-visible:outline-none"
+            class="h-12 rounded border-2 border-border bg-field px-4 typo-md text-field-foreground transition-all placeholder:text-caption hover:bg-field-accent focus-visible:border-primary focus-visible:outline-none"
             placeholder="teammate@example.com"
             type="email"
           />
@@ -43,7 +43,7 @@
         <label class="grid gap-2 typo-sm text-foreground">
           Role
           <select
-            class="h-12 rounded border-2 border-border bg-field px-4 text-[15px] font-medium text-field-foreground transition-all hover:bg-field-accent focus-visible:border-primary focus-visible:outline-none"
+            class="h-12 rounded border-2 border-border bg-field px-4 typo-md text-field-foreground transition-all hover:bg-field-accent focus-visible:border-primary focus-visible:outline-none"
           >
             <option>Editor</option>
             <option>Viewer</option>
@@ -53,10 +53,10 @@
       </div>
 
       <div class="flex w-full flex-col-reverse items-center justify-end gap-2 sm:flex-row">
-        <Dialog.Close class="h-12 w-full bg-secondary px-[21px] text-[15px] font-semibold text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent sm:w-auto">
+        <Dialog.Close class="h-12 w-full bg-secondary px-5 typo-button text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent sm:w-auto">
           Cancel
         </Dialog.Close>
-        <Dialog.Close class="h-12 w-full bg-primary px-[21px] text-[15px] font-semibold text-primary-foreground hover:bg-primary-accent sm:w-auto">
+        <Dialog.Close class="h-12 w-full bg-primary px-5 typo-button text-primary-foreground hover:bg-primary-accent sm:w-auto">
           Send invite
         </Dialog.Close>
       </div>
@@ -97,10 +97,10 @@
               </div>
 
               <div class="flex w-full flex-col-reverse items-center justify-end gap-2 sm:flex-row">
-                <Dialog.Close class="h-12 w-full bg-secondary px-[21px] text-[15px] font-semibold text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent sm:w-auto">
+                <Dialog.Close class="h-12 w-full bg-secondary px-5 typo-button text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent sm:w-auto">
                   Back
                 </Dialog.Close>
-                <Dialog.Close class="h-12 w-full bg-primary px-[21px] text-[15px] font-semibold text-primary-foreground hover:bg-primary-accent sm:w-auto">
+                <Dialog.Close class="h-12 w-full bg-primary px-5 typo-button text-primary-foreground hover:bg-primary-accent sm:w-auto">
                   Apply
                 </Dialog.Close>
               </div>
@@ -125,7 +125,7 @@
           </Dialog.Description>
         </div>
 
-        <div class="grid gap-4 py-4">
+        <div class="grid gap-4">
           <Select.Root type="single" items={roleItems} value={selectedRole}>
             <Select.Trigger aria-label="Select a role">
               <Select.Value placeholder="Select a role" />
@@ -177,7 +177,7 @@
         </div>
 
         <div class="flex w-full flex-col-reverse items-center justify-end gap-2 sm:flex-row">
-          <Dialog.Close class="h-12 w-full bg-secondary px-[21px] text-[15px] font-semibold text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent sm:w-auto">
+          <Dialog.Close class="h-12 w-full bg-secondary px-5 typo-button text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent sm:w-auto">
             Cancel
           </Dialog.Close>
           <Button.Root>Save changes</Button.Root>

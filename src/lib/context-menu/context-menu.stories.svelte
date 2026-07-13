@@ -26,18 +26,6 @@
   ]
 </script>
 
-{#snippet Checkmark()}
-  <svg class="ml-auto size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-    <path
-      d="M13.3 4.1 6.2 11.2 2.7 7.7"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-  </svg>
-{/snippet}
-
 {#snippet ChevronRight()}
   <svg class="ml-auto size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
     <path
@@ -85,19 +73,19 @@
     <ContextMenu.Portal>
       <ContextMenu.Content class="w-56">
         <ContextMenu.Group>
-          <ContextMenu.GroupHeading>Layout</ContextMenu.GroupHeading>
-          <ContextMenu.RadioGroup value={selectedLayout}>
+          <ContextMenu.Group.Heading>Layout</ContextMenu.Group.Heading>
+          <ContextMenu.Radio.Group value={selectedLayout}>
             {#each layouts as layout (layout.value)}
-              <ContextMenu.RadioItem value={layout.value}>
+              <ContextMenu.Radio.Item value={layout.value}>
                 {#snippet children({ checked })}
                   {layout.label}
                   {#if checked}
                     {@render Dot()}
                   {/if}
                 {/snippet}
-              </ContextMenu.RadioItem>
+              </ContextMenu.Radio.Item>
             {/each}
-          </ContextMenu.RadioGroup>
+          </ContextMenu.Radio.Group>
         </ContextMenu.Group>
       </ContextMenu.Content>
     </ContextMenu.Portal>
@@ -114,19 +102,12 @@
     <ContextMenu.Portal>
       <ContextMenu.Content class="w-56">
         <ContextMenu.Group>
-          <ContextMenu.GroupHeading>Tools</ContextMenu.GroupHeading>
-          <ContextMenu.CheckboxGroup value={checkedTools}>
+          <ContextMenu.Group.Heading>Tools</ContextMenu.Group.Heading>
+          <ContextMenu.Checkbox.Group value={checkedTools}>
             {#each toolOptions as option (option.value)}
-              <ContextMenu.CheckboxItem value={option.value}>
-                {#snippet children({ checked })}
-                  {option.label}
-                  {#if checked}
-                    {@render Checkmark()}
-                  {/if}
-                {/snippet}
-              </ContextMenu.CheckboxItem>
+              <ContextMenu.Checkbox.Item value={option.value}>{option.label}</ContextMenu.Checkbox.Item>
             {/each}
-          </ContextMenu.CheckboxGroup>
+          </ContextMenu.Checkbox.Group>
         </ContextMenu.Group>
       </ContextMenu.Content>
     </ContextMenu.Portal>
@@ -146,25 +127,25 @@
         <ContextMenu.Item>Open workspace</ContextMenu.Item>
         <ContextMenu.Separator />
         <ContextMenu.Sub>
-          <ContextMenu.SubTrigger>
+          <ContextMenu.Sub.Trigger>
             Export
             {@render ChevronRight()}
-          </ContextMenu.SubTrigger>
-          <ContextMenu.SubContent sideOffset={8}>
+          </ContextMenu.Sub.Trigger>
+          <ContextMenu.Sub.Content sideOffset={8}>
             <ContextMenu.Item>PDF summary</ContextMenu.Item>
             <ContextMenu.Item>CSV milestones</ContextMenu.Item>
             <ContextMenu.Item>JSON archive</ContextMenu.Item>
-          </ContextMenu.SubContent>
+          </ContextMenu.Sub.Content>
         </ContextMenu.Sub>
         <ContextMenu.Sub>
-          <ContextMenu.SubTrigger>
+          <ContextMenu.Sub.Trigger>
             Sharing
             {@render ChevronRight()}
-          </ContextMenu.SubTrigger>
-          <ContextMenu.SubContent sideOffset={8}>
+          </ContextMenu.Sub.Trigger>
+          <ContextMenu.Sub.Content sideOffset={8}>
             <ContextMenu.Item>Copy link</ContextMenu.Item>
             <ContextMenu.Item>Manage access</ContextMenu.Item>
-          </ContextMenu.SubContent>
+          </ContextMenu.Sub.Content>
         </ContextMenu.Sub>
       </ContextMenu.Content>
     </ContextMenu.Portal>

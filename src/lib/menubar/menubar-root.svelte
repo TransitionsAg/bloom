@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "inline-flex h-12 items-center gap-1 rounded-10px inset-ring-2 inset-ring-border bg-background px-1 shadow-mini",
+    base: "inline-flex h-12 items-center gap-1 rounded-lg inset-ring-2 inset-ring-border bg-background px-1",
   })
 
   export type Props = ComponentProps<typeof Menubar.Root>

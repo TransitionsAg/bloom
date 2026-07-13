@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "flex size-9 items-center justify-center rounded typo-xs text-caption",
+    base: "grid size-10 place-items-center rounded typo-xs uppercase tracking-wide text-caption",
   })
 
   export type Props = ComponentProps<typeof DatePicker.HeadCell>

@@ -3,7 +3,7 @@
   import type { HTMLAttributes } from "svelte/elements"
 
   export const variants = cva({
-    base: "text-lg font-semibold leading-none tracking-tight text-foreground",
+    base: "typo-title text-foreground",
   })
 
   export type Props = HTMLAttributes<HTMLDivElement>

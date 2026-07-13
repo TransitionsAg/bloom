@@ -70,7 +70,7 @@
   <li>
     <NavigationMenu.Link href={item.href} class="flex w-full flex-col items-start gap-1 rounded p-3 text-left hover:bg-muted">
       <span class="typo-sm text-foreground">{item.title}</span>
-      <span class="text-sm font-medium leading-snug text-muted-foreground">{item.description}</span>
+      <span class="typo-label leading-snug text-muted-foreground">{item.description}</span>
     </NavigationMenu.Link>
   </li>
 {/snippet}
@@ -96,7 +96,7 @@
                   >B</span>
                   <span class="grid gap-1">
                     <span class="text-lg font-extrabold text-foreground">Bloom platform</span>
-                    <span class="text-sm font-medium leading-snug text-muted-foreground">
+                    <span class="typo-label leading-snug text-muted-foreground">
                       Coordinate regenerative transition work from first assessment to verified outcomes.
                     </span>
                   </span>

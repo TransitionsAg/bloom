@@ -1,0 +1,39 @@
+import{i as e}from"./preload-helper-xPQekRTU.js";import{$t as t,Et as n,Gt as r,J as i,M as a,Mt as o,Pt as s,Qt as c,U as l,V as u,ct as d,f,ft as p,it as m,jt as h,ln as g,lt as _,mn as v,ot as y,st as b,un as x,vn as S,yt as C}from"./iframe-BFeAFGjO.js";import{R as w,an as T,it as E,n as D,on as O,r as k,t as A}from"./create-runtime-stories-CeLcMLNt.js";function j(e,a){t(a,!0);var d=W(),f=o(d);F(f,{name:`Default`,asChild:!0,children:(e,t)=>{var n=b();u(o(n),()=>w.Root,(e,t)=>{t(e,{value:`focused`,name:`planning-mode`,class:`max-w-lg rounded-lg border-2 border-border bg-surface p-6`,children:(e,t)=>{var n=b();l(o(n),17,()=>N,e=>e.value,(e,t)=>{M(e,()=>`radio-${C(t).value}`,()=>C(t).label,()=>C(t).description,()=>C(t).value)}),y(e,n)},$$slots:{default:!0}})}),y(e,n)},$$slots:{default:!0},parameters:{__svelteCsf:{rawCode:`<RadioGroup.Root value="focused" name="planning-mode" class="max-w-lg rounded-lg border-2 border-border bg-surface p-6">
+  {#each options as item (item.value)}
+    {@render option(\`radio-\${item.value}\`, item.label, item.description, item.value)}
+  {/each}
+</RadioGroup.Root>`}}});var _=s(f,2);F(_,{name:`Horizontal`,asChild:!0,children:(e,t)=>{var i=b();u(o(i),()=>w.Root,(e,t)=>{t(e,{value:`standard`,orientation:`horizontal`,class:`max-w-2xl rounded-lg border-2 border-border bg-surface p-6`,children:(e,t)=>{var i=b();l(o(i),17,()=>N,e=>e.value,(e,t)=>{var i=R(),a=h(i);{let e=r(()=>`horizontal-${C(t).value}`);u(a,()=>w.Item,(n,r)=>{r(n,{get id(){return C(e)},get value(){return C(t).value}})})}var o=s(a,2);{let e=r(()=>`horizontal-${C(t).value}`);u(o,()=>E.Root,(r,i)=>{i(r,{get for(){return C(e)},class:`typo-sm text-foreground`,children:(e,r)=>{g();var i=p();n(()=>m(i,C(t).label)),y(e,i)},$$slots:{default:!0}})})}x(i),y(e,i)}),y(e,i)},$$slots:{default:!0}})}),y(e,i)},$$slots:{default:!0},parameters:{__svelteCsf:{rawCode:`<RadioGroup.Root value="standard" orientation="horizontal" class="max-w-2xl rounded-lg border-2 border-border bg-surface p-6">
+  {#each options as item (item.value)}
+    <div class="flex items-center gap-3">
+      <RadioGroup.Item id={\`horizontal-\${item.value}\`} value={item.value} />
+      <Label.Root for={\`horizontal-\${item.value}\`} class="typo-sm text-foreground">
+        {item.label}
+      </Label.Root>
+    </div>
+  {/each}
+</RadioGroup.Root>`}}});var v=s(_,2);F(v,{name:`Disabled And Readonly`,asChild:!0,children:(e,t)=>{var n=V(),r=h(n);u(r,()=>w.Root,(e,t)=>{t(e,{value:`focused`,disabled:!0,class:`rounded-lg border-2 border-border bg-surface p-6`,children:(e,t)=>{var n=z(),r=o(n);M(r,()=>`radio-disabled-standard`,()=>`Standard`,()=>`The whole group is disabled.`,()=>`standard`),M(s(r,2),()=>`radio-disabled-focused`,()=>`Focused`,()=>`The current selection is visible but locked.`,()=>`focused`),y(e,n)},$$slots:{default:!0}})}),u(s(r,2),()=>w.Root,(e,t)=>{t(e,{value:`guided`,readonly:!0,class:`rounded-lg border-2 border-border bg-surface p-6`,children:(e,t)=>{var n=B(),r=o(n);M(r,()=>`radio-readonly-focused`,()=>`Focused`,()=>`Focusable, but value changes are prevented.`,()=>`focused`),M(s(r,2),()=>`radio-readonly-guided`,()=>`Guided`,()=>`Readonly state is inherited from the root.`,()=>`guided`),y(e,n)},$$slots:{default:!0}})}),x(n),y(e,n)},$$slots:{default:!0},parameters:{__svelteCsf:{rawCode:`<div class="grid max-w-lg gap-4">
+  <RadioGroup.Root value="focused" disabled class="rounded-lg border-2 border-border bg-surface p-6">
+    {@render option("radio-disabled-standard", "Standard", "The whole group is disabled.", "standard")}
+    {@render option("radio-disabled-focused", "Focused", "The current selection is visible but locked.", "focused")}
+  </RadioGroup.Root>
+
+  <RadioGroup.Root value="guided" readonly class="rounded-lg border-2 border-border bg-surface p-6">
+    {@render option("radio-readonly-focused", "Focused", "Focusable, but value changes are prevented.", "focused")}
+    {@render option("radio-readonly-guided", "Guided", "Readonly state is inherited from the root.", "guided")}
+  </RadioGroup.Root>
+</div>`}}}),F(s(v,2),{name:`Custom Indicator`,asChild:!0,children:(e,t)=>{var n=b();u(o(n),()=>w.Root,(e,t)=>{t(e,{value:`signal`,class:`max-w-lg rounded-lg border-2 border-border bg-surface p-6`,children:(e,t)=>{var n=U(),r=h(n);{let e=(e,t)=>{let n=()=>t?.().checked;var r=b(),a=o(r),s=e=>{y(e,H())};i(a,e=>{n()&&e(s)}),y(e,r)};u(r,()=>w.Item,(t,n)=>{n(t,{id:`radio-custom`,value:`signal`,class:`size-6`,children:e,$$slots:{default:!0}})})}u(s(r,2),()=>E.Root,(e,t)=>{t(e,{for:`radio-custom`,class:`typo-sm text-foreground`,children:(e,t)=>{g(),y(e,p(`Use a custom inline SVG indicator`))},$$slots:{default:!0}})}),x(n),y(e,n)},$$slots:{default:!0}})}),y(e,n)},$$slots:{default:!0},parameters:{__svelteCsf:{rawCode:`<RadioGroup.Root value="signal" class="max-w-lg rounded-lg border-2 border-border bg-surface p-6">
+  <div class="flex items-center gap-3">
+    <RadioGroup.Item id="radio-custom" value="signal" class="size-6">
+      {#snippet children({ checked })}
+        {#if checked}
+          <svg class="size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <path d="M8 1.5 9.7 6l4.8.2-3.8 3 1.3 4.6L8 11.2l-4 2.6 1.3-4.6-3.8-3L6.3 6 8 1.5Z" />
+          </svg>
+        {/if}
+      {/snippet}
+    </RadioGroup.Item>
+    <Label.Root for="radio-custom" class="typo-sm text-foreground">
+      Use a custom inline SVG indicator
+    </Label.Root>
+  </div>
+</RadioGroup.Root>`}}}),y(e,d),c()}var M,N,P,F,I,L,R,z,B,V,H,U,W,G,K,q,J,Y,X;e((()=>{S(),O(),k(),f(),D(),M=(e,t=v,r=v,c=v,l=v)=>{var d=b(),f=o(d);{let e=(e,t)=>{let l=()=>t?.().checked;var u=L(),d=o(u),f=h(d),p=e=>{y(e,I())};i(f,e=>{l()&&e(p)}),x(d);var g=s(d,2),_=h(g),v=h(_,!0);x(_);var b=s(_,2),S=h(b,!0);x(b),x(g),n(()=>{a(d,1,`inline-flex size-5 shrink-0 items-center justify-center rounded-full border-2 ${l()?`border-primary bg-primary`:`border-border bg-field`} transition-all`),m(v,r()),m(S,c())}),y(e,u)};u(f,()=>w.Item,(n,r)=>{r(n,{get value(){return l()},get id(){return t()},class:`flex w-full items-start gap-3 rounded-lg border-2 border-border bg-background p-4 text-left transition-colors data-[state=checked]:border-primary size-auto`,children:e,$$slots:{default:!0}})})}y(e,d)},N=[{value:`standard`,label:`Standard`,description:`Balanced controls for day-to-day planning.`},{value:`focused`,label:`Focused`,description:`Reduce noise and surface only urgent transitions.`},{value:`guided`,label:`Guided`,description:`Include prompts and checklists for every step.`}],P={title:`Radio Group`,component:w.Root},{Story:F}=T(P),I=d(`<span class="size-2 rounded-full bg-primary-foreground"></span>`),L=d(`<span><!></span> <div class="grid gap-1 typo-label leading-none"><span class="font-semibold text-foreground"> </span> <span class="text-muted-foreground"> </span></div>`,1),R=d(`<div class="flex items-center gap-3"><!> <!></div>`),z=d(`<!> <!>`,1),B=d(`<!> <!>`,1),V=d(`<div class="grid max-w-lg gap-4"><!> <!></div>`),H=_(`<svg class="size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 1.5 9.7 6l4.8.2-3.8 3 1.3 4.6L8 11.2l-4 2.6 1.3-4.6-3.8-3L6.3 6 8 1.5Z"></path></svg>`),U=d(`<div class="flex items-center gap-3"><!> <!></div>`),W=d(`<!> <!> <!> <!>`,1),j.__docgen={data:[],name:`radio-group.stories.svelte`},G=A(j,P),K=[`Default`,`Horizontal`,`DisabledAndReadonly`,`CustomIndicator`],q={...G.Default,tags:[`svelte-csf-v5`]},J={...G.Horizontal,tags:[`svelte-csf-v5`]},Y={...G.DisabledAndReadonly,tags:[`svelte-csf-v5`]},X={...G.CustomIndicator,tags:[`svelte-csf-v5`]}}))();export{X as CustomIndicator,q as Default,Y as DisabledAndReadonly,J as Horizontal,K as __namedExportsOrder,P as default};

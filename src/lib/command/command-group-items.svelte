@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "flex flex-col gap-1",
+    base: "flex flex-col",
   })
 
   export type Props = ComponentProps<typeof Command.GroupItems>

@@ -17,7 +17,7 @@
       },
       size: {
         sm: "px-5 py-3 text-sm font-semibold",
-        md: "px-5 py-3",
+        md: "px-5 py-3 typo-button",
         lg: "px-5 py-3 text-lg font-semibold",
         square: "p-2 size-10",
         fit: "",

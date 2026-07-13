@@ -5,7 +5,7 @@
   import { fade } from "svelte/transition"
 
   export const variants = cva({
-    base: "z-50 rounded-lg border-2 border-border bg-background p-2 text-foreground outline-none",
+    base: "z-50 rounded-lg border-2 border-border bg-surface p-2 text-foreground shadow-lg outline-none",
   })
 
   export type Props = ComponentProps<typeof DatePicker.Content>

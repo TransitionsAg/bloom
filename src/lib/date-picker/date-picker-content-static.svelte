@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "rounded-lg border-2 border-border bg-background p-2 text-foreground",
+    base: "rounded-lg border-2 border-border bg-surface p-2 text-foreground shadow-lg",
   })
 
   export type Props = ComponentProps<typeof DatePicker.ContentStatic>

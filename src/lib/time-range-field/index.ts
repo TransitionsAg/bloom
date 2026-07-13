@@ -4,10 +4,10 @@ import Label from "./time-range-field-label.svelte";
 import Segment from "./time-range-field-segment.svelte";
 
 const TimeRangeField = Object.assign(Root, {
-	Root,
-	Input,
-	Label,
-	Segment,
+  Root,
+  Input,
+  Label,
+  Segment,
 });
 
 export { TimeRangeField, Root, Input, Label, Segment };

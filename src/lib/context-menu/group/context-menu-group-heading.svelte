@@ -4,14 +4,14 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "z-50 min-w-44 overflow-hidden rounded-lg border-2 border-border bg-surface text-foreground outline-none",
+    base: "px-4 py-2 typo-xs uppercase tracking-wide text-muted-foreground",
   })
 
-  export type Props = ComponentProps<typeof ContextMenu.SubContentStatic>
+  export type Props = ComponentProps<typeof ContextMenu.GroupHeading>
 </script>
 
 <script lang="ts">
   const { class: className, ...restProps }: Props = $props()
 </script>
 
-<ContextMenu.SubContentStatic {...restProps} class={variants({ class: className })} />
+<ContextMenu.GroupHeading {...restProps} class={variants({ class: className })} />

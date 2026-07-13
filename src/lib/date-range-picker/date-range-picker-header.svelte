@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "mb-4 flex items-center justify-between gap-3",
+    base: "mb-3 flex items-center justify-between gap-3",
   })
 
   export type Props = ComponentProps<typeof DateRangePicker.Header>

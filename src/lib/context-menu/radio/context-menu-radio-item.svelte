@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "relative flex min-h-9 w-full select-none items-center gap-2 px-4 py-2 text-sm font-medium outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground data-highlighted:bg-secondary data-highlighted:text-secondary-foreground",
+    base: "relative flex min-h-9 cursor-default select-none items-center gap-2 px-4 py-2 typo-label text-foreground outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground data-[highlighted]:bg-muted data-[highlighted]:text-foreground",
   })
 
   export type Props = ComponentProps<typeof ContextMenu.RadioItem>

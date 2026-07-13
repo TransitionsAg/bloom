@@ -41,7 +41,7 @@
           <span class="size-2 rounded-full bg-primary-foreground"></span>
         {/if}
       </span>
-      <div class="grid gap-1 text-sm font-medium leading-none">
+      <div class="grid gap-1 typo-label leading-none">
         <span class="font-semibold text-foreground">{label}</span>
         <span class="text-muted-foreground">{description}</span>
       </div>

@@ -20,18 +20,6 @@
   ]
 </script>
 
-{#snippet Checkmark()}
-  <svg class="ml-auto size-4" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-    <path
-      d="M13.3 4.1 6.2 11.2 2.7 7.7"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-  </svg>
-{/snippet}
-
 {#snippet ChevronRight()}
   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
     <path
@@ -159,30 +147,9 @@
         <DropdownMenu.Content sideOffset={6} class="w-48">
           <DropdownMenu.CheckboxGroup value={checkedTools}>
             <DropdownMenu.GroupHeading>Tools</DropdownMenu.GroupHeading>
-            <DropdownMenu.CheckboxItem value="grid">
-              {#snippet children({ checked })}
-                Show grid
-                {#if checked}
-                  {@render Checkmark()}
-                {/if}
-              {/snippet}
-            </DropdownMenu.CheckboxItem>
-            <DropdownMenu.CheckboxItem value="rulers">
-              {#snippet children({ checked })}
-                Show rulers
-                {#if checked}
-                  {@render Checkmark()}
-                {/if}
-              {/snippet}
-            </DropdownMenu.CheckboxItem>
-            <DropdownMenu.CheckboxItem value="snap">
-              {#snippet children({ checked })}
-                Snap to grid
-                {#if checked}
-                  {@render Checkmark()}
-                {/if}
-              {/snippet}
-            </DropdownMenu.CheckboxItem>
+            <DropdownMenu.CheckboxItem value="grid">Show grid</DropdownMenu.CheckboxItem>
+            <DropdownMenu.CheckboxItem value="rulers">Show rulers</DropdownMenu.CheckboxItem>
+            <DropdownMenu.CheckboxItem value="snap">Snap to grid</DropdownMenu.CheckboxItem>
           </DropdownMenu.CheckboxGroup>
           <DropdownMenu.Separator />
           <DropdownMenu.Item>Reset to defaults</DropdownMenu.Item>

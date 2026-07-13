@@ -19,7 +19,7 @@
       <div class="space-y-4">
         <div>
           <h3 class="text-lg font-semibold tracking-[-0.01em]">Transition log</h3>
-          <p class="mt-1 text-sm font-medium text-muted-foreground">
+          <p class="mt-1 typo-label text-muted-foreground">
             A compact list of activities with native-feeling scroll behavior.
           </p>
         </div>
@@ -58,7 +58,7 @@
         {#each columns as column}
           <section class="w-48 rounded border border-border bg-background p-4">
             <h3 class="typo-sm">{column}</h3>
-            <p class="mt-2 text-sm font-medium text-muted-foreground">
+            <p class="mt-2 typo-label text-muted-foreground">
               Status, owner, risks, and handoff notes for this transition stage.
             </p>
           </section>

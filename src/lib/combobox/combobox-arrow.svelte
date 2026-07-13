@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "fill-surface stroke-border",
+    base: "text-surface [&>svg]:h-1.5 [&>svg]:w-4",
   })
 
   export type Props = ComponentProps<typeof Combobox.Arrow>
@@ -15,3 +15,11 @@
 </script>
 
 <Combobox.Arrow {...restProps} class={variants({ class: className })} />
+
+<style>
+  :global([data-arrow] polygon) {
+    stroke: var(--color-border);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+</style>

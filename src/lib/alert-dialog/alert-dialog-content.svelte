@@ -5,7 +5,7 @@
   import { scale } from "svelte/transition"
 
   export const variants = cva({
-    base: "fixed left-1/2 top-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-lg inset-ring-2 inset-ring-border bg-background p-7 text-foreground shadow-[0_24px_60px_-28px_rgba(34,34,34,0.45)] outline-none sm:max-w-lg",
+    base: "fixed left-1/2 top-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-6 rounded-lg inset-ring-2 inset-ring-border bg-background p-6 text-foreground shadow-[0_24px_60px_-28px_rgba(34,34,34,0.45)] outline-none sm:max-w-lg",
   })
 
   export type Props = ComponentProps<typeof AlertDialog.Content>

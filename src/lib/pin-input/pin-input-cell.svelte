@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "relative flex size-12 items-center justify-center rounded border-2 border-border bg-field font-mono text-xl font-semibold tabular-nums text-foreground outline-none transition-all group-hover/pin-input:bg-secondary data-[active]:border-primary data-[active]:bg-background",
+    base: "relative flex size-12 items-center justify-center rounded-lg border-2 border-border bg-field font-mono text-xl font-semibold tabular-nums text-foreground outline-none transition-all group-hover/pin-input:bg-secondary data-[active]:border-primary data-[active]:bg-background",
   })
 
   export type Props = ComponentProps<typeof PinInput.Cell>

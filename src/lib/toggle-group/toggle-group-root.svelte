@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "inline-flex max-w-full items-center gap-1 rounded-lg bg-surface p-1 text-foreground inset-ring-2 inset-ring-border data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[disabled]:bg-disabled data-[disabled]:inset-ring-disabled-border",
+    base: "inline-flex max-w-full items-center rounded-lg bg-surface text-foreground inset-ring-2 inset-ring-border data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[disabled]:bg-disabled data-[disabled]:inset-ring-disabled-border",
   })
 
   export type Props = ComponentProps<typeof ToggleGroup.Root>
@@ -15,9 +15,31 @@
 </script>
 
 <ToggleGroup.Root
+  data-bloom-toggle-group
   bind:value={value as never}
   {...restProps}
   {disabled}
   data-disabled={disabled ? "" : undefined}
   class={variants({ class: className })}
 />
+
+<style>
+  :global([data-bloom-toggle-group]) > :global(:first-child) {
+    border-top-left-radius: inherit;
+    border-bottom-left-radius: inherit;
+  }
+  :global([data-bloom-toggle-group]) > :global(:last-child) {
+    border-top-right-radius: inherit;
+    border-bottom-right-radius: inherit;
+  }
+  :global([data-bloom-toggle-group][data-orientation="vertical"]) > :global(:first-child) {
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    border-bottom-left-radius: 0;
+  }
+  :global([data-bloom-toggle-group][data-orientation="vertical"]) > :global(:last-child) {
+    border-bottom-left-radius: inherit;
+    border-bottom-right-radius: inherit;
+    border-top-right-radius: 0;
+  }
+</style>

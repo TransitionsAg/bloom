@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "flex h-10 cursor-pointer select-none items-center gap-3 rounded px-3 text-sm font-medium text-foreground outline-none transition-colors data-[selected]:bg-muted focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus aria-disabled:pointer-events-none aria-disabled:text-disabled-foreground aria-disabled:opacity-60",
+    base: "relative flex min-h-10 w-full cursor-pointer select-none items-center gap-3 px-4 py-2 typo-label text-foreground outline-none transition-colors data-[selected]:bg-muted aria-disabled:pointer-events-none aria-disabled:text-disabled-foreground aria-disabled:opacity-50",
   })
 
   export type Props = ComponentProps<typeof Command.LinkItem>

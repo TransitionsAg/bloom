@@ -12,7 +12,7 @@
 {#snippet row(id: string, label: string, description: string, props: Record<string, unknown> = {})}
   <div class="flex items-start gap-3">
     <Checkbox.Root {id} aria-labelledby={`${id}-label`} {...props} />
-    <label for={id} class="grid gap-1 text-sm font-medium leading-none text-foreground">
+    <label for={id} class="grid gap-1 typo-label leading-none text-foreground">
       <span id={`${id}-label`} class="font-semibold">{label}</span>
       <span class="text-muted-foreground">{description}</span>
     </label>

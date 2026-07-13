@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "w-fit rounded-md bg-background p-3 text-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
+    base: "w-fit rounded-lg p-3 text-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
   })
 
   export type Props = ComponentProps<typeof DatePicker.Calendar>

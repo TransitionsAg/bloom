@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "max-h-72 overflow-y-auto overflow-x-hidden p-2",
+    base: "max-h-72 overflow-y-auto overflow-x-hidden",
   })
 
   export type Props = ComponentProps<typeof Command.List>

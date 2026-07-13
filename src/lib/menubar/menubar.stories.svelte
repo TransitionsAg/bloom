@@ -81,22 +81,8 @@
           <Menubar.Separator />
           <Menubar.CheckboxGroup value={checkedTools}>
             <Menubar.GroupHeading>Tools</Menubar.GroupHeading>
-            <Menubar.CheckboxItem value="grid">
-              {#snippet children({ checked })}
-                Show grid
-                {#if checked}
-                  {@render Checkmark()}
-                {/if}
-              {/snippet}
-            </Menubar.CheckboxItem>
-            <Menubar.CheckboxItem value="rulers">
-              {#snippet children({ checked })}
-                Show rulers
-                {#if checked}
-                  {@render Checkmark()}
-                {/if}
-              {/snippet}
-            </Menubar.CheckboxItem>
+            <Menubar.CheckboxItem value="grid">Show grid</Menubar.CheckboxItem>
+            <Menubar.CheckboxItem value="rulers">Show rulers</Menubar.CheckboxItem>
           </Menubar.CheckboxGroup>
         </Menubar.Content>
       </Menubar.Portal>

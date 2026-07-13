@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "grid size-10 place-items-center rounded text-xs font-medium uppercase tracking-wide text-caption",
+    base: "grid size-10 place-items-center rounded typo-xs uppercase tracking-wide text-caption",
   })
 
   export type Props = ComponentProps<typeof RangeCalendar.HeadCell>

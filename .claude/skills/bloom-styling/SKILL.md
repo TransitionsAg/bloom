@@ -109,6 +109,22 @@ base: "h-0.5 bg-border"
 ```
 No `my-*` or `-mx-*` margins.
 
+### Checkbox item indicators (dropdown/context/menubar)
+The wrapper components render the check indicator themselves — consumers and stories must NOT render manual checkmarks. The wrapper intercepts the `children` snippet, re-renders the consumer content, then appends an animated primary check:
+```svelte
+<DropdownMenu.CheckboxItem {...restProps} class={variants({ class: className })}>
+  {#snippet children({ checked, indeterminate })}
+    {@render childrenProp?.({ checked, indeterminate })}
+    {#if checked || indeterminate}
+      <span class="ml-auto inline-flex text-primary" transition:scale={{ duration: 150, start: 0.5 }}>
+        {#if indeterminate}<Minus class="size-4" weight="bold" />{:else}<Check class="size-4" weight="bold" />{/if}
+      </span>
+    {/if}
+  {/snippet}
+</DropdownMenu.CheckboxItem>
+```
+Phosphor `Check`/`Minus` with `weight="bold"`, `text-primary`, `svelte/transition` `scale` for appear/disappear.
+
 ## Date/Time Segment Styling
 
 ### On the Input wrapper (parent)
@@ -144,15 +160,20 @@ base: "inline-flex min-w-[2ch] rounded px-1 py-1 text-center tabular-nums text-f
 
 ## Input Field Consistency
 
+All fields use `rounded-lg` and signal focus by swapping the border to primary (no outline):
+- Plain inputs (input, textarea, combobox-input, select-trigger): `focus-visible:border-primary focus-visible:outline-none`
+- Segment-based inputs (date/time/picker): `focus-within:border-primary focus-within:outline-none`
+- Placeholder color is always `text-caption`
+
 All date/time/picker inputs must match:
 ```
 flex min-h-12 w-full select-none items-center rounded-lg
 border-2 border-border bg-field px-3 py-2
-text-sm text-field-foreground
+text-sm font-medium text-field-foreground
 transition-all hover:bg-field-accent
-focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus
+focus-within:border-primary focus-within:outline-none
 data-[disabled]:border-disabled-border data-[disabled]:bg-disabled data-[disabled]:text-disabled-foreground
-data-[invalid]:border-destructive
+data-[invalid]:border-destructive data-[invalid]:focus-within:border-destructive
 ```
 
 ## Phosphor Icons
@@ -181,17 +202,17 @@ bits-ui `<Arrow>` renders `<span><svg data-arrow=""><polygon fill="currentColor"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "text-surface",
+    base: "text-surface [&>svg]:h-1.5 [&>svg]:w-4",
   })
 
   export type Props = ComponentProps<typeof Popover.Arrow>
 </script>
 
 <script lang="ts">
-  const { class: className, width = 16, height = 6, ...restProps }: Props = $props()
+  const { class: className, ...restProps }: Props = $props()
 </script>
 
-<Popover.Arrow {...restProps} {width} {height} class={variants({ class: className })} />
+<Popover.Arrow {...restProps} class={variants({ class: className })} />
 
 <style>
   :global([data-arrow] polygon) {
@@ -206,7 +227,7 @@ bits-ui `<Arrow>` renders `<span><svg data-arrow=""><polygon fill="currentColor"
 
 1. **`text-surface`** — sets `color: var(--color-surface)` which `currentColor` inherits for white fill
 2. **`:global([data-arrow] polygon)` `<style>` block** — `stroke`/`stroke-width` do NOT inherit from parent elements, so they must be applied directly to the polygon. Tailwind variants like `[&_polygon]:stroke-2` are unreliable on SVG children; a global `<style>` block targeting `data-arrow` reliably reaches the polygon
-3. **Default size 16×6** — larger than bits-ui's 10×5 default, making the diamond visible
+3. **Size via Tailwind, not props** — `[&>svg]:h-1.5 [&>svg]:w-4` (16×6, larger than bits-ui's 10×5 default) sizes the svg from CSS; the svg has `viewBox="0 0 30 10" preserveAspectRatio="none"` so it scales cleanly. Never pass `width`/`height` HTML props — sizing belongs in cva
 4. **`vector-effect: non-scaling-stroke`** — keeps stroke at exactly 2px regardless of SVG scaling
 
 ### Content pairing

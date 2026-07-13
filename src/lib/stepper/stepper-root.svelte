@@ -11,7 +11,7 @@
   } from "./stepper-context.js"
 
   export const variants = cva({
-    base: "flex flex-col gap-4 text-foreground data-[orientation=horizontal]:w-full data-[disabled]:text-disabled-foreground data-[disabled]:opacity-60",
+    base: "flex flex-col gap-4 text-foreground data-[orientation=horizontal]:w-full data-[disabled]:text-disabled-foreground data-[disabled]:opacity-50",
     variants: {
       variant: {
         default: "",

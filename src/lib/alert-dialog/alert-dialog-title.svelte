@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "text-lg font-extrabold tracking-[-0.02em] text-foreground",
+    base: "typo-title text-foreground",
   })
 
   export type Props = ComponentProps<typeof AlertDialog.Title>

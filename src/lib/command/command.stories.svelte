@@ -59,7 +59,7 @@
     <div class="flex items-end justify-between gap-4">
       <div>
         <p class="typo-sm text-foreground">Command palette</p>
-        <p class="text-sm font-medium text-muted-foreground">Search actions, records, and links.</p>
+        <p class="typo-label text-muted-foreground">Search actions, records, and links.</p>
       </div>
       <kbd class="rounded border border-border bg-background px-2 py-1 text-xs font-medium text-caption">Ctrl K</kbd>
     </div>

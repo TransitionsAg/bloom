@@ -5,7 +5,7 @@
   import { fade } from "svelte/transition"
 
   export const variants = cva({
-    base: "z-50 w-[min(22rem,calc(100vw-2rem))] rounded-lg inset-ring-2 inset-ring-border bg-surface p-4 text-foreground shadow-lg outline-none",
+    base: "z-50 w-[min(22rem,calc(100vw-2rem))] overflow-visible rounded-lg border-2 border-border bg-surface p-4 text-foreground shadow-lg outline-none",
   })
 
   export type Props = ComponentProps<typeof LinkPreview.Content>

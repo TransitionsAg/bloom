@@ -32,7 +32,7 @@
         </div>
         <div class="max-w-md space-y-3">
           <p class="text-3xl font-semibold leading-none sm:text-5xl">Aspect-safe media frame</p>
-          <p class="text-sm font-medium text-primary-foreground/80 sm:text-base">
+          <p class="typo-label text-primary-foreground/80 sm:text-base">
             Content keeps its proportions while the wrapper carries Bloom surface, border, and
             radius styling.
           </p>
@@ -52,7 +52,7 @@
           <span class="text-lg font-semibold">1:1</span>
         </div>
       </AspectRatio.Root>
-      <p class="text-sm font-medium text-muted-foreground">Square preview</p>
+      <p class="typo-label text-muted-foreground">Square preview</p>
     </div>
     <div class="space-y-2">
       <AspectRatio.Root ratio={4 / 3}>
@@ -60,7 +60,7 @@
           <span class="text-lg font-semibold">4:3</span>
         </div>
       </AspectRatio.Root>
-      <p class="text-sm font-medium text-muted-foreground">Editorial card</p>
+      <p class="typo-label text-muted-foreground">Editorial card</p>
     </div>
     <div class="space-y-2">
       <AspectRatio.Root ratio={16 / 9}>
@@ -68,7 +68,7 @@
           <span class="text-lg font-semibold">16:9</span>
         </div>
       </AspectRatio.Root>
-      <p class="text-sm font-medium text-muted-foreground">Wide media</p>
+      <p class="typo-label text-muted-foreground">Wide media</p>
     </div>
   </div>
 </Story>

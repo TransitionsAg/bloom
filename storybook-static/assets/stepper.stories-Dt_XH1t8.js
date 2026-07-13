@@ -1,0 +1,31 @@
+import{i as e}from"./preload-helper-xPQekRTU.js";import{$t as t,Et as n,Gt as r,J as i,Mt as a,Pt as o,Qt as s,U as c,V as l,Vt as u,ct as d,f,ft as p,it as m,jt as h,ln as g,mn as _,ot as v,st as y,un as b,vn as x,yt as S,zt as C}from"./iframe-BFeAFGjO.js";import{an as w,n as T,on as E,r as D,t as O,w as k}from"./create-runtime-stories-CeLcMLNt.js";function A(e,d){t(d,!0);let f=(e,t=_)=>{var s=y();l(a(s),()=>k.List,(e,s)=>{s(e,{children:(e,s)=>{var u=y();c(a(u),19,()=>w,e=>e.title,(e,s,c)=>{var u=y(),d=a(u);{let e=r(()=>t()===S(c));l(d,()=>k.Item,(t,r)=>{r(t,{get index(){return S(c)},get disabled(){return S(e)},children:(e,t)=>{var r=P(),u=a(r);l(u,()=>k.Item.Trigger,(e,t)=>{t(e,{children:(e,t)=>{var r=N(),i=a(r);l(i,()=>k.Item.Indicator,(e,t)=>{t(e,{children:(e,t)=>{g();var r=p();n(()=>m(r,S(c)+1)),v(e,r)},$$slots:{default:!0}})});var u=o(i,2),d=h(u,!0);b(u),n(()=>m(d,S(s).title)),v(e,r)},$$slots:{default:!0}})});var d=o(u,2),f=e=>{var t=y();l(a(t),()=>k.Item.Separator,(e,t)=>{t(e,{})}),v(e,t)};i(d,e=>{S(c)<w.length-1&&e(f)}),v(e,r)},$$slots:{default:!0}})})}v(e,u)}),v(e,u)},$$slots:{default:!0}})}),v(e,s)},x=e=>{var t=y();c(a(t),19,()=>w,e=>e.title,(e,t,r)=>{var i=y();l(a(i),()=>k.Content,(e,i)=>{i(e,{get index(){return S(r)},children:(e,r)=>{var i=F(),s=a(i),c=h(s,!0);b(s);var l=o(s);n(()=>{m(c,S(t).title),m(l,`: ${S(t).description??``}`)}),v(e,i)},$$slots:{default:!0}})}),v(e,i)}),v(e,t)},w=[{title:`Profile`,description:`Confirm contact details and team ownership.`},{title:`Billing`,description:`Choose invoicing details and cost center.`},{title:`Review`,description:`Validate the setup before inviting the team.`}],T=u(1);var E=V(),D=a(E);M(D,{name:`Default`,asChild:!0,children:(e,t)=>{var n=y();l(a(n),()=>k.Root,(e,t)=>{t(e,{get count(){return w.length},defaultStep:1,class:`max-w-xl`,children:(e,t)=>{var n=I(),r=a(n);f(r);var i=o(r,2);x(i);var s=o(i,2),c=h(s);l(c,()=>k.Trigger.Prev,(e,t)=>{t(e,{children:(e,t)=>{g(),v(e,p(`Back`))},$$slots:{default:!0}})}),l(o(c,2),()=>k.Trigger.Next,(e,t)=>{t(e,{children:(e,t)=>{g(),v(e,p(`Continue`))},$$slots:{default:!0}})}),b(s),v(e,n)},$$slots:{default:!0}})}),v(e,n)},$$slots:{default:!0},parameters:{__svelteCsf:{rawCode:`<Stepper.Root count={onboardingSteps.length} defaultStep={1} class="max-w-xl">
+  {@render StepsList()}
+  {@render StepContents()}
+  <div class="flex items-center gap-3">
+    <Stepper.Trigger.Prev>Back</Stepper.Trigger.Prev>
+    <Stepper.Trigger.Next>Continue</Stepper.Trigger.Next>
+  </div>
+</Stepper.Root>`}}});var O=o(D,2);M(O,{name:`With Progress`,asChild:!0,children:(e,t)=>{var r=R();l(h(r),()=>k.Root,(e,t)=>{t(e,{get count(){return w.length},get step(){return S(T)},set step(e){C(T,e,!0)},children:(e,t)=>{var r=L(),i=a(r);l(i,()=>k.Progress,(e,t)=>{t(e,{"aria-label":`Onboarding progress`})});var s=o(i,2);f(s);var c=o(s,2);x(c);var u=o(c,2),d=h(u),_=h(d);b(d);var y=o(d,2),C=h(y);l(C,()=>k.Trigger.Prev,(e,t)=>{t(e,{children:(e,t)=>{g(),v(e,p(`Back`))},$$slots:{default:!0}})}),l(o(C,2),()=>k.Trigger.Next,(e,t)=>{t(e,{children:(e,t)=>{g(),v(e,p(`Continue`))},$$slots:{default:!0}})}),b(y),b(u),n(()=>m(_,`Step ${S(T)+1} of ${w.length??``}`)),v(e,r)},$$slots:{default:!0}})}),b(r),v(e,r)},$$slots:{default:!0},parameters:{__svelteCsf:{rawCode:`<div class="w-full max-w-xl space-y-4">
+  <Stepper.Root bind:step={interactiveStep} count={onboardingSteps.length}>
+    <Stepper.Progress aria-label="Onboarding progress" />
+    {@render StepsList()}
+    {@render StepContents()}
+    <div class="flex items-center justify-between gap-3">
+      <p class="typo-sm text-muted-foreground">Step {interactiveStep + 1} of {onboardingSteps.length}</p>
+      <div class="flex items-center gap-3">
+        <Stepper.Trigger.Prev>Back</Stepper.Trigger.Prev>
+        <Stepper.Trigger.Next>Continue</Stepper.Trigger.Next>
+      </div>
+    </div>
+  </Stepper.Root>
+</div>`}}});var A=o(O,2);M(A,{name:`Vertical`,asChild:!0,children:(e,t)=>{var n=y();l(a(n),()=>k.Root,(e,t)=>{t(e,{get count(){return w.length},defaultStep:1,orientation:`vertical`,class:`max-w-sm`,children:(e,t)=>{var n=z(),r=a(n);f(r),x(o(r,2)),v(e,n)},$$slots:{default:!0}})}),v(e,n)},$$slots:{default:!0},parameters:{__svelteCsf:{rawCode:`<Stepper.Root count={onboardingSteps.length} defaultStep={1} orientation="vertical" class="max-w-sm">
+  {@render StepsList()}
+  {@render StepContents()}
+</Stepper.Root>`}}}),M(o(A,2),{name:`Disabled Step`,asChild:!0,children:(e,t)=>{var n=y();l(a(n),()=>k.Root,(e,t)=>{t(e,{get count(){return w.length},defaultStep:0,class:`max-w-xl`,children:(e,t)=>{var n=B(),r=a(n);f(r,()=>2);var i=o(r,2);x(i);var s=o(i,2),c=h(s);l(c,()=>k.Trigger.Prev,(e,t)=>{t(e,{children:(e,t)=>{g(),v(e,p(`Back`))},$$slots:{default:!0}})}),l(o(c,2),()=>k.Trigger.Next,(e,t)=>{t(e,{children:(e,t)=>{g(),v(e,p(`Continue`))},$$slots:{default:!0}})}),b(s),v(e,n)},$$slots:{default:!0}})}),v(e,n)},$$slots:{default:!0},parameters:{__svelteCsf:{rawCode:`<Stepper.Root count={onboardingSteps.length} defaultStep={0} class="max-w-xl">
+  {@render StepsList(2)}
+  {@render StepContents()}
+  <div class="flex items-center gap-3">
+    <Stepper.Trigger.Prev>Back</Stepper.Trigger.Prev>
+    <Stepper.Trigger.Next>Continue</Stepper.Trigger.Next>
+  </div>
+</Stepper.Root>`}}}),v(e,E),s()}var j,M,N,P,F,I,L,R,z,B,V,H,U,W,G,K,q;e((()=>{x(),E(),D(),f(),T(),j={title:`Stepper`,component:k.Root},{Story:M}=w(j),N=d(`<!> <span> </span>`,1),P=d(`<!> <!>`,1),F=d(`<strong> </strong> `,1),I=d(`<!> <!> <div class="flex items-center gap-3"><!> <!></div>`,1),L=d(`<!> <!> <!> <div class="flex items-center justify-between gap-3"><p class="typo-sm text-muted-foreground"> </p> <div class="flex items-center gap-3"><!> <!></div></div>`,1),R=d(`<div class="w-full max-w-xl space-y-4"><!></div>`),z=d(`<!> <!>`,1),B=d(`<!> <!> <div class="flex items-center gap-3"><!> <!></div>`,1),V=d(`<!> <!> <!> <!>`,1),A.__docgen={data:[],name:`stepper.stories.svelte`},H=O(A,j),U=[`Default`,`WithProgress`,`Vertical`,`DisabledStep`],W={...H.Default,tags:[`svelte-csf-v5`]},G={...H.WithProgress,tags:[`svelte-csf-v5`]},K={...H.Vertical,tags:[`svelte-csf-v5`]},q={...H.DisabledStep,tags:[`svelte-csf-v5`]}}))();export{W as Default,q as DisabledStep,K as Vertical,G as WithProgress,U as __namedExportsOrder,j as default};

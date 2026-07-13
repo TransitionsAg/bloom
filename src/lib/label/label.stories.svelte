@@ -40,7 +40,7 @@
       id="email"
       type="email"
       placeholder="name@example.com"
-      class="h-12 rounded border-2 border-border bg-field px-4 text-sm font-medium text-foreground placeholder:text-caption transition-all hover:bg-field-accent focus-visible:border-primary focus-visible:outline-none"
+      class="h-12 rounded border-2 border-border bg-field px-4 typo-label text-foreground placeholder:text-caption transition-all hover:bg-field-accent focus-visible:border-primary focus-visible:outline-none"
     />
   </div>
 </Story>

@@ -4,17 +4,17 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "text-surface",
+    base: "text-surface [&>svg]:h-1.5 [&>svg]:w-4",
   })
 
   export type Props = ComponentProps<typeof Popover.Arrow>
 </script>
 
 <script lang="ts">
-  const { class: className, width = 16, height = 6, ...restProps }: Props = $props()
+  const { class: className, ...restProps }: Props = $props()
 </script>
 
-<Popover.Arrow {...restProps} {width} {height} class={variants({ class: className })} />
+<Popover.Arrow {...restProps} class={variants({ class: className })} />
 
 <style>
   :global([data-arrow] polygon) {

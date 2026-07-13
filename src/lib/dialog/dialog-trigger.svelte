@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "inline-flex h-12 cursor-pointer select-none items-center justify-center whitespace-nowrap rounded px-[21px] text-[15px] font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
+    base: "inline-flex h-12 cursor-pointer select-none items-center justify-center whitespace-nowrap rounded px-5 typo-button transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
     variants: {
       intent: {
         primary: "bg-primary text-primary-foreground hover:bg-primary-accent active:bg-primary-accent",

@@ -83,7 +83,7 @@
           >{@render nextIcon()}</Pagination.NextButton
         >
       </div>
-      <p class="text-sm font-medium text-muted-foreground">
+      <p class="typo-label text-muted-foreground">
         Showing {range.start}-{range.end} of 64
       </p>
     {/snippet}

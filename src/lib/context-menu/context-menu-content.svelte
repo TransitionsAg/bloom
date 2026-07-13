@@ -5,7 +5,7 @@
   import { fade } from "svelte/transition"
 
   export const variants = cva({
-    base: "z-50 min-w-48 overflow-hidden rounded-lg border-2 border-border bg-surface text-foreground outline-none",
+    base: "z-50 min-w-44 overflow-visible rounded-lg border-2 border-border bg-surface text-foreground shadow-lg outline-none",
   })
 
   export type Props = ComponentProps<typeof ContextMenu.Content>
@@ -17,9 +17,9 @@
 </script>
 
 {#if customChild}
-  <ContextMenu.Content {...restProps} child={customChild} forceMount={forceMountProp} class={variants({ class: className })} />
+  <ContextMenu.Content data-bloom-menu-content {...restProps} child={customChild} forceMount={forceMountProp} class={variants({ class: className })} />
 {:else}
-  <ContextMenu.Content {...restProps} {forceMount} class={variants({ class: className })}>
+  <ContextMenu.Content data-bloom-menu-content {...restProps} {forceMount} class={variants({ class: className })}>
     {#snippet child({ props, wrapperProps, open })}
       {#if open}
         <div {...wrapperProps}>
@@ -31,3 +31,14 @@
     {/snippet}
   </ContextMenu.Content>
 {/if}
+
+<style>
+  :global([data-bloom-menu-content]) > :global(:first-child) {
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+  }
+  :global([data-bloom-menu-content]) > :global(:last-child) {
+    border-bottom-left-radius: inherit;
+    border-bottom-right-radius: inherit;
+  }
+</style>

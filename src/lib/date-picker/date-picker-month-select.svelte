@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "h-9 rounded border-2 border-field bg-background px-2 typo-sm text-foreground transition-colors focus-visible:border-primary focus-visible:outline-none disabled:pointer-events-none disabled:bg-disabled disabled:text-disabled-foreground",
+    base: "h-10 rounded-md border-2 border-border bg-background px-3 typo-label text-foreground transition-all focus-visible:border-primary focus-visible:outline-none disabled:pointer-events-none disabled:text-disabled-foreground disabled:opacity-50",
   })
 
   export type Props = ComponentProps<typeof DatePicker.MonthSelect>

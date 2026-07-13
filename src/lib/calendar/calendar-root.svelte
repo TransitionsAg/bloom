@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "inline-block rounded-xl inset-ring-2 inset-ring-border bg-surface p-4 text-foreground",
+    base: "inline-block rounded-lg inset-ring-2 inset-ring-border bg-surface p-4 text-foreground",
   })
 
   export type Props = ComponentProps<typeof Calendar.Root>

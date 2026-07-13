@@ -49,16 +49,16 @@
 {/snippet}
 
 {#snippet field()}
-  <DatePicker.Input>
+  <DatePicker.Field.Input>
     {#snippet children({ segments })}
       {#each segments as { part, value }, index (part + index)}
-        <DatePicker.Segment {part}>{value}</DatePicker.Segment>
+        <DatePicker.Field.Segment {part}>{value}</DatePicker.Field.Segment>
       {/each}
       <DatePicker.Trigger aria-label="Open calendar">
         {@render calendarIcon()}
       </DatePicker.Trigger>
     {/snippet}
-  </DatePicker.Input>
+  </DatePicker.Field.Input>
 {/snippet}
 
 {#snippet calendar()}
@@ -68,35 +68,35 @@
       <DatePicker.Calendar>
         {#snippet children({ months, weekdays })}
           <DatePicker.Header>
-            <DatePicker.PrevButton aria-label="Previous month">
+            <DatePicker.Header.Prev aria-label="Previous month">
               {@render chevronLeft()}
-            </DatePicker.PrevButton>
-            <DatePicker.Heading />
-            <DatePicker.NextButton aria-label="Next month">
+            </DatePicker.Header.Prev>
+            <DatePicker.Header.Heading />
+            <DatePicker.Header.Next aria-label="Next month">
               {@render chevronRight()}
-            </DatePicker.NextButton>
+            </DatePicker.Header.Next>
           </DatePicker.Header>
           <div class="flex flex-col gap-4 sm:flex-row">
             {#each months as month (month.value)}
               <DatePicker.Grid>
-                <DatePicker.GridHead>
-                  <DatePicker.GridRow>
+                <DatePicker.Grid.Head>
+                  <DatePicker.Grid.Row>
                     {#each weekdays as day (day)}
-                      <DatePicker.HeadCell>{day.slice(0, 2)}</DatePicker.HeadCell>
+                      <DatePicker.Grid.Head.Cell>{day.slice(0, 2)}</DatePicker.Grid.Head.Cell>
                     {/each}
-                  </DatePicker.GridRow>
-                </DatePicker.GridHead>
-                <DatePicker.GridBody>
+                  </DatePicker.Grid.Row>
+                </DatePicker.Grid.Head>
+                <DatePicker.Grid.Body>
                   {#each month.weeks as weekDates (weekDates)}
-                    <DatePicker.GridRow>
+                    <DatePicker.Grid.Row>
                       {#each weekDates as date (date.toString())}
-                        <DatePicker.Cell {date} month={month.value}>
-                          <DatePicker.Day>{date.day}</DatePicker.Day>
-                        </DatePicker.Cell>
+                        <DatePicker.Grid.Cell {date} month={month.value}>
+                          <DatePicker.Grid.Day>{date.day}</DatePicker.Grid.Day>
+                        </DatePicker.Grid.Cell>
                       {/each}
-                    </DatePicker.GridRow>
+                    </DatePicker.Grid.Row>
                   {/each}
-                </DatePicker.GridBody>
+                </DatePicker.Grid.Body>
               </DatePicker.Grid>
             {/each}
           </div>
@@ -109,7 +109,7 @@
 <Story name="Default" asChild>
   <DatePicker.Root value={selectedDate} weekdayFormat="short" fixedWeeks>
     <div class="flex max-w-xs flex-col gap-2">
-      <DatePicker.Label>Delivery date</DatePicker.Label>
+      <DatePicker.Field.Label>Delivery date</DatePicker.Field.Label>
       {@render field()}
     </div>
     {@render calendar()}
@@ -119,7 +119,7 @@
 <Story name="Two Months" asChild>
   <DatePicker.Root value={selectedDate} numberOfMonths={2} weekdayFormat="short" fixedWeeks>
     <div class="flex max-w-xs flex-col gap-2">
-      <DatePicker.Label>Project kickoff</DatePicker.Label>
+      <DatePicker.Field.Label>Project kickoff</DatePicker.Field.Label>
       {@render field()}
     </div>
     {@render calendar()}
@@ -129,7 +129,7 @@
 <Story name="Disabled" asChild>
   <DatePicker.Root value={selectedDate} disabled>
     <div class="flex max-w-xs flex-col gap-2">
-      <DatePicker.Label>Disabled date picker</DatePicker.Label>
+      <DatePicker.Field.Label>Disabled date picker</DatePicker.Field.Label>
       {@render field()}
     </div>
   </DatePicker.Root>

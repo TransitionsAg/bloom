@@ -47,15 +47,15 @@
           <Menubar.Item disabled>Import legacy plan</Menubar.Item>
           <Menubar.Separator />
           <Menubar.Sub>
-            <Menubar.SubTrigger>
+            <Menubar.Sub.Trigger>
               Export
               {@render ChevronRight()}
-            </Menubar.SubTrigger>
-            <Menubar.SubContent sideOffset={8}>
+            </Menubar.Sub.Trigger>
+            <Menubar.Sub.Content sideOffset={8}>
               <Menubar.Item>PDF summary</Menubar.Item>
               <Menubar.Item>CSV milestones</Menubar.Item>
               <Menubar.Item>JSON archive</Menubar.Item>
-            </Menubar.SubContent>
+            </Menubar.Sub.Content>
           </Menubar.Sub>
         </Menubar.Content>
       </Menubar.Portal>
@@ -65,25 +65,25 @@
       <Menubar.Trigger>View</Menubar.Trigger>
       <Menubar.Portal>
         <Menubar.Content align="start" sideOffset={6} class="w-56">
-          <Menubar.RadioGroup value={selectedView}>
-            <Menubar.GroupHeading>Layout</Menubar.GroupHeading>
+          <Menubar.Radio.Group value={selectedView}>
+            <Menubar.Group.Heading>Layout</Menubar.Group.Heading>
             {#each views as view (view.value)}
-              <Menubar.RadioItem value={view.value}>
+              <Menubar.Radio.Item value={view.value}>
                 {#snippet children({ checked })}
                   {view.label}
                   {#if checked}
                     {@render Checkmark()}
                   {/if}
                 {/snippet}
-              </Menubar.RadioItem>
+              </Menubar.Radio.Item>
             {/each}
-          </Menubar.RadioGroup>
+          </Menubar.Radio.Group>
           <Menubar.Separator />
-          <Menubar.CheckboxGroup value={checkedTools}>
-            <Menubar.GroupHeading>Tools</Menubar.GroupHeading>
-            <Menubar.CheckboxItem value="grid">Show grid</Menubar.CheckboxItem>
-            <Menubar.CheckboxItem value="rulers">Show rulers</Menubar.CheckboxItem>
-          </Menubar.CheckboxGroup>
+          <Menubar.Checkbox.Group value={checkedTools}>
+            <Menubar.Group.Heading>Tools</Menubar.Group.Heading>
+            <Menubar.Checkbox.Item value="grid">Show grid</Menubar.Checkbox.Item>
+            <Menubar.Checkbox.Item value="rulers">Show rulers</Menubar.Checkbox.Item>
+          </Menubar.Checkbox.Group>
         </Menubar.Content>
       </Menubar.Portal>
     </Menubar.Menu>
@@ -92,18 +92,18 @@
       <Menubar.Trigger>Profiles</Menubar.Trigger>
       <Menubar.Portal>
         <Menubar.Content align="start" sideOffset={6} class="w-56">
-          <Menubar.RadioGroup value={selectedProfile}>
+          <Menubar.Radio.Group value={selectedProfile}>
             {#each profiles as profile (profile.value)}
-              <Menubar.RadioItem value={profile.value}>
+              <Menubar.Radio.Item value={profile.value}>
                 {#snippet children({ checked })}
                   {profile.label}
                   {#if checked}
                     {@render Checkmark()}
                   {/if}
                 {/snippet}
-              </Menubar.RadioItem>
+              </Menubar.Radio.Item>
             {/each}
-          </Menubar.RadioGroup>
+          </Menubar.Radio.Group>
           <Menubar.Separator />
           <Menubar.Item>Add profile</Menubar.Item>
         </Menubar.Content>

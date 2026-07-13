@@ -120,13 +120,13 @@
 
       <Combobox.Portal>
         <Combobox.Content sideOffset={8}>
-          <Combobox.ScrollUpButton>
+          <Combobox.Scroll.Up>
             {@render arrowUp()}
-          </Combobox.ScrollUpButton>
+          </Combobox.Scroll.Up>
           <Combobox.Viewport>
             {#each groupedItems as section (section.group)}
               <Combobox.Group>
-                <Combobox.GroupHeading>{section.group}</Combobox.GroupHeading>
+                <Combobox.Group.Heading>{section.group}</Combobox.Group.Heading>
                 {#each section.items as item (item.value)}
                   <Combobox.Item value={item.value} label={item.label}>
                     {#snippet children({ selected })}
@@ -142,9 +142,9 @@
               <span class="block px-3 py-4 typo-caption">No results found.</span>
             {/each}
           </Combobox.Viewport>
-          <Combobox.ScrollDownButton>
+          <Combobox.Scroll.Down>
             {@render arrowDown()}
-          </Combobox.ScrollDownButton>
+          </Combobox.Scroll.Down>
         </Combobox.Content>
       </Combobox.Portal>
     </Combobox.Root>

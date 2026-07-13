@@ -51,9 +51,9 @@
   <Toolbar.Root aria-label="Document controls">
     <Toolbar.Group type="multiple" value={["bold"]} aria-label="Text formatting">
       {#each formattingItems as item (item.value)}
-        <Toolbar.GroupItem value={item.value} aria-label={item.label} class="px-0">
+        <Toolbar.Group.Item value={item.value} aria-label={item.label} class="px-0">
           {@render icon(item.icon)}
-        </Toolbar.GroupItem>
+        </Toolbar.Group.Item>
       {/each}
     </Toolbar.Group>
 
@@ -61,9 +61,9 @@
 
     <Toolbar.Group type="single" value="left" aria-label="Text alignment">
       {#each alignmentItems as item (item.value)}
-        <Toolbar.GroupItem value={item.value} aria-label={item.label} class="px-0">
+        <Toolbar.Group.Item value={item.value} aria-label={item.label} class="px-0">
           {@render icon(item.icon)}
-        </Toolbar.GroupItem>
+        </Toolbar.Group.Item>
       {/each}
     </Toolbar.Group>
 
@@ -83,9 +83,9 @@
   <Toolbar.Root orientation="vertical" aria-label="Editing controls">
     <Toolbar.Group type="multiple" value={["italic"]} aria-label="Text formatting" class="flex-col items-stretch">
       {#each formattingItems as item (item.value)}
-        <Toolbar.GroupItem value={item.value} aria-label={item.label} class="px-0">
+        <Toolbar.Group.Item value={item.value} aria-label={item.label} class="px-0">
           {@render icon(item.icon)}
-        </Toolbar.GroupItem>
+        </Toolbar.Group.Item>
       {/each}
     </Toolbar.Group>
     <Toolbar.Button aria-label="Insert sparkle" class="px-0">
@@ -107,9 +107,9 @@
   <Toolbar.Root aria-label="Disabled editing controls">
     <Toolbar.Group type="multiple" value={["bold"]} disabled aria-label="Disabled formatting">
       {#each formattingItems as item (item.value)}
-        <Toolbar.GroupItem value={item.value} aria-label={item.label} class="px-0">
+        <Toolbar.Group.Item value={item.value} aria-label={item.label} class="px-0">
           {@render icon(item.icon)}
-        </Toolbar.GroupItem>
+        </Toolbar.Group.Item>
       {/each}
     </Toolbar.Group>
 

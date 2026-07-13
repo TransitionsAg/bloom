@@ -1,11 +1,9 @@
-import Group from "./checkbox-group.svelte"
-import GroupLabel from "./checkbox-group-label.svelte"
 import Root from "./checkbox-root.svelte"
+import { Group } from "./group/index.js"
 
 const Checkbox = Object.assign(Root, {
   Root,
   Group,
-  GroupLabel,
 })
 
-export { Checkbox, Group, GroupLabel, Root }
+export { Checkbox }

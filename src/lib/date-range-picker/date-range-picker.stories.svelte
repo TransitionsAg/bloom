@@ -32,13 +32,13 @@
 {#snippet DateFields()}
   <div class="flex min-h-12 w-full items-center gap-1 rounded-lg px-2 text-foreground transition-colors">
     {#each inputTypes as type (type)}
-      <DateRangePicker.Input {type}>
+      <DateRangePicker.Field.Input {type}>
         {#snippet children({ segments })}
           {#each segments as { part, value }, i (part + i)}
-            <DateRangePicker.Segment {part}>{value}</DateRangePicker.Segment>
+            <DateRangePicker.Field.Segment {part}>{value}</DateRangePicker.Field.Segment>
           {/each}
         {/snippet}
-      </DateRangePicker.Input>
+      </DateRangePicker.Field.Input>
 
       {#if type === "start"}
         <span class="px-1 text-muted-foreground" aria-hidden="true">to</span>
@@ -57,36 +57,36 @@
     <DateRangePicker.Calendar>
       {#snippet children({ months, weekdays })}
         <DateRangePicker.Header>
-          <DateRangePicker.PrevButton aria-label="Previous month">
+          <DateRangePicker.Header.Prev aria-label="Previous month">
             {@render ChevronLeft()}
-          </DateRangePicker.PrevButton>
-          <DateRangePicker.Heading />
-          <DateRangePicker.NextButton aria-label="Next month">
+          </DateRangePicker.Header.Prev>
+          <DateRangePicker.Header.Heading />
+          <DateRangePicker.Header.Next aria-label="Next month">
             {@render ChevronRight()}
-          </DateRangePicker.NextButton>
+          </DateRangePicker.Header.Next>
         </DateRangePicker.Header>
 
         <div class="flex max-w-[calc(100vw-4rem)] flex-col gap-4 overflow-x-auto sm:flex-row">
           {#each months as month (month.value)}
             <DateRangePicker.Grid>
-              <DateRangePicker.GridHead>
-                <DateRangePicker.GridRow>
+              <DateRangePicker.Grid.Head>
+                <DateRangePicker.Grid.Row>
                   {#each weekdays as weekday (weekday)}
-                    <DateRangePicker.HeadCell>{weekday.slice(0, 2)}</DateRangePicker.HeadCell>
+                    <DateRangePicker.Grid.Head.Cell>{weekday.slice(0, 2)}</DateRangePicker.Grid.Head.Cell>
                   {/each}
-                </DateRangePicker.GridRow>
-              </DateRangePicker.GridHead>
-              <DateRangePicker.GridBody>
+                </DateRangePicker.Grid.Row>
+              </DateRangePicker.Grid.Head>
+              <DateRangePicker.Grid.Body>
                 {#each month.weeks as weekDates (weekDates)}
-                  <DateRangePicker.GridRow>
+                  <DateRangePicker.Grid.Row>
                     {#each weekDates as date (date)}
-                      <DateRangePicker.Cell {date} month={month.value}>
-                        <DateRangePicker.Day>{date.day}</DateRangePicker.Day>
-                      </DateRangePicker.Cell>
+                      <DateRangePicker.Grid.Cell {date} month={month.value}>
+                        <DateRangePicker.Grid.Day>{date.day}</DateRangePicker.Grid.Day>
+                      </DateRangePicker.Grid.Cell>
                     {/each}
-                  </DateRangePicker.GridRow>
+                  </DateRangePicker.Grid.Row>
                 {/each}
-              </DateRangePicker.GridBody>
+              </DateRangePicker.Grid.Body>
             </DateRangePicker.Grid>
           {/each}
         </div>
@@ -100,7 +100,7 @@
     <div class="max-w-xl rounded-xl border-2 border-border bg-surface p-6">
       <p class="mb-2 typo-sm text-caption">Plan an itinerary</p>
       <DateRangePicker.Root weekdayFormat="short" fixedWeeks={true} numberOfMonths={2}>
-        <DateRangePicker.Label>Travel window</DateRangePicker.Label>
+        <DateRangePicker.Field.Label>Travel window</DateRangePicker.Field.Label>
         {@render DateFields()}
         {@render CalendarContent()}
       </DateRangePicker.Root>
@@ -111,7 +111,7 @@
 <Story name="Disabled" asChild>
   <div class="bg-background p-8 text-foreground">
     <DateRangePicker.Root disabled weekdayFormat="short" fixedWeeks={true}>
-      <DateRangePicker.Label>Unavailable dates</DateRangePicker.Label>
+      <DateRangePicker.Field.Label>Unavailable dates</DateRangePicker.Field.Label>
       {@render DateFields()}
     </DateRangePicker.Root>
   </div>

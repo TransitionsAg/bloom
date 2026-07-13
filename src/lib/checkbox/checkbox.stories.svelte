@@ -30,7 +30,7 @@
 
 <Story name="Group" asChild>
   <Checkbox.Group value={["email", "security"]} name="notifications" class="max-w-lg rounded-lg border-2 border-border bg-surface p-6">
-    <Checkbox.GroupLabel>Notification preferences</Checkbox.GroupLabel>
+    <Checkbox.Group.Label>Notification preferences</Checkbox.Group.Label>
     <div class="grid gap-4">
       {@render row("checkbox-email", "Email digest", "A weekly summary of workspace activity.", { value: "email" })}
       {@render row("checkbox-security", "Security alerts", "Important account and access notifications.", { value: "security" })}

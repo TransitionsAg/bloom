@@ -14,7 +14,7 @@
     <Tooltip.Content sideOffset={8}>
       <p class="typo-sm">{label}</p>
       <p class="mt-1 text-xs font-medium leading-5 text-muted-foreground">{detail}</p>
-      <Tooltip.Arrow width={10} height={5} />
+      <Tooltip.Arrow />
     </Tooltip.Content>
   </Tooltip.Portal>
 {/snippet}
@@ -39,7 +39,10 @@
           Top
         </Tooltip.Trigger>
         <Tooltip.Portal>
-          <Tooltip.Content side="top" sideOffset={8}>Placed above the trigger.</Tooltip.Content>
+          <Tooltip.Content side="top" sideOffset={8}>
+            Placed above the trigger.
+            <Tooltip.Arrow />
+          </Tooltip.Content>
         </Tooltip.Portal>
       </Tooltip.Root>
       <div></div>
@@ -49,7 +52,10 @@
           Left
         </Tooltip.Trigger>
         <Tooltip.Portal>
-          <Tooltip.Content side="left" sideOffset={8}>Placed to the left.</Tooltip.Content>
+          <Tooltip.Content side="left" sideOffset={8}>
+            Placed to the left.
+            <Tooltip.Arrow />
+          </Tooltip.Content>
         </Tooltip.Portal>
       </Tooltip.Root>
       <div class="rounded-lg border-2 border-border bg-background px-6 py-3 text-center typo-sm text-muted-foreground">
@@ -60,7 +66,10 @@
           Right
         </Tooltip.Trigger>
         <Tooltip.Portal>
-          <Tooltip.Content side="right" sideOffset={8}>Placed to the right.</Tooltip.Content>
+          <Tooltip.Content side="right" sideOffset={8}>
+            Placed to the right.
+            <Tooltip.Arrow />
+          </Tooltip.Content>
         </Tooltip.Portal>
       </Tooltip.Root>
 
@@ -70,7 +79,10 @@
           Bottom
         </Tooltip.Trigger>
         <Tooltip.Portal>
-          <Tooltip.Content side="bottom" sideOffset={8}>Placed below the trigger.</Tooltip.Content>
+          <Tooltip.Content side="bottom" sideOffset={8}>
+            Placed below the trigger.
+            <Tooltip.Arrow />
+          </Tooltip.Content>
         </Tooltip.Portal>
       </Tooltip.Root>
       <div></div>

@@ -18,17 +18,27 @@ Defined in `src/lib/theme/theme.css`. All CSS variables under `@theme`:
 | `--color-primary` | `#74b24c` | Accent, focus rings |
 | `--color-primary-accent` | `#5d8f3d` | Hover variant |
 | `--color-primary-foreground` | `--color-background` | Text on primary |
-| `--color-secondary` | `#f7f7f7` | Subtle backgrounds |
-| `--color-muted` | `#f7f7f7` | Muted backgrounds |
+| `--color-secondary` | `#f7f7f7` | Subtle fills on interactive elements |
+| `--color-muted` | `--color-secondary` | Non-interactive fills, hover washes |
 | `--color-muted-foreground` | `#737373` | Caption text |
 | `--color-border` | `#ececfd` | Borders, separators |
 | `--color-separator` | `#ececfd` | Separator lines |
 | `--color-field` | `--color-secondary` | Form field background |
 | `--color-field-accent` | `--color-secondary-accent` | Field hover |
 | `--color-field-foreground` | `--color-secondary-foreground` | Field text |
-| `--color-surface` | `#fbfbfe` | Card/popup surfaces |
+| `--color-surface` | `#ffffff` | Card/popup surfaces (elevated) |
 | `--color-destructive` | `#a91101` | Error/danger |
 | `--color-focus` | `#74b24c` | Focus outline color |
+
+### Background layers
+
+The neutral stack, from page to elevated: `background` (page, `#fbfbfe`) → `surface` (cards, popups, panels — pure white, one visible step above the page in addition to their border) → `secondary`/`muted`/`field` (subtle gray fills sitting on either).
+
+- `secondary` — fills on **interactive** elements: subtle buttons, close/trigger chips, meter and progress tracks.
+- `muted` — **non-interactive** fills and hover washes: scroll thumbs, item hover, skeletons. Same base value as `secondary` (aliased), but its `-accent` hover is stronger.
+- `field` — form inputs only; aliases `secondary`.
+- The `-accent` suffix always means the **hover/active variant** of its base token (e.g. `bg-secondary hover:bg-secondary-accent`), never a standalone role.
+- `disabled` / `disabled-foreground` / `disabled-border` are dedicated tokens distinct from the muted family — use them instead of dimming muted colors with opacity.
 
 ## Typography
 
@@ -191,7 +201,7 @@ Available weights: `"thin"`, `"light"`, `"regular"`, `"bold"`, `"fill"`, `"duoto
 
 ## Arrows (Popover/Tooltip)
 
-bits-ui `<Arrow>` renders `<span><svg data-arrow=""><polygon fill="currentColor"></polygon></svg></span>`. The `<svg>` has `data-arrow=""`.
+bits-ui `<Arrow>` renders a positioned `<span>` and rotates it per side (`top`/`right`/`bottom`/`left`), but places it entirely *outside* the content edge — so the content's `border-2` line runs across the arrow's base, and stroking the default `<polygon>` outlines all three triangle sides. Both create visible seams. Instead, pass a custom svg as `children` with an **open path** (only the two slanted edges stroked) and shift it 2px toward the content so its fill covers the content border at the attachment point.
 
 ### Arrow wrapper pattern
 
@@ -202,7 +212,7 @@ bits-ui `<Arrow>` renders `<span><svg data-arrow=""><polygon fill="currentColor"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "text-surface [&>svg]:h-1.5 [&>svg]:w-4",
+    base: "text-surface [&>svg]:h-2 [&>svg]:w-4 [&>svg]:-translate-y-0.5 [&>svg]:overflow-visible",
   })
 
   export type Props = ComponentProps<typeof Popover.Arrow>
@@ -212,23 +222,21 @@ bits-ui `<Arrow>` renders `<span><svg data-arrow=""><polygon fill="currentColor"
   const { class: className, ...restProps }: Props = $props()
 </script>
 
-<Popover.Arrow {...restProps} class={variants({ class: className })} />
-
-<style>
-  :global([data-arrow] polygon) {
-    stroke: var(--color-border);
-    stroke-width: 2;
-    vector-effect: non-scaling-stroke;
-  }
-</style>
+<Popover.Arrow {...restProps} class={variants({ class: className })}>
+  <svg viewBox="0 0 16 8" preserveAspectRatio="none" fill="currentColor" data-arrow="">
+    <path d="M0 0L8 7L16 0" stroke="var(--color-border)" stroke-width="2" vector-effect="non-scaling-stroke" />
+  </svg>
+</Popover.Arrow>
 ```
 
 ### Why this pattern
 
-1. **`text-surface`** — sets `color: var(--color-surface)` which `currentColor` inherits for white fill
-2. **`:global([data-arrow] polygon)` `<style>` block** — `stroke`/`stroke-width` do NOT inherit from parent elements, so they must be applied directly to the polygon. Tailwind variants like `[&_polygon]:stroke-2` are unreliable on SVG children; a global `<style>` block targeting `data-arrow` reliably reaches the polygon
-3. **Size via Tailwind, not props** — `[&>svg]:h-1.5 [&>svg]:w-4` (16×6, larger than bits-ui's 10×5 default) sizes the svg from CSS; the svg has `viewBox="0 0 30 10" preserveAspectRatio="none"` so it scales cleanly. Never pass `width`/`height` HTML props — sizing belongs in cva
-4. **`vector-effect: non-scaling-stroke`** — keeps stroke at exactly 2px regardless of SVG scaling
+1. **Custom svg via `children`** — replaces bits-ui's default closed `<polygon>` (which would stroke the base line across the joint) with an open `M0 0L8 7L16 0` path: `fill` still closes the shape for the surface-colored triangle, but only the two slanted edges get the border stroke
+2. **`[&>svg]:-translate-y-0.5`** — pulls the svg 2px toward the content in the span's local coordinates. bits-ui rotates the span per side, so local "up" always points into the content on all four sides; the shift makes the triangle's fill cover the content's 2px border at the attachment point, merging the two shapes
+3. **`text-surface`** — sets `color: var(--color-surface)` which `currentColor` inherits, so the fill matches the content background
+4. **`[&>svg]:overflow-visible`** — the tip's stroke joint extends ~1px past the viewBox; without this it gets clipped flat
+5. **Size via Tailwind, not props** — `[&>svg]:h-2 [&>svg]:w-4` (16×8) sizes the svg from CSS; `preserveAspectRatio="none"` lets it scale freely and `vector-effect="non-scaling-stroke"` keeps the stroke at exactly 2px. Never pass `width`/`height` HTML props — sizing belongs in cva. The `-translate-y-0.5` must stay 2px (= content border width) regardless of arrow size
+6. **`data-arrow=""`** — kept on the custom svg for selector parity with bits-ui's default markup
 
 ### Content pairing
 
@@ -238,7 +246,7 @@ The paired Content must have **outer border** (not inset ring) and **`overflow-v
 base: "overflow-visible rounded-lg border-2 border-border bg-surface ..."
 ```
 
-This creates a continuous shape: the outer border wraps around the content, the arrow's white fill covers the border at the attachment point, and the polygon's stroke traces the arrow outline connecting back to the content border.
+This creates one continuous outline: the content border runs to the arrow, angles up the slanted strokes to the tip, and back down — the arrow's fill hides the border segment beneath it, so there is no seam. Note: `combobox-content` still uses `overflow-hidden` + inset ring (its height is capped by the floating middleware), so `Combobox.Arrow` cannot render there.
 
 ## Variants Pattern (cva)
 

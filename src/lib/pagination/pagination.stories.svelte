@@ -60,12 +60,12 @@
 <Story name="Default" asChild>
   <Pagination.Root count={100} perPage={10} page={4}>
     {#snippet children({ pages })}
-      <Pagination.PrevButton aria-label="Previous page"
-        >{@render previousIcon()}</Pagination.PrevButton
+      <Pagination.Nav.Prev aria-label="Previous page"
+        >{@render previousIcon()}</Pagination.Nav.Prev
       >
       {@render PageList(pages)}
-      <Pagination.NextButton aria-label="Next page"
-        >{@render nextIcon()}</Pagination.NextButton
+      <Pagination.Nav.Next aria-label="Next page"
+        >{@render nextIcon()}</Pagination.Nav.Next
       >
     {/snippet}
   </Pagination.Root>
@@ -75,12 +75,12 @@
   <Pagination.Root count={64} perPage={8} page={1} siblingCount={0}>
     {#snippet children({ pages, range })}
       <div class="flex items-center gap-2">
-        <Pagination.PrevButton aria-label="Previous page"
-          >{@render previousIcon()}</Pagination.PrevButton
+        <Pagination.Nav.Prev aria-label="Previous page"
+          >{@render previousIcon()}</Pagination.Nav.Prev
         >
         {@render PageList(pages)}
-        <Pagination.NextButton aria-label="Next page"
-          >{@render nextIcon()}</Pagination.NextButton
+        <Pagination.Nav.Next aria-label="Next page"
+          >{@render nextIcon()}</Pagination.Nav.Next
         >
       </div>
       <p class="typo-label text-muted-foreground">
@@ -99,8 +99,8 @@
   >
     {#snippet children({ pages })}
       <div class="flex flex-wrap items-center gap-2">
-        <Pagination.PrevButton class="bg-transparent" aria-label="Previous page"
-          >{@render previousIcon()}</Pagination.PrevButton
+        <Pagination.Nav.Prev class="bg-transparent" aria-label="Previous page"
+          >{@render previousIcon()}</Pagination.Nav.Prev
         >
         <div class="flex items-center gap-1">
           {#each pages as page (page.key)}
@@ -113,8 +113,8 @@
             {/if}
           {/each}
         </div>
-        <Pagination.NextButton class="bg-transparent" aria-label="Next page"
-          >{@render nextIcon()}</Pagination.NextButton
+        <Pagination.Nav.Next class="bg-transparent" aria-label="Next page"
+          >{@render nextIcon()}</Pagination.Nav.Next
         >
       </div>
     {/snippet}

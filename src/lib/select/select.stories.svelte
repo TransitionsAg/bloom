@@ -95,13 +95,13 @@
 {#snippet menuContent()}
   <Select.Portal>
     <Select.Content sideOffset={8}>
-      <Select.ScrollUpButton>
+      <Select.Scroll.Up>
         {@render arrowUp()}
-      </Select.ScrollUpButton>
+      </Select.Scroll.Up>
       <Select.Viewport>
         {#each groupedItems as section (section.group)}
           <Select.Group>
-            <Select.GroupHeading>{section.group}</Select.GroupHeading>
+            <Select.Group.Heading>{section.group}</Select.Group.Heading>
             {#each section.items as item (item.value)}
               <Select.Item value={item.value} label={item.label} disabled={item.disabled}>
                 {#snippet children({ selected })}
@@ -115,9 +115,9 @@
           </Select.Group>
         {/each}
       </Select.Viewport>
-      <Select.ScrollDownButton>
+      <Select.Scroll.Down>
         {@render arrowDown()}
-      </Select.ScrollDownButton>
+      </Select.Scroll.Down>
     </Select.Content>
   </Select.Portal>
 {/snippet}

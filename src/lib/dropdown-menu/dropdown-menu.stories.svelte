@@ -89,14 +89,14 @@
       <DropdownMenu.Portal>
         <DropdownMenu.Content sideOffset={6} class="w-56">
           <DropdownMenu.Group>
-            <DropdownMenu.GroupHeading>Workspace</DropdownMenu.GroupHeading>
+            <DropdownMenu.Group.Heading>Workspace</DropdownMenu.Group.Heading>
             <DropdownMenu.Item>New transition</DropdownMenu.Item>
             <DropdownMenu.Item>Open workspace</DropdownMenu.Item>
             <DropdownMenu.Item>Share</DropdownMenu.Item>
           </DropdownMenu.Group>
           <DropdownMenu.Separator />
           <DropdownMenu.Group>
-            <DropdownMenu.GroupHeading>Account</DropdownMenu.GroupHeading>
+            <DropdownMenu.Group.Heading>Account</DropdownMenu.Group.Heading>
             <DropdownMenu.Item>Profile</DropdownMenu.Item>
             <DropdownMenu.Item>Billing</DropdownMenu.Item>
             <DropdownMenu.Item disabled>Team settings</DropdownMenu.Item>
@@ -121,15 +121,15 @@
           <DropdownMenu.Item>Open</DropdownMenu.Item>
           <DropdownMenu.Separator />
           <DropdownMenu.Sub>
-            <DropdownMenu.SubTrigger>
+            <DropdownMenu.Sub.Trigger>
               Export as
               {@render ChevronRight()}
-            </DropdownMenu.SubTrigger>
-            <DropdownMenu.SubContent sideOffset={8}>
+            </DropdownMenu.Sub.Trigger>
+            <DropdownMenu.Sub.Content sideOffset={8}>
               <DropdownMenu.Item>PDF summary</DropdownMenu.Item>
               <DropdownMenu.Item>CSV milestones</DropdownMenu.Item>
               <DropdownMenu.Item>JSON archive</DropdownMenu.Item>
-            </DropdownMenu.SubContent>
+            </DropdownMenu.Sub.Content>
           </DropdownMenu.Sub>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
@@ -145,12 +145,12 @@
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content sideOffset={6} class="w-48">
-          <DropdownMenu.CheckboxGroup value={checkedTools}>
-            <DropdownMenu.GroupHeading>Tools</DropdownMenu.GroupHeading>
-            <DropdownMenu.CheckboxItem value="grid">Show grid</DropdownMenu.CheckboxItem>
-            <DropdownMenu.CheckboxItem value="rulers">Show rulers</DropdownMenu.CheckboxItem>
-            <DropdownMenu.CheckboxItem value="snap">Snap to grid</DropdownMenu.CheckboxItem>
-          </DropdownMenu.CheckboxGroup>
+          <DropdownMenu.Checkbox.Group value={checkedTools}>
+            <DropdownMenu.Group.Heading>Tools</DropdownMenu.Group.Heading>
+            <DropdownMenu.Checkbox.Item value="grid">Show grid</DropdownMenu.Checkbox.Item>
+            <DropdownMenu.Checkbox.Item value="rulers">Show rulers</DropdownMenu.Checkbox.Item>
+            <DropdownMenu.Checkbox.Item value="snap">Snap to grid</DropdownMenu.Checkbox.Item>
+          </DropdownMenu.Checkbox.Group>
           <DropdownMenu.Separator />
           <DropdownMenu.Item>Reset to defaults</DropdownMenu.Item>
         </DropdownMenu.Content>
@@ -167,19 +167,19 @@
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content sideOffset={6} class="w-48">
-          <DropdownMenu.RadioGroup value={selectedLayout}>
-            <DropdownMenu.GroupHeading>Layout</DropdownMenu.GroupHeading>
+          <DropdownMenu.Radio.Group value={selectedLayout}>
+            <DropdownMenu.Group.Heading>Layout</DropdownMenu.Group.Heading>
             {#each layouts as layout (layout.value)}
-              <DropdownMenu.RadioItem value={layout.value}>
+              <DropdownMenu.Radio.Item value={layout.value}>
                 {#snippet children({ checked })}
                   {layout.label}
                   {#if checked}
                     {@render Dot()}
                   {/if}
                 {/snippet}
-              </DropdownMenu.RadioItem>
+              </DropdownMenu.Radio.Item>
             {/each}
-          </DropdownMenu.RadioGroup>
+          </DropdownMenu.Radio.Group>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>

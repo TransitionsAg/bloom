@@ -17,24 +17,24 @@
   <div class="mt-4 flex flex-col gap-4 sm:flex-row">
     {#each months as month, index (index)}
       <Calendar.Grid>
-        <Calendar.GridHead>
-          <Calendar.GridRow>
+        <Calendar.Grid.Head>
+          <Calendar.Grid.Row>
             {#each weekdays as day, index (index)}
-              <Calendar.HeadCell>{day.slice(0, 2)}</Calendar.HeadCell>
+              <Calendar.Grid.Head.Cell>{day.slice(0, 2)}</Calendar.Grid.Head.Cell>
             {/each}
-          </Calendar.GridRow>
-        </Calendar.GridHead>
-        <Calendar.GridBody>
+          </Calendar.Grid.Row>
+        </Calendar.Grid.Head>
+        <Calendar.Grid.Body>
           {#each month.weeks as weekDates, index (index)}
-            <Calendar.GridRow>
+            <Calendar.Grid.Row>
               {#each weekDates as date, index (index)}
-                <Calendar.Cell {date} month={month.value}>
-                  <Calendar.Day>{date.day}</Calendar.Day>
-                </Calendar.Cell>
+                <Calendar.Grid.Cell {date} month={month.value}>
+                  <Calendar.Grid.Day>{date.day}</Calendar.Grid.Day>
+                </Calendar.Grid.Cell>
               {/each}
-            </Calendar.GridRow>
+            </Calendar.Grid.Row>
           {/each}
-        </Calendar.GridBody>
+        </Calendar.Grid.Body>
       </Calendar.Grid>
     {/each}
   </div>
@@ -44,9 +44,9 @@
   <Calendar.Root weekdayFormat="short" fixedWeeks type="single" value={selectedDate}>
     {#snippet children({ months, weekdays })}
       <Calendar.Header>
-        <Calendar.PrevButton aria-label="Previous month" />
-        <Calendar.Heading />
-        <Calendar.NextButton aria-label="Next month" />
+        <Calendar.Header.Prev aria-label="Previous month" />
+        <Calendar.Header.Heading />
+        <Calendar.Header.Next aria-label="Next month" />
       </Calendar.Header>
       {@render calendarGrid(months, weekdays)}
     {/snippet}
@@ -57,8 +57,8 @@
   <Calendar.Root weekdayFormat="short" fixedWeeks type="single" value={selectedDate}>
     {#snippet children({ months, weekdays })}
       <Calendar.Header>
-        <Calendar.MonthSelect aria-label="Select month" class="w-full" />
-        <Calendar.YearSelect aria-label="Select year" />
+        <Calendar.Select.Month aria-label="Select month" class="w-full" />
+        <Calendar.Select.Year aria-label="Select year" />
       </Calendar.Header>
       {@render calendarGrid(months, weekdays)}
     {/snippet}
@@ -76,9 +76,9 @@
   >
     {#snippet children({ months, weekdays })}
       <Calendar.Header>
-        <Calendar.PrevButton aria-label="Previous months" />
-        <Calendar.Heading />
-        <Calendar.NextButton aria-label="Next months" />
+        <Calendar.Header.Prev aria-label="Previous months" />
+        <Calendar.Header.Heading />
+        <Calendar.Header.Next aria-label="Next months" />
       </Calendar.Header>
       {@render calendarGrid(months, weekdays)}
     {/snippet}

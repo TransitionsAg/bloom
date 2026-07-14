@@ -71,8 +71,8 @@
           <Command.Empty>No matching command found.</Command.Empty>
 
           <Command.Group>
-            <Command.GroupHeading>Suggestions</Command.GroupHeading>
-            <Command.GroupItems>
+            <Command.Group.Heading>Suggestions</Command.Group.Heading>
+            <Command.Group.Items>
               {#each suggestions as item (item.value)}
                 <Command.Item value={item.value} keywords={item.keywords}>
                   <span class="flex size-7 items-center justify-center rounded bg-muted typo-xs text-foreground">
@@ -84,14 +84,14 @@
                   </span>
                 </Command.Item>
               {/each}
-            </Command.GroupItems>
+            </Command.Group.Items>
           </Command.Group>
 
           <Command.Separator />
 
           <Command.Group>
-            <Command.GroupHeading>Records</Command.GroupHeading>
-            <Command.GroupItems>
+            <Command.Group.Heading>Records</Command.Group.Heading>
+            <Command.Group.Items>
               {#each records as item (item.value)}
                 <Command.Item value={item.value} keywords={item.keywords}>
                   <span class="size-2 rounded bg-primary"></span>
@@ -101,21 +101,21 @@
                   </span>
                 </Command.Item>
               {/each}
-            </Command.GroupItems>
+            </Command.Group.Items>
           </Command.Group>
 
           <Command.Separator />
 
           <Command.Group>
-            <Command.GroupHeading>Links</Command.GroupHeading>
-            <Command.GroupItems>
-              <Command.LinkItem href="#docs" value="docs" keywords={["help", "reference"]}>
+            <Command.Group.Heading>Links</Command.Group.Heading>
+            <Command.Group.Items>
+              <Command.Link href="#docs" value="docs" keywords={["help", "reference"]}>
                 <span class="size-2 rounded bg-secondary"></span>
                 <span class="flex flex-1 items-center justify-between gap-4">
                   <span class="font-medium">Open documentation</span>
                   <span class="text-xs font-medium text-muted-foreground">Link</span>
                 </span>
-              </Command.LinkItem>
+              </Command.Link>
               <Command.Item value="archive" disabled>
                 <span class="size-2 rounded bg-disabled"></span>
                 <span class="flex flex-1 items-center justify-between gap-4">
@@ -123,7 +123,7 @@
                   <span class="text-xs font-medium text-muted-foreground">Disabled</span>
                 </span>
               </Command.Item>
-            </Command.GroupItems>
+            </Command.Group.Items>
           </Command.Group>
         </Command.Viewport>
       </Command.List>

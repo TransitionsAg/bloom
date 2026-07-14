@@ -1,17 +1,14 @@
 import Arrow from "./combobox-arrow.svelte"
-import Content from "./combobox-content.svelte"
-import ContentStatic from "./combobox-content-static.svelte"
-import Group from "./combobox-group.svelte"
-import GroupHeading from "./combobox-group-heading.svelte"
 import Input from "./combobox-input.svelte"
 import Item from "./combobox-item.svelte"
 import Portal from "./combobox-portal.svelte"
 import Root from "./combobox-root.svelte"
-import ScrollDownButton from "./combobox-scroll-down-button.svelte"
-import ScrollUpButton from "./combobox-scroll-up-button.svelte"
 import Separator from "./combobox-separator.svelte"
 import Trigger from "./combobox-trigger.svelte"
 import Viewport from "./combobox-viewport.svelte"
+import { Content } from "./content/index.js"
+import { Group } from "./group/index.js"
+import { Scroll } from "./scroll/index.js"
 
 const Combobox = Object.assign(Root, {
   Root,
@@ -21,29 +18,10 @@ const Combobox = Object.assign(Root, {
   Trigger,
   Portal,
   Content,
-  ContentStatic,
   Item,
-  Group,
-  GroupHeading,
   Viewport,
-  ScrollDownButton,
-  ScrollUpButton,
+  Group,
+  Scroll,
 })
 
-export {
-  Arrow,
-  Combobox,
-  Content,
-  ContentStatic,
-  Group,
-  GroupHeading,
-  Input,
-  Item,
-  Portal,
-  Root,
-  ScrollDownButton,
-  ScrollUpButton,
-  Separator,
-  Trigger,
-  Viewport,
-}
+export { Combobox }

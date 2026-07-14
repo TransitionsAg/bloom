@@ -31,21 +31,7 @@ const Stepper = Object.assign(Root, {
   Progress,
 })
 
-export {
-  Stepper,
-  Content,
-  Indicator,
-  Item,
-  ItemRoot,
-  List,
-  Progress,
-  Root,
-  Separator,
-  Trigger,
-  TriggerNext,
-  TriggerPrev,
-  TriggerRoot,
-}
+export { Stepper }
 
 export type {
   StepperOrientation,

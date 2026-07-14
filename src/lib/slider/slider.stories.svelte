@@ -46,11 +46,11 @@
       {#snippet children({ tickItems })}
         <Slider.Range />
         <Slider.Thumb index={0} aria-label="Progress">
-          <Slider.ThumbLabel index={0}>{labeledValue}</Slider.ThumbLabel>
+          <Slider.Thumb.Label index={0}>{labeledValue}</Slider.Thumb.Label>
         </Slider.Thumb>
         {#each tickItems as { index } (index)}
           <Slider.Tick {index} />
-          <Slider.TickLabel {index}>{index * 25}</Slider.TickLabel>
+          <Slider.Tick.Label {index}>{index * 25}</Slider.Tick.Label>
         {/each}
       {/snippet}
     </Slider.Root>

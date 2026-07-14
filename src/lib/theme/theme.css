@@ -8,8 +8,6 @@
   --animate-accordion-up: accordion-up 0.2s ease-out;
   --animate-collapsible-down: collapsible-down 0.2s ease-out;
   --animate-collapsible-up: collapsible-up 0.2s ease-out;
-  --animate-dialog-content-in: dialog-content-in 0.2s ease-out;
-  --animate-dialog-content-out: dialog-content-out 0.15s ease-in;
   --animate-dialog-overlay-in: dialog-overlay-in 0.2s ease-out;
   --animate-dialog-overlay-out: dialog-overlay-out 0.15s ease-in;
   --animate-nav-menu-enter-from-left: nav-menu-enter-from-left 0.2s ease;
@@ -28,16 +26,16 @@
   --color-primary-accent-foreground: var(--color-foreground);
 
   --color-secondary: #f7f7f7;
-  --color-secondary-accent: #f4f4f4;
+  --color-secondary-accent: #f0f0f0;
   --color-secondary-foreground: #222222;
 
-  --color-muted: #f7f7f7;
+  --color-muted: var(--color-secondary);
   --color-muted-accent: #ebebeb;
   --color-muted-foreground: #737373;
 
-  --color-disabled: #ebebeb;
-  --color-disabled-foreground: #737373;
-  --color-disabled-border: #ececfd;
+  --color-disabled: #ededed;
+  --color-disabled-foreground: #a3a3a3;
+  --color-disabled-border: #f2f2fa;
 
   --color-border: #ececfd;
   --color-separator: #ececfd;
@@ -48,14 +46,13 @@
   --color-field-accent: var(--color-secondary-accent);
   --color-field-foreground: var(--color-secondary-foreground);
 
-  --color-surface: #fbfbfe;
+  --color-surface: #ffffff;
   --color-surface-accent: #f7f7f7;
 
-  --color-caption: #737373;
+  --color-caption: var(--color-muted-foreground);
 
   --color-destructive: #a91101;
   --color-destructive-accent: #7f0d01;
-  --color-destructive-background: #fdbbb4;
   --color-destructive-foreground: #fbfbfe;
 
   @keyframes accordion-down {
@@ -109,28 +106,6 @@
     }
     to {
       opacity: 0;
-    }
-  }
-
-  @keyframes dialog-content-in {
-    from {
-      opacity: 0;
-      transform: translate(-50%, -48%) scale(0.96);
-    }
-    to {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
-  }
-
-  @keyframes dialog-content-out {
-    from {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-    }
-    to {
-      opacity: 0;
-      transform: translate(-50%, -48%) scale(0.96);
     }
   }
 

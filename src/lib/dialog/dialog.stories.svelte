@@ -85,7 +85,7 @@
         </div>
 
         <Dialog.Root>
-          <Dialog.Trigger>Open confirmation</Dialog.Trigger>
+          <Dialog.Trigger size="sm">Open confirmation</Dialog.Trigger>
           <Dialog.Portal>
             <Dialog.Overlay />
             <Dialog.Content class="sm:max-w-md">

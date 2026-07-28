@@ -10,7 +10,7 @@
         primary:
           "bg-primary text-primary-foreground hover:bg-primary-accent active:bg-primary-accent",
         secondary:
-          "bg-secondary text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent active:bg-secondary-accent",
+          "bg-secondary text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent hover:inset-ring-border-accent active:bg-secondary-accent active:inset-ring-border-accent",
         destructive:
           "bg-destructive text-destructive-foreground hover:bg-destructive-accent active:bg-destructive-accent",
         link: "bg-transparent relative [&::after]:content-[''] [&::after]:absolute [&::after]:left-0 [&::after]:-bottom-1 [&::after]:block [&::after]:h-[2px] [&::after]:w-full [&::after]:bg-current [&::after]:scale-x-0 [&::after]:transition-transform [&::after]:duration-200 [&::after]:origin-center hover:[&::after]:scale-x-100",

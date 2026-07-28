@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "peer inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded border-2 border-border bg-field text-primary-foreground transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-[readonly]:cursor-default data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=unchecked]:hover:bg-muted",
+    base: "peer inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded border-2 border-border bg-field text-primary-foreground transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-[readonly]:cursor-default data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=unchecked]:hover:bg-muted data-[state=unchecked]:hover:border-border-accent",
   })
 
   export type Props = ComponentProps<typeof Checkbox.Root>

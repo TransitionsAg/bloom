@@ -89,7 +89,7 @@
               <li class="row-span-2">
                 <NavigationMenu.Link
                   href="/platform"
-                  class="flex h-full min-h-44 w-full flex-col items-start justify-end gap-3 rounded-lg border-2 border-border bg-secondary p-5 hover:bg-secondary-accent"
+                  class="flex h-full min-h-44 w-full flex-col items-start justify-end gap-3 rounded-lg border-2 border-border bg-secondary p-5 hover:border-border-accent hover:bg-secondary-accent"
                 >
                   <span
                     class="inline-flex size-10 items-center justify-center rounded bg-primary text-lg font-extrabold text-primary-foreground"

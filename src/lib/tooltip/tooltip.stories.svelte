@@ -35,7 +35,7 @@
     <div class="grid w-fit grid-cols-3 gap-3">
       <div></div>
       <Tooltip.Root>
-        <Tooltip.Trigger class="rounded border-2 border-border bg-surface px-4 py-2 typo-sm hover:bg-muted hover:text-foreground">
+        <Tooltip.Trigger class="rounded border-2 border-border bg-surface px-4 py-2 typo-sm hover:border-border-accent hover:bg-muted hover:text-foreground">
           Top
         </Tooltip.Trigger>
         <Tooltip.Portal>
@@ -48,7 +48,7 @@
       <div></div>
 
       <Tooltip.Root>
-        <Tooltip.Trigger class="rounded border-2 border-border bg-surface px-4 py-2 typo-sm hover:bg-muted hover:text-foreground">
+        <Tooltip.Trigger class="rounded border-2 border-border bg-surface px-4 py-2 typo-sm hover:border-border-accent hover:bg-muted hover:text-foreground">
           Left
         </Tooltip.Trigger>
         <Tooltip.Portal>
@@ -62,7 +62,7 @@
         Trigger sides
       </div>
       <Tooltip.Root>
-        <Tooltip.Trigger class="rounded border-2 border-border bg-surface px-4 py-2 typo-sm hover:bg-muted hover:text-foreground">
+        <Tooltip.Trigger class="rounded border-2 border-border bg-surface px-4 py-2 typo-sm hover:border-border-accent hover:bg-muted hover:text-foreground">
           Right
         </Tooltip.Trigger>
         <Tooltip.Portal>
@@ -75,7 +75,7 @@
 
       <div></div>
       <Tooltip.Root>
-        <Tooltip.Trigger class="rounded border-2 border-border bg-surface px-4 py-2 typo-sm hover:bg-muted hover:text-foreground">
+        <Tooltip.Trigger class="rounded border-2 border-border bg-surface px-4 py-2 typo-sm hover:border-border-accent hover:bg-muted hover:text-foreground">
           Bottom
         </Tooltip.Trigger>
         <Tooltip.Portal>
@@ -93,7 +93,7 @@
 <Story name="Instant" asChild>
   <Tooltip.Provider delayDuration={0}>
     <Tooltip.Root>
-      <Tooltip.Trigger class="rounded bg-secondary px-5 py-3 font-semibold text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent hover:text-secondary-foreground">
+      <Tooltip.Trigger class="rounded bg-secondary px-5 py-3 font-semibold text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent hover:inset-ring-border-accent hover:text-secondary-foreground">
         No delay
       </Tooltip.Trigger>
       {@render Tip("Instant tooltip", "The provider can remove the default hover delay for dense interfaces.")}

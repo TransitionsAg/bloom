@@ -5,7 +5,7 @@
   import { getStepperContext } from "./stepper-context.js"
 
   export const variants = cva({
-    base: "inline-flex cursor-pointer items-center justify-center rounded bg-secondary px-5 py-3 typo-p text-secondary-foreground transition-all inset-ring-2 inset-ring-border hover:bg-secondary-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:bg-disabled disabled:text-disabled-foreground disabled:opacity-50 active:scale-[0.98]",
+    base: "inline-flex cursor-pointer items-center justify-center rounded bg-secondary px-5 py-3 typo-p text-secondary-foreground transition-all inset-ring-2 inset-ring-border hover:bg-secondary-accent hover:inset-ring-border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:bg-disabled disabled:text-disabled-foreground disabled:opacity-50 active:scale-[0.98]",
   })
 
   export type Props = HTMLButtonAttributes

@@ -12,7 +12,7 @@
   export const variants = cva({
     // Heading sizes/weights mirror Bloom's typo-h* scale; set as utilities so
     // they win over Tailwind's preflight reset inside the contenteditable.
-    base: "flex min-h-24 w-full min-w-0 flex-col rounded border-2 border-border bg-field px-4 py-3 typo-md text-foreground transition-all hover:bg-field-accent focus-within:border-primary focus-within:bg-field focus-within:outline-none aria-invalid:border-destructive aria-invalid:focus-within:border-destructive data-disabled:cursor-not-allowed data-disabled:border-disabled data-disabled:bg-disabled data-disabled:text-disabled-foreground data-disabled:hover:bg-disabled [&_.tiptap>*+*]:mt-2 [&_.tiptap_h1]:text-4xl [&_.tiptap_h1]:font-extrabold [&_.tiptap_h2]:text-3xl [&_.tiptap_h2]:font-extrabold [&_.tiptap_h3]:text-2xl [&_.tiptap_h3]:font-extrabold [&_.tiptap_h4]:text-xl [&_.tiptap_h4]:font-extrabold",
+    base: "flex min-h-24 w-full min-w-0 flex-col rounded border-2 border-border bg-field px-4 py-3 typo-md text-foreground transition-all hover:bg-field-accent hover:border-border-accent focus-within:border-primary focus-within:bg-field focus-within:outline-none aria-invalid:border-destructive aria-invalid:focus-within:border-destructive data-disabled:cursor-not-allowed data-disabled:border-disabled data-disabled:bg-disabled data-disabled:text-disabled-foreground data-disabled:hover:bg-disabled [&_.tiptap>*+*]:mt-2 [&_.tiptap_h1]:text-4xl [&_.tiptap_h1]:font-extrabold [&_.tiptap_h2]:text-3xl [&_.tiptap_h2]:font-extrabold [&_.tiptap_h3]:text-2xl [&_.tiptap_h3]:font-extrabold [&_.tiptap_h4]:text-xl [&_.tiptap_h4]:font-extrabold",
   })
 
   export type Props = {

@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "inline-flex items-center rounded-lg inset-ring-2 inset-ring-border bg-surface text-muted-foreground data-[orientation=vertical]:min-h-0 data-[orientation=vertical]:min-w-44 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+    base: "relative inline-flex items-center rounded-lg bg-surface text-muted-foreground after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring-2 after:inset-ring-border has-[[data-tabs-trigger]:hover]:after:inset-ring-border-accent data-[orientation=vertical]:min-h-0 data-[orientation=vertical]:min-w-44 data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
   })
 
   export type Props = ComponentProps<typeof Tabs.List>

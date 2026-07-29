@@ -4,7 +4,7 @@
     import type { HTMLAttributes } from "svelte/elements";
 
   export const variants = cva({
-    base: "flex flex-row rounded bg-secondary inset-ring-2 inset-ring-border",
+    base: "relative flex flex-row rounded bg-secondary after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring-2 after:inset-ring-border has-[[data-pagination-page]:hover]:after:inset-ring-border-accent",
   })
 
   export type Props = WithElementRef<HTMLAttributes<HTMLDivElement>, HTMLDivElement>

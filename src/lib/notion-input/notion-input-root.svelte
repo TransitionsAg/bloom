@@ -108,7 +108,9 @@
               bulletList: { HTMLAttributes: { class: "list-disc pl-5" } },
               orderedList: { HTMLAttributes: { class: "list-decimal pl-5" } },
               blockquote: {
-                HTMLAttributes: { class: "border-l-2 border-border pl-3 text-muted-foreground" },
+                HTMLAttributes: {
+                  class: "border-l-2 border-border pl-3 text-muted-foreground hover:border-border-accent",
+                },
               },
               code: { HTMLAttributes: { class: "rounded bg-muted px-1 py-0.5 font-mono text-[0.9em]" } },
               codeBlock: { HTMLAttributes: { class: "rounded bg-muted p-3 font-mono text-sm" } },

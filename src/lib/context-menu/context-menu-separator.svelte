@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "h-0.5 bg-border",
+    base: "h-0.5 bg-border transition-colors [[role=menu]:has([data-highlighted])_&]:bg-border-accent",
   })
 
   export type Props = ComponentProps<typeof ContextMenu.Separator>

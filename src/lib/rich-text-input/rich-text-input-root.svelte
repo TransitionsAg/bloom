@@ -12,7 +12,7 @@
   export const variants = cva({
     // Heading sizes/weights mirror Bloom's typo-h* scale; set as utilities so
     // they win over Tailwind's preflight reset inside the contenteditable.
-    base: "flex min-h-24 w-full min-w-0 flex-col rounded border-2 border-border bg-field px-4 py-3 typo-md text-foreground transition-all hover:bg-field-accent hover:border-border-accent focus-within:border-primary focus-within:bg-field focus-within:outline-none aria-invalid:border-destructive aria-invalid:focus-within:border-destructive data-disabled:cursor-not-allowed data-disabled:border-disabled data-disabled:bg-disabled data-disabled:text-disabled-foreground data-disabled:hover:bg-disabled [&_.tiptap>*+*]:mt-2 [&_.tiptap_h1]:text-4xl [&_.tiptap_h1]:font-extrabold [&_.tiptap_h2]:text-3xl [&_.tiptap_h2]:font-extrabold [&_.tiptap_h3]:text-2xl [&_.tiptap_h3]:font-extrabold [&_.tiptap_h4]:text-xl [&_.tiptap_h4]:font-extrabold",
+    base: "flex min-h-24 w-full min-w-0 flex-col rounded border-2 border-border bg-field px-4 py-3 typo-md text-foreground transition-all hover:bg-field-accent hover:border-border-accent focus-within:border-primary hover:focus-within:border-primary focus-within:bg-field hover:focus-within:bg-field focus-within:outline-none aria-invalid:border-destructive aria-invalid:focus-within:border-destructive data-disabled:cursor-not-allowed data-disabled:border-disabled data-disabled:bg-disabled data-disabled:text-disabled-foreground data-disabled:hover:bg-disabled [&_.tiptap>*+*]:mt-2 [&_.tiptap_h1]:text-4xl [&_.tiptap_h1]:font-extrabold [&_.tiptap_h2]:text-3xl [&_.tiptap_h2]:font-extrabold [&_.tiptap_h3]:text-2xl [&_.tiptap_h3]:font-extrabold [&_.tiptap_h4]:text-xl [&_.tiptap_h4]:font-extrabold",
   })
 
   export type Props = {
@@ -56,7 +56,10 @@
               bulletList: { HTMLAttributes: { class: "list-disc pl-5" } },
               orderedList: { HTMLAttributes: { class: "list-decimal pl-5" } },
               blockquote: {
-                HTMLAttributes: { class: "border-l-2 border-border pl-3 text-muted-foreground" },
+                HTMLAttributes: {
+                  class:
+                    "border-l-2 border-border pl-3 text-muted-foreground [[data-bloom-rich-text-input]:hover_&]:border-border-accent",
+                },
               },
               code: { HTMLAttributes: { class: "rounded bg-muted px-1 py-0.5 font-mono text-[0.9em]" } },
               codeBlock: { HTMLAttributes: { class: "rounded bg-muted p-3 font-mono text-sm" } },

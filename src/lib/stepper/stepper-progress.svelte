@@ -5,7 +5,7 @@
   import { getStepperContext } from "./stepper-context.js"
 
   export const variants = cva({
-    base: "h-2 w-full overflow-hidden rounded-full bg-muted inset-ring-2 inset-ring-border",
+    base: "relative h-2 w-full overflow-hidden rounded-full bg-muted after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring-2 after:inset-ring-border",
   })
 
   export type Props = HTMLAttributes<HTMLDivElement>

@@ -61,7 +61,7 @@
         <p class="typo-sm text-foreground">Command palette</p>
         <p class="typo-label text-muted-foreground">Search actions, records, and links.</p>
       </div>
-      <kbd class="rounded border border-border bg-background px-2 py-1 text-xs font-medium text-caption">Ctrl K</kbd>
+      <kbd class="rounded border-2 border-border bg-background px-2 py-1 text-xs font-medium text-caption">Ctrl K</kbd>
     </div>
 
     <Command.Root value="open-board">

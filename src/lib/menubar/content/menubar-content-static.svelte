@@ -5,7 +5,7 @@
   import { fade } from "svelte/transition"
 
   export const variants = cva({
-    base: "z-50 min-w-44 overflow-hidden rounded-lg border-2 border-border bg-surface text-foreground shadow-lg outline-none",
+    base: "z-50 min-w-44 overflow-hidden rounded-lg border-2 border-border bg-surface text-foreground shadow-lg outline-none transition-colors has-[[data-highlighted]]:border-border-accent",
   })
 
   export type Props = ComponentProps<typeof Menubar.ContentStatic>

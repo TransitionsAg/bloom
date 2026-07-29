@@ -35,7 +35,9 @@
   >
     {#snippet children({ checked })}
       <span
-        class="inline-flex size-5 shrink-0 items-center justify-center rounded-full border-2 {checked ? 'border-primary bg-primary' : 'border-border bg-field'} transition-all"
+        class="inline-flex size-5 shrink-0 items-center justify-center rounded-full border-2 {checked
+          ? 'border-primary bg-primary'
+          : 'border-border bg-field [[data-radio-group-item][data-state=unchecked]:hover_&]:border-border-accent'} transition-all"
       >
         {#if checked}
           <span class="size-2 rounded-full bg-primary-foreground"></span>

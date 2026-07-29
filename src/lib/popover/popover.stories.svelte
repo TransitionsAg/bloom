@@ -75,7 +75,7 @@
 
 <Story name="Hover" asChild>
   <Popover.Root>
-    <Popover.Trigger openOnHover openDelay={200} closeDelay={100} class="bg-secondary text-secondary-foreground hover:bg-secondary-accent data-[state=open]:bg-secondary-accent">
+    <Popover.Trigger openOnHover openDelay={200} closeDelay={100} class="bg-secondary text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent hover:inset-ring-border-accent data-[state=open]:bg-secondary-accent data-[state=open]:inset-ring-border-accent">
       Hover profile
     </Popover.Trigger>
     <Popover.Portal>

@@ -16,7 +16,7 @@
     base: "flex w-full cursor-pointer items-center gap-2 rounded px-2 py-1.5 text-left transition-colors",
     variants: {
       active: {
-        true: "bg-muted-accent",
+        true: "bg-muted-accent [&>span:first-child]:border-border-accent",
         false: "",
       },
     },

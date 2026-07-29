@@ -26,7 +26,7 @@
 
         <div class="grid gap-2">
           {#each rows as row, index}
-            <div class="rounded border border-border bg-background p-3">
+            <div class="rounded border-2 border-border bg-background p-3">
               <p class="typo-sm">{row}</p>
               <p class="mt-1 text-xs font-medium text-muted-foreground">
                 Owner {index + 1} updated dependencies and next actions.
@@ -56,7 +56,7 @@
     <ScrollArea.Viewport>
       <div class="flex w-max gap-3 p-5">
         {#each columns as column}
-          <section class="w-48 rounded border border-border bg-background p-4">
+          <section class="w-48 rounded border-2 border-border bg-background p-4">
             <h3 class="typo-sm">{column}</h3>
             <p class="mt-2 typo-label text-muted-foreground">
               Status, owner, risks, and handoff notes for this transition stage.
@@ -77,7 +77,7 @@
     <ScrollArea.Viewport>
       <div class="grid w-[640px] grid-cols-3 gap-3 p-5">
         {#each rows.slice(0, 12) as row, index}
-          <div class="rounded border border-border bg-background p-3">
+          <div class="rounded border-2 border-border bg-background p-3">
             <p class="typo-sm">{row}</p>
             <p class="mt-1 text-xs font-medium text-muted-foreground">
               Stage {columns[index % columns.length]} includes long-form notes and dependencies.

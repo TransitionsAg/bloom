@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "relative w-full overflow-hidden rounded-full bg-muted inset-ring-1 inset-ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[disabled]:bg-disabled data-[disabled]:inset-ring-disabled-border",
+    base: "relative w-full overflow-hidden rounded-full bg-muted after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring-2 after:inset-ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[disabled]:bg-disabled data-[disabled]:after:inset-ring-disabled-border",
     variants: {
       size: {
         sm: "h-2",

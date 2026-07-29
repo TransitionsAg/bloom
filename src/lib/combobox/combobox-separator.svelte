@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "my-1 h-px bg-separator",
+    base: "my-1 h-0.5 bg-separator",
   })
 
   export type Props = ComponentProps<typeof Combobox.Separator>

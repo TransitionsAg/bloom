@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "relative overflow-hidden rounded-lg border-2 border-border bg-surface text-foreground",
+    base: "relative overflow-hidden rounded-lg border-2 border-border bg-surface text-foreground transition-colors has-[[data-scroll-area-scrollbar]:hover]:border-border-accent",
   })
 
   export type Props = ComponentProps<typeof ScrollArea.Root>

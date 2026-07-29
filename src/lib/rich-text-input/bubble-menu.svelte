@@ -88,7 +88,7 @@
   >
     <Code class="size-4" weight="bold" />
   </button>
-  <div class="mx-0.5 h-5 w-px bg-border"></div>
+  <div class="mx-0.5 h-5 w-0.5 bg-border"></div>
   <button
     type="button"
     aria-label="Heading 1"

@@ -44,9 +44,9 @@
     <Switch.Root {id} aria-labelledby={`${id}-label`} {...props}>
       <Switch.Thumb />
     </Switch.Root>
-    <label for={id} class="grid gap-1 typo-label leading-none text-foreground">
-      <span id={`${id}-label`} class="font-semibold">{label}</span>
-      <span class="text-muted-foreground">{description}</span>
+    <label for={id} class="grid gap-0.5 text-foreground peer-disabled:[&>*]:text-disabled-foreground">
+      <span id={`${id}-label`} class="typo-sm">{label}</span>
+      <span class="typo-caption">{description}</span>
     </label>
   </div>
 {/snippet}
@@ -54,7 +54,7 @@
 <Story name="Default" args={{ checked: true }} />
 
 <Story name="Settings" asChild>
-  <div class="grid max-w-lg gap-4 rounded-lg border-2 border-border bg-surface p-6">
+  <div class="grid max-w-lg gap-4 rounded-xl border-2 border-border bg-surface p-6">
     {@render row("switch-notifications", "Product notifications", "Receive release notes and workspace activity.", { checked: true, name: "notifications" })}
     {@render row("switch-digest", "Weekly digest", "Send a concise summary every Monday morning.")}
     {@render row("switch-security", "Security alerts", "Important account and access notifications stay enabled.", { checked: true, disabled: true })}
@@ -62,7 +62,7 @@
 </Story>
 
 <Story name="States" asChild>
-  <div class="flex flex-wrap items-center gap-4 rounded-lg border-2 border-border bg-surface p-6">
+  <div class="flex flex-wrap items-center gap-4 rounded-xl border-2 border-border bg-surface p-6">
     <Switch.Root aria-label="Unchecked">
       <Switch.Thumb />
     </Switch.Root>
@@ -79,7 +79,7 @@
 </Story>
 
 <Story name="Form Value" asChild>
-  <form class="grid max-w-lg gap-4 rounded-lg border-2 border-border bg-surface p-6">
+  <form class="grid max-w-lg gap-4 rounded-xl border-2 border-border bg-surface p-6">
     {@render row("switch-marketing", "Marketing opt-in", "Submits a custom value when checked.", { name: "marketing", value: "accepted", required: true })}
   </form>
 </Story>

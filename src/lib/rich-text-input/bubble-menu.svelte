@@ -1,6 +1,6 @@
 <script lang="ts" module>
   import type { Editor } from "@tiptap/core"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import {
     Code,
     ListBullets,
@@ -18,7 +18,7 @@
   })
 
   const menuButton = cva({
-    base: "inline-flex size-8 cursor-pointer items-center justify-center rounded text-foreground transition-colors hover:bg-muted-accent data-active:bg-primary data-active:text-primary-foreground data-active:hover:bg-primary-accent",
+    base: "inline-flex size-8 cursor-pointer items-center justify-center rounded text-foreground transition-colors hover:bg-muted-accent data-active:bg-primary-soft data-active:text-primary-ink data-active:hover:bg-primary-soft-accent",
   })
 
   export type Props = {

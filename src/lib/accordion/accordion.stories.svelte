@@ -6,19 +6,19 @@
   const items = [
     {
       value: "meaning",
-      title: "What is the meaning of life?",
+      title: "What counts as a regenerative practice?",
       content:
-        "To become a better person, to help others, and to leave the world a better place than you found it.",
+        "Anything that leaves the soil healthier than it was: cover crops, reduced tillage, diverse rotations and living roots through the winter.",
     },
     {
       value: "better",
-      title: "How do I become a better person?",
-      content: "Read books, listen to podcasts, and surround yourself with people who inspire you.",
+      title: "How long does a transition take?",
+      content: "Most farms see measurable change in three to five seasons. We plan the first year with you, field by field.",
     },
     {
       value: "help",
-      title: "What is the best way to help others?",
-      content: "Give them your time, attention, and love.",
+      title: "Who pays for the first assessment?",
+      content: "Your buyer or cooperative usually does. Ask your advisor and we will set it up together.",
     },
   ]
 
@@ -29,7 +29,7 @@
 </script>
 
 {#snippet indicator()}
-  <span class="inline-flex size-8 items-center justify-center rounded bg-transparent transition-all hover:bg-muted-accent">
+  <span class="inline-flex size-8 items-center justify-center rounded-md">
     <svg
       class="size-[18px]"
       viewBox="0 0 20 20"

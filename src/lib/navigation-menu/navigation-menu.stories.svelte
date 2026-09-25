@@ -68,7 +68,7 @@
 
 {#snippet MenuLink(item: NavigationItem)}
   <li>
-    <NavigationMenu.Link href={item.href} class="flex w-full flex-col items-start gap-1 rounded p-3 text-left hover:bg-muted">
+    <NavigationMenu.Link href={item.href} class="flex w-full flex-col items-start gap-1 rounded-lg p-3 text-left hover:bg-surface-accent">
       <span class="typo-sm text-foreground">{item.title}</span>
       <span class="typo-label leading-snug text-muted-foreground">{item.description}</span>
     </NavigationMenu.Link>
@@ -89,14 +89,14 @@
               <li class="row-span-2">
                 <NavigationMenu.Link
                   href="/platform"
-                  class="flex h-full min-h-44 w-full flex-col items-start justify-end gap-3 rounded-lg border-2 border-border bg-secondary p-5 hover:border-border-accent hover:bg-secondary-accent"
+                  class="flex h-full min-h-44 w-full flex-col items-start justify-end gap-3 rounded-lg bg-primary-soft p-5 transition-colors hover:bg-primary-soft-accent"
                 >
                   <span
-                    class="inline-flex size-10 items-center justify-center rounded bg-primary text-lg font-extrabold text-primary-foreground"
-                  >B</span>
+                    class="inline-flex size-10 rounded-leaf bg-primary" aria-hidden="true"
+                  ></span>
                   <span class="grid gap-1">
-                    <span class="text-lg font-extrabold text-foreground">Bloom platform</span>
-                    <span class="typo-label leading-snug text-muted-foreground">
+                    <span class="typo-title text-primary-950">Bloom platform</span>
+                    <span class="typo-label leading-snug text-primary-800">
                       Coordinate regenerative transition work from first assessment to verified outcomes.
                     </span>
                   </span>
@@ -124,7 +124,7 @@
         </NavigationMenu.Item>
 
         <NavigationMenu.Item>
-          <NavigationMenu.Link href="/pricing" class="h-10 px-4 py-2">Pricing</NavigationMenu.Link>
+          <NavigationMenu.Link href="/pricing" class="h-9 px-3.5">Pricing</NavigationMenu.Link>
         </NavigationMenu.Item>
 
         <NavigationMenu.Item>
@@ -145,12 +145,12 @@
   <div class="flex min-h-72 w-full p-6">
     <NavigationMenu.Root orientation="vertical" class="items-start">
       <NavigationMenu.List>
-        <NavigationMenu.Item value="field-team">
+        <NavigationMenu.Item value="field-team" class="relative">
           <NavigationMenu.Trigger>
             Field team
             {@render Chevron()}
           </NavigationMenu.Trigger>
-          <NavigationMenu.Content class="left-full top-0 ml-3">
+          <NavigationMenu.Content class="left-full top-0 ml-3 rounded-xl border-2 border-border bg-surface shadow-lg">
             <ul class="grid w-72 list-none gap-2 p-3">
               {@render MenuLink({
                 href: "/field-visits",
@@ -166,7 +166,7 @@
           </NavigationMenu.Content>
         </NavigationMenu.Item>
         <NavigationMenu.Item>
-          <NavigationMenu.Link href="/settings" class="h-10 px-4 py-2">Settings</NavigationMenu.Link>
+          <NavigationMenu.Link href="/settings" class="h-9 justify-start px-3.5">Settings</NavigationMenu.Link>
         </NavigationMenu.Item>
       </NavigationMenu.List>
     </NavigationMenu.Root>

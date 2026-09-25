@@ -47,8 +47,8 @@
     {#each pages as page (page.key)}
       {#if page.type === "ellipsis"}
         <span
-          class="inline-flex size-10 select-none items-center justify-center typo-sm text-muted-foreground"
-          >...</span
+          class="inline-flex size-8 select-none items-center justify-center typo-sm text-muted-foreground"
+          >…</span
         >
       {:else}
         <Pagination.Page {page}>{page.value}</Pagination.Page>
@@ -105,7 +105,7 @@
         <div class="flex items-center gap-1">
           {#each pages as page (page.key)}
             {#if page.type === "ellipsis"}
-              <span class="px-2 text-muted-foreground">...</span>
+              <span class="px-2 text-muted-foreground">…</span>
             {:else}
               <Pagination.Page {page} class="rounded-full"
                 >{page.value}</Pagination.Page

@@ -1,7 +1,7 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf"
 
-  import { Popover } from "../index.ts"
+  import { Avatar, Input, Label, Popover } from "../index.ts"
 
   const { Story } = defineMeta({
     title: "Popover",
@@ -14,30 +14,22 @@
     <Popover.Content sideOffset={8}>
       <div class="flex flex-col gap-3">
         <div>
-          <h3 class="text-lg font-extrabold">Crop settings</h3>
-          <p class="typo-label text-muted-foreground">Tune the export area before continuing.</p>
+          <h3 class="typo-title">Plot size</h3>
+          <p class="typo-caption">Set the trial plot before you share it.</p>
         </div>
-        <div class="grid gap-2 typo-label">
-          <label class="flex items-center justify-between gap-4">
-            <span class="text-muted-foreground">Width</span>
-            <input
-              class="h-10 w-24 rounded border-2 border-border bg-field px-3 text-right text-field-foreground outline-none transition-colors focus-visible:border-primary"
-              type="number"
-              value="1280"
-            />
-          </label>
-          <label class="flex items-center justify-between gap-4">
-            <span class="text-muted-foreground">Height</span>
-            <input
-              class="h-10 w-24 rounded border-2 border-border bg-field px-3 text-right text-field-foreground outline-none transition-colors focus-visible:border-primary"
-              type="number"
-              value="720"
-            />
-          </label>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="grid gap-1.5">
+            <Label.Root for="plot-width">Width (m)</Label.Root>
+            <Input.Root id="plot-width" inputmode="numeric" value="120" class="h-10 tabular-nums" />
+          </div>
+          <div class="grid gap-1.5">
+            <Label.Root for="plot-length">Length (m)</Label.Root>
+            <Input.Root id="plot-length" inputmode="numeric" value="80" class="h-10 tabular-nums" />
+          </div>
         </div>
         <div class="flex justify-end gap-2">
           <Popover.Close>Cancel</Popover.Close>
-          <Popover.Close class="bg-primary text-primary-foreground hover:bg-primary-accent">
+          <Popover.Close intent="primary">
             Apply
           </Popover.Close>
         </div>
@@ -49,7 +41,7 @@
 
 <Story name="Default" asChild>
   <Popover.Root>
-    <Popover.Trigger>Edit crop</Popover.Trigger>
+    <Popover.Trigger>Edit plot</Popover.Trigger>
     {@render Content()}
   </Popover.Root>
 </Story>
@@ -61,11 +53,11 @@
       <Popover.Overlay />
       <Popover.Content sideOffset={8}>
         <div class="flex max-w-sm flex-col gap-3">
-          <h3 class="text-lg font-extrabold">Deployment window</h3>
-          <p class="typo-label text-muted-foreground">
-            This popover includes an overlay while keeping the same Bits UI content props.
+          <h3 class="typo-title">Sowing window</h3>
+          <p class="typo-caption">
+            Soil temperature is above 8 °C from 14 April. The overlay keeps attention here until you close it.
           </p>
-          <Popover.Close>Close</Popover.Close>
+          <Popover.Close class="justify-self-end">Got it</Popover.Close>
         </div>
         <Popover.Arrow />
       </Popover.Content>
@@ -75,20 +67,19 @@
 
 <Story name="Hover" asChild>
   <Popover.Root>
-    <Popover.Trigger openOnHover openDelay={200} closeDelay={100} class="bg-secondary text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent hover:inset-ring-border-accent data-[state=open]:bg-secondary-accent data-[state=open]:inset-ring-border-accent">
-      Hover profile
+    <Popover.Trigger openOnHover openDelay={200} closeDelay={100} class="bg-surface text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-surface-accent hover:inset-ring-border-accent data-[state=open]:bg-surface-accent data-[state=open]:inset-ring-border-accent">
+      Hover advisor
     </Popover.Trigger>
     <Popover.Portal>
       <Popover.Content sideOffset={8} class="max-w-xs">
         <div class="flex items-start gap-3">
-          <div class="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary text-lg font-extrabold text-primary-foreground">
-            B
-          </div>
-          <div class="flex flex-col gap-1">
-            <h3 class="font-extrabold">Bloom System</h3>
-            <p class="typo-label text-muted-foreground">
-              Accessible floating content for compact workflows.
-            </p>
+          <Avatar.Root class="size-12">
+            <Avatar.Fallback>MB</Avatar.Fallback>
+          </Avatar.Root>
+          <div class="flex flex-col gap-0.5">
+            <h3 class="typo-sm">Marie Berger</h3>
+            <p class="typo-caption">Field advisor · Vaud</p>
+            <p class="mt-1 typo-label text-primary-ink">12 farms in transition</p>
           </div>
         </div>
         <Popover.Arrow />

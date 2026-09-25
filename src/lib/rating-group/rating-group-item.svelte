@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { RatingGroup } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "group inline-flex size-9 shrink-0 cursor-pointer select-none items-center justify-center rounded text-border transition-colors hover:text-yellow-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[readonly]:cursor-default data-[state=active]:text-yellow-400 data-[state=partial]:text-yellow-400 data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground data-[disabled]:opacity-50 active:scale-[0.96]",
+    base: "group inline-flex size-9 shrink-0 cursor-pointer select-none items-center justify-center rounded-md text-border-accent transition-[color,scale] duration-200 ease-spring hover:scale-110 hover:text-highlight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-90 data-[readonly]:cursor-default data-[readonly]:hover:scale-100 data-[state=active]:text-highlight data-[state=partial]:text-highlight data-[state=active]:[&_svg]:animate-bloom-in data-[disabled]:pointer-events-none data-[disabled]:text-disabled-border data-[disabled]:data-[state=active]:text-disabled-foreground data-[disabled]:data-[state=partial]:text-disabled-foreground",
   })
 
   export type Props = ComponentProps<typeof RatingGroup.Item>

@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Combobox } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "max-h-72 overflow-y-auto p-1",
+    base: "max-h-72 overflow-y-auto py-1",
   })
 
   export type Props = ComponentProps<typeof Combobox.Viewport>

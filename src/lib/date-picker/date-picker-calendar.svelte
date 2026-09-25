@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { DatePicker } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "w-fit rounded-lg p-3 text-foreground data-disabled:pointer-events-none data-disabled:opacity-50",
+    base: "w-fit rounded-lg p-3 text-foreground data-disabled:pointer-events-none",
   })
 
   export type Props = ComponentProps<typeof DatePicker.Calendar>

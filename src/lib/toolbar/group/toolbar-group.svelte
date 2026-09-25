@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Toolbar } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "flex items-center data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+    base: "flex items-center gap-1 data-[orientation=vertical]:flex-col",
   })
 
   export type Props = ComponentProps<typeof Toolbar.Group>

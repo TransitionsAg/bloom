@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Slider } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "z-30 rounded bg-primary px-2 py-1 typo-xs tabular-nums text-primary-foreground",
+    base: "z-30 rounded-md bg-foreground px-2 py-1 typo-xs tabular-nums text-background shadow-md",
   })
 
   export type Props = ComponentProps<typeof Slider.ThumbLabel>

@@ -1,7 +1,9 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf"
 
-  import { Button, Dialog, Select } from "../index.ts"
+  import { CaretDown, Check } from "phosphor-svelte"
+
+  import { Button, Dialog, Input, Label, Select } from "../index.ts"
 
   const roleItems = [
     { value: "admin", label: "Admin" },
@@ -15,48 +17,58 @@
   })
 </script>
 
-<script lang="ts">
-  let selectedRole = $state("editor")
-</script>
+{#snippet RoleSelect(id: string)}
+  <Select.Root type="single" items={roleItems} value="editor">
+    <Select.Trigger {id}>
+      <Select.Value placeholder="Select a role" />
+      <CaretDown class="ml-auto size-4" weight="bold" />
+    </Select.Trigger>
+    <Select.Portal>
+      <Select.Content sideOffset={6}>
+        <Select.Viewport>
+          {#each roleItems as item (item.value)}
+            <Select.Item value={item.value} label={item.label}>
+              {#snippet children({ selected })}
+                <span>{item.label}</span>
+                {#if selected}
+                  <Check class="ml-auto text-primary-ink" weight="bold" />
+                {/if}
+              {/snippet}
+            </Select.Item>
+          {/each}
+        </Select.Viewport>
+      </Select.Content>
+    </Select.Portal>
+  </Select.Root>
+{/snippet}
 
 {#snippet DialogContent()}
   <Dialog.Portal>
     <Dialog.Overlay />
     <Dialog.Content>
-      <div class="flex flex-col gap-3">
-        <Dialog.Title>Invite collaborator</Dialog.Title>
+      <div class="flex flex-col gap-1.5">
+        <Dialog.Title>Invite a grower</Dialog.Title>
         <Dialog.Description>
-          Send an invitation to a teammate and choose the access level they should receive.
+          They will get an email with a link to join this farm workspace.
         </Dialog.Description>
       </div>
 
       <div class="grid gap-4">
-        <label class="grid gap-2 typo-sm text-foreground">
-          Email address
-          <input
-            class="h-12 rounded border-2 border-border bg-field px-4 typo-md text-field-foreground transition-all placeholder:text-caption hover:bg-field-accent hover:border-border-accent focus-visible:border-primary focus-visible:outline-none"
-            placeholder="teammate@example.com"
-            type="email"
-          />
-        </label>
-
-        <label class="grid gap-2 typo-sm text-foreground">
-          Role
-          <select
-            class="h-12 rounded border-2 border-border bg-field px-4 typo-md text-field-foreground transition-all hover:bg-field-accent hover:border-border-accent focus-visible:border-primary focus-visible:outline-none"
-          >
-            <option>Editor</option>
-            <option>Viewer</option>
-            <option>Admin</option>
-          </select>
-        </label>
+        <div class="grid gap-2">
+          <Label.Root for="invite-email">Email address</Label.Root>
+          <Input.Root id="invite-email" type="email" placeholder="grower@example.com" />
+        </div>
+        <div class="grid gap-2">
+          <Label.Root for="invite-role">Role</Label.Root>
+          {@render RoleSelect("invite-role")}
+        </div>
       </div>
 
       <div class="flex w-full flex-col-reverse items-center justify-end gap-2 sm:flex-row">
-        <Dialog.Close class="h-12 w-full bg-secondary px-5 typo-button text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent hover:inset-ring-border-accent sm:w-auto">
+        <Dialog.Close class="w-full sm:w-auto">
           Cancel
         </Dialog.Close>
-        <Dialog.Close class="h-12 w-full bg-primary px-5 typo-button text-primary-foreground hover:bg-primary-accent sm:w-auto">
+        <Dialog.Close intent="primary" class="w-full sm:w-auto">
           Send invite
         </Dialog.Close>
       </div>
@@ -77,10 +89,10 @@
     <Dialog.Portal>
       <Dialog.Overlay />
       <Dialog.Content>
-        <div class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1.5">
           <Dialog.Title>Project settings</Dialog.Title>
           <Dialog.Description>
-            Nested dialogs use the Bits UI nesting attributes while keeping Bloom modal styling.
+            Changes apply to every field in the North parcel.
           </Dialog.Description>
         </div>
 
@@ -89,18 +101,18 @@
           <Dialog.Portal>
             <Dialog.Overlay />
             <Dialog.Content class="sm:max-w-md">
-              <div class="flex flex-col gap-3">
+              <div class="flex flex-col gap-1.5">
                 <Dialog.Title>Apply changes?</Dialog.Title>
                 <Dialog.Description>
-                  Confirm that these settings should be applied to this project.
+                  This updates 14 fields. You can undo it for 24 hours.
                 </Dialog.Description>
               </div>
 
               <div class="flex w-full flex-col-reverse items-center justify-end gap-2 sm:flex-row">
-                <Dialog.Close class="h-12 w-full bg-secondary px-5 typo-button text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent hover:inset-ring-border-accent sm:w-auto">
+                <Dialog.Close class="w-full sm:w-auto">
                   Back
                 </Dialog.Close>
-                <Dialog.Close class="h-12 w-full bg-primary px-5 typo-button text-primary-foreground hover:bg-primary-accent sm:w-auto">
+                <Dialog.Close intent="primary" class="w-full sm:w-auto">
                   Apply
                 </Dialog.Close>
               </div>
@@ -118,69 +130,29 @@
     <Dialog.Portal>
       <Dialog.Overlay />
       <Dialog.Content>
-        <div class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1.5">
           <Dialog.Title>Edit profile</Dialog.Title>
           <Dialog.Description>
-            Make changes to your profile here. Click save when you're done.
+            This is what growers see when you visit their farm page.
           </Dialog.Description>
         </div>
 
         <div class="grid gap-4">
-          <Select.Root type="single" items={roleItems} value={selectedRole}>
-            <Select.Trigger aria-label="Select a role">
-              <Select.Value placeholder="Select a role" />
-              <span class="ml-auto">
-                <svg
-                  class="size-5 text-muted-foreground"
-                  viewBox="0 0 20 20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  stroke-width="2"
-                  aria-hidden="true"
-                >
-                  <path d="m6 8 4 4 4-4" />
-                </svg>
-              </span>
-            </Select.Trigger>
-            <Select.Portal>
-              <Select.Content sideOffset={8}>
-                <Select.Viewport>
-                  {#each roleItems as item (item.value)}
-                    <Select.Item value={item.value} label={item.label}>
-                      {#snippet children({ selected })}
-                        <span>{item.label}</span>
-                        {#if selected}
-                          <span class="ml-auto text-primary">
-                            <svg
-                              class="size-4"
-                              viewBox="0 0 20 20"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-linecap="round"
-                              stroke-linejoin="round"
-                              stroke-width="2"
-                              aria-hidden="true"
-                            >
-                              <path d="m4 10 4 4 8-8" />
-                            </svg>
-                          </span>
-                        {/if}
-                      {/snippet}
-                    </Select.Item>
-                  {/each}
-                </Select.Viewport>
-              </Select.Content>
-            </Select.Portal>
-          </Select.Root>
+          <div class="grid gap-2">
+            <Label.Root for="profile-name">Name</Label.Root>
+            <Input.Root id="profile-name" value="Marie Berger" />
+          </div>
+          <div class="grid gap-2">
+            <Label.Root for="profile-role">Role</Label.Root>
+            {@render RoleSelect("profile-role")}
+          </div>
         </div>
 
         <div class="flex w-full flex-col-reverse items-center justify-end gap-2 sm:flex-row">
-          <Dialog.Close class="h-12 w-full bg-secondary px-5 typo-button text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent hover:inset-ring-border-accent sm:w-auto">
+          <Dialog.Close class="w-full sm:w-auto">
             Cancel
           </Dialog.Close>
-          <Button.Root>Save changes</Button.Root>
+          <Button.Root class="w-full sm:w-auto">Save changes</Button.Root>
         </div>
       </Dialog.Content>
     </Dialog.Portal>

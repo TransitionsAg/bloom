@@ -1,11 +1,11 @@
 <script lang="ts" module>
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { HTMLButtonAttributes } from "svelte/elements"
 
   import { getOptionalStepperItemContext, getStepperContext } from "./stepper-context.js"
 
   export const variants = cva({
-    base: "flex min-w-0 cursor-pointer items-center gap-2 typo-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:text-center data-[orientation=vertical]:flex-row data-[orientation=vertical]:text-left data-[state=current]:text-foreground data-[state=complete]:text-foreground",
+    base: "flex min-w-0 cursor-pointer items-center gap-2 rounded-md typo-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:text-center data-[orientation=vertical]:flex-row data-[orientation=vertical]:text-left data-[state=current]:text-foreground data-[state=current]:font-semibold data-[state=complete]:text-foreground",
   })
 
   export type Props = HTMLButtonAttributes & {

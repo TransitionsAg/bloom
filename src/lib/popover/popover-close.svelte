@@ -1,17 +1,28 @@
 <script lang="ts" module>
   import { Popover } from "bits-ui"
-  import { cva } from "cva"
+  import { cva, type VariantProps } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
+  import { buttonBase, buttonIntent, buttonSize } from "../internal/button-classes.js"
 
   export const variants = cva({
-    base: "inline-flex cursor-pointer select-none items-center justify-center rounded bg-secondary px-3 py-2 typo-sm text-secondary-foreground inset-ring-2 inset-ring-border transition-all hover:bg-secondary-accent hover:inset-ring-border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
+    base: `${buttonBase} ${buttonSize.sm}`,
+    variants: {
+      intent: {
+        primary: buttonIntent.primary,
+        secondary: buttonIntent.secondary,
+        ghost: buttonIntent.ghost,
+      },
+    },
+    defaultVariants: {
+      intent: "secondary",
+    },
   })
 
-  export type Props = ComponentProps<typeof Popover.Close>
+  export type Props = ComponentProps<typeof Popover.Close> & VariantProps<typeof variants>
 </script>
 
 <script lang="ts">
-  const { class: className, ...restProps }: Props = $props()
+  const { intent, class: className, ...restProps }: Props = $props()
 </script>
 
-<Popover.Close {...restProps} class={variants({ class: className })} />
+<Popover.Close {...restProps} class={variants({ intent, class: className })} />

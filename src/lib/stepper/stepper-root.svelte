@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import { cva, type VariantProps } from "cva"
+  import { cva, type VariantProps } from "../internal/cva.js"
   import type { HTMLAttributes } from "svelte/elements"
 
   import {
@@ -11,7 +11,7 @@
   } from "./stepper-context.js"
 
   export const variants = cva({
-    base: "flex flex-col gap-4 text-foreground data-[orientation=horizontal]:w-full data-[disabled]:text-disabled-foreground data-[disabled]:opacity-50",
+    base: "flex flex-col gap-4 text-foreground data-[orientation=horizontal]:w-full data-[disabled]:text-disabled-foreground data-[disabled]:pointer-events-none",
     variants: {
       variant: {
         default: "",

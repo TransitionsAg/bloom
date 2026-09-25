@@ -1,8 +1,8 @@
 <script lang="ts" module>
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
 
   export const variants = cva({
-    base: "self-stretch w-0.5 bg-border",
+    base: "mx-0.5 h-5 w-0.5 shrink-0 self-center rounded-full bg-separator data-[orientation=vertical]:my-0.5 data-[orientation=vertical]:h-0.5 data-[orientation=vertical]:w-5",
   })
 
   export type Props = {

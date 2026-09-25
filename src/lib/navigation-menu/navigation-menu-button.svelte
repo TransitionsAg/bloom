@@ -1,9 +1,9 @@
 <script lang="ts" module>
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { HTMLButtonAttributes } from "svelte/elements"
 
   export const variants = cva({
-    base: "group inline-flex h-10 w-max cursor-pointer select-none items-center justify-center gap-2 rounded px-4 typo-sm text-foreground transition-all hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:text-disabled-foreground disabled:opacity-50 active:scale-[0.98] [&_svg]:size-4 [&_svg]:shrink-0",
+    base: "group inline-flex h-9 w-max cursor-pointer select-none items-center justify-center gap-1.5 rounded-md px-3.5 typo-sm text-foreground transition-colors duration-150 hover:bg-surface-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:text-disabled-foreground [&_svg]:size-4 [&_svg]:shrink-0",
   })
 
   export type Props = HTMLButtonAttributes

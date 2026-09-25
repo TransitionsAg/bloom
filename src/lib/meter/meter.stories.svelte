@@ -58,7 +58,7 @@
     </div>
     <Meter.Root value={42} aria-label="CPU load">
       <div
-        class="h-full w-full rounded-full bg-tertiary transition-transform duration-300 ease-out"
+        class="h-full w-full rounded-full bg-highlight transition-transform duration-500 ease-out-soft"
         style="transform: translateX(-58%)"
       ></div>
     </Meter.Root>

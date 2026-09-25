@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Calendar } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "inline-block rounded-lg inset-ring-2 inset-ring-border bg-surface p-4 text-foreground",
+    base: "inline-block rounded-xl bg-surface p-4 text-foreground shadow-xs inset-ring-2 inset-ring-border data-[disabled]:text-disabled-foreground",
   })
 
   export type Props = ComponentProps<typeof Calendar.Root>

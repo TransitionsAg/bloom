@@ -4,7 +4,7 @@
   import { Placeholder } from "@tiptap/extensions"
   import StarterKit from "@tiptap/starter-kit"
   import type { SuggestionProps } from "@tiptap/suggestion"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import { Plus } from "phosphor-svelte"
   import { mount, unmount, untrack } from "svelte"
   import type { HTMLAttributes } from "svelte/elements"
@@ -16,7 +16,7 @@
   export const variants = cva({
     // Heading sizes/weights mirror Bloom's typo-h* scale; set as utilities so
     // they win over Tailwind's preflight reset inside the contenteditable.
-    base: "w-full min-w-0 bg-transparent py-1 pl-8 text-foreground [&_.tiptap]:outline-none [&_.tiptap_p]:typo-p [&_.tiptap_h1]:text-4xl [&_.tiptap_h1]:font-extrabold [&_.tiptap_h2]:text-3xl [&_.tiptap_h2]:font-extrabold [&_.tiptap_h3]:text-2xl [&_.tiptap_h3]:font-extrabold [&_.tiptap_strong]:font-extrabold data-disabled:cursor-not-allowed data-disabled:text-disabled-foreground",
+    base: "w-full min-w-0 bg-transparent py-1 pl-8 text-foreground [&_.tiptap]:outline-none [&_.tiptap_p]:typo-p [&_.tiptap_h1]:typo-h1 [&_.tiptap_h2]:typo-h2 [&_.tiptap_h3]:typo-h3 [&_.tiptap_strong]:font-extrabold data-readonly:cursor-default",
   })
 
   const addButton = cva({
@@ -114,7 +114,7 @@
               },
               code: { HTMLAttributes: { class: "rounded bg-muted px-1 py-0.5 font-mono text-[0.9em]" } },
               codeBlock: { HTMLAttributes: { class: "rounded bg-muted p-3 font-mono text-sm" } },
-              link: { HTMLAttributes: { class: "text-primary underline underline-offset-2" } },
+              link: { HTMLAttributes: { class: "text-primary-ink underline decoration-primary/50 underline-offset-2" } },
             }),
             Placeholder.configure({ placeholder }),
             SlashCommand.configure({ suggestion: { render: renderSlashMenu } }),
@@ -203,7 +203,7 @@
   <div
     bind:this={element}
     data-bloom-notion-input
-    data-disabled={editable ? undefined : ""}
+    data-readonly={editable ? undefined : ""}
     {...restProps}
     class={variants({ class: className })}
   ></div>

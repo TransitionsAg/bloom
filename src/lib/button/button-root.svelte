@@ -1,28 +1,28 @@
 <script lang="ts" module>
   import { Button } from "bits-ui";
-  import { cva, type VariantProps } from "cva";
+  import { cva, type VariantProps } from "../internal/cva.js"
   import type { ComponentProps } from "svelte";
+  import { buttonBase, buttonIntent, buttonSize } from "../internal/button-classes.js";
 
   export const variants = cva({
-    base: "inline-flex items-center justify-center rounded font-semibold transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50 cursor-pointer active:scale-[0.98]",
+    base: buttonBase,
     variants: {
       intent: {
-        primary:
-          "bg-primary text-primary-foreground hover:bg-primary-accent active:bg-primary-accent",
-        secondary:
-          "bg-secondary text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent hover:inset-ring-border-accent active:bg-secondary-accent active:inset-ring-border-accent",
-        destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive-accent active:bg-destructive-accent",
-        link: "bg-transparent relative [&::after]:content-[''] [&::after]:absolute [&::after]:left-0 [&::after]:-bottom-1 [&::after]:block [&::after]:h-[2px] [&::after]:w-full [&::after]:bg-current [&::after]:scale-x-0 [&::after]:transition-transform [&::after]:duration-200 [&::after]:origin-center hover:[&::after]:scale-x-100",
+        primary: buttonIntent.primary,
+        secondary: buttonIntent.secondary,
+        destructive: buttonIntent.destructive,
+        ghost: buttonIntent.ghost,
+        link: "rounded-sm bg-transparent text-primary-ink [&::after]:absolute [&::after]:inset-x-0 [&::after]:-bottom-0.5 [&::after]:block [&::after]:h-[2px] [&::after]:origin-left [&::after]:scale-x-0 [&::after]:rounded-full [&::after]:bg-current [&::after]:transition-transform [&::after]:duration-300 [&::after]:ease-out-soft [&::after]:content-[''] hover:text-primary-900 hover:[&::after]:scale-x-100 disabled:bg-transparent!",
       },
       size: {
-        sm: "px-5 py-3 text-sm font-semibold",
-        md: "px-5 py-3 typo-button",
-        lg: "px-5 py-3 text-lg font-semibold",
-        square: "p-2 size-10",
-        fit: "",
+        sm: buttonSize.sm,
+        md: buttonSize.md,
+        lg: buttonSize.lg,
+        square: buttonSize.square,
+        fit: buttonSize.fit,
       },
     },
+    compoundVariants: [{ intent: "link", class: "h-auto! px-0! py-0.5!" }],
     defaultVariants: {
       intent: "primary",
       size: "md",

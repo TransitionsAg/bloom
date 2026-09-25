@@ -3,92 +3,163 @@
   --text-tiny: 0.675rem;
   --text-md: 0.9375rem;
   --text-md--line-height: 1.375rem;
-  
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-  --animate-collapsible-down: collapsible-down 0.2s ease-out;
-  --animate-collapsible-up: collapsible-up 0.2s ease-out;
+
+  /* ── Motion ─────────────────────────────────────────────────────────
+     Two curves do almost everything: `ease-out-soft` for things that
+     arrive (popovers, panels, fills) and `ease-spring` for things that
+     are touched (thumbs, checks, stars). Keep durations short: 120ms
+     exits, 180–240ms entrances, 320ms for progress fills. */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-soft: cubic-bezier(0.4, 0, 1, 1);
+
+  --animate-accordion-down: accordion-down 0.24s var(--ease-out-soft);
+  --animate-accordion-up: accordion-up 0.16s var(--ease-in-soft);
+  --animate-collapsible-down: collapsible-down 0.24s var(--ease-out-soft);
+  --animate-collapsible-up: collapsible-up 0.16s var(--ease-in-soft);
   --animate-dialog-overlay-in: dialog-overlay-in 0.2s ease-out;
   --animate-dialog-overlay-out: dialog-overlay-out 0.15s ease-in;
-  --animate-nav-menu-enter-from-left: nav-menu-enter-from-left 0.2s ease;
-  --animate-nav-menu-enter-from-right: nav-menu-enter-from-right 0.2s ease;
-  --animate-nav-menu-exit-to-left: nav-menu-exit-to-left 0.2s ease;
-  --animate-nav-menu-exit-to-right: nav-menu-exit-to-right 0.2s ease;
-  --animate-nav-menu-scale-in: nav-menu-scale-in 0.2s ease;
-  --animate-nav-menu-scale-out: nav-menu-scale-out 0.15s ease;
+  --animate-nav-menu-enter-from-left: nav-menu-enter-from-left 0.24s var(--ease-out-soft);
+  --animate-nav-menu-enter-from-right: nav-menu-enter-from-right 0.24s var(--ease-out-soft);
+  --animate-nav-menu-exit-to-left: nav-menu-exit-to-left 0.18s var(--ease-in-soft);
+  --animate-nav-menu-exit-to-right: nav-menu-exit-to-right 0.18s var(--ease-in-soft);
+  --animate-nav-menu-scale-in: nav-menu-scale-in 0.2s var(--ease-out-soft);
+  --animate-nav-menu-scale-out: nav-menu-scale-out 0.15s var(--ease-in-soft);
+  --animate-check-draw: check-draw 0.28s var(--ease-out-soft) both;
+  --animate-bloom-in: bloom-in 0.32s var(--ease-spring) both;
+  --animate-indeterminate: indeterminate 1.4s var(--ease-out-soft) infinite;
+  --animate-shimmer: shimmer 2.2s linear infinite;
+  --animate-rise-in: rise-in 0.32s var(--ease-out-soft) both;
 
-  --color-background: #fbfbfe;
-  --color-foreground: #222222;
-
-  --color-primary: #74b24c;
-  --color-primary-accent: #5d8f3d;
-  --color-primary-foreground: var(--color-background);
-  --color-primary-accent-foreground: var(--color-foreground);
-
-  --color-secondary: #f7f7f7;
-  --color-secondary-accent: #f0f0f0;
-  --color-secondary-foreground: #222222;
-
-  --color-muted: var(--color-secondary);
-  --color-muted-accent: #ebebeb;
-  --color-muted-foreground: #737373;
-
-  --color-disabled: #ededed;
-  --color-disabled-foreground: #a3a3a3;
-  --color-disabled-border: #f2f2fa;
-
-  --color-border: #ececfd;
-  --color-border-accent: #d9d9ee;
-  --color-separator: #ececfd;
-
-  --color-focus: #74b24c;
-
-  --color-field: var(--color-secondary);
-  --color-field-accent: var(--color-secondary-accent);
-  --color-field-foreground: var(--color-secondary-foreground);
+  /* ── Neutrals ───────────────────────────────────────────────────────
+     One family, tinted a touch toward the brand green so greys belong
+     to it. Every step is far enough from its neighbour to be seen. */
+  --color-background: #f6f7f3;
+  --color-foreground: #1d2119;
 
   --color-surface: #ffffff;
-  --color-surface-accent: #f7f7f7;
+  --color-surface-accent: #f1f3ec;
+
+  --color-secondary: #eceee7;
+  --color-secondary-accent: #e2e5dc;
+  --color-secondary-foreground: #1d2119;
+
+  --color-muted: #f1f3ec;
+  --color-muted-accent: #e6e9e0;
+  --color-muted-foreground: #5f6559;
+
+  --color-field: #f3f4ef;
+  --color-field-accent: #eceee7;
+  --color-field-foreground: var(--color-foreground);
 
   --color-caption: var(--color-muted-foreground);
+
+  /* Containers use `border`; interactive outlines use `border-accent`
+     on hover; small controls (checkbox, radio, switch) use `control`,
+     which meets 3:1 so an unchecked box is always visible. */
+  --color-border: #e1e4d9;
+  --color-border-accent: #c9cebf;
+  --color-control: #8e9483;
+  --color-separator: #e1e4d9;
+
+  --color-disabled: #eceee8;
+  --color-disabled-foreground: #9ba095;
+  --color-disabled-border: #e3e6dc;
+
+  /* ── Brand green ────────────────────────────────────────────────────
+     `primary` stays the brand hue. Text on it is deep green ink
+     (6.3:1), so the fill can stay bright. `primary-soft` + `primary-ink`
+     are for *selected* states (tabs, toggles, pages, menu choices);
+     solid `primary` is for the one action and for checked controls. */
+  --color-primary-50: #f2f8ec;
+  --color-primary-100: #e4f1d8;
+  --color-primary-200: #c9e4b0;
+  --color-primary-300: #a7d284;
+  --color-primary-400: #8ac263;
+  --color-primary-500: #74b24c;
+  --color-primary-600: #5a9138;
+  --color-primary-700: #477330;
+  --color-primary-800: #3b6224;
+  --color-primary-900: #2a431b;
+  --color-primary-950: #152511;
+
+  --color-primary: var(--color-primary-500);
+  --color-primary-accent: #82bd5b;
+  --color-primary-pressed: #6aa843;
+  --color-primary-foreground: var(--color-primary-950);
+  --color-primary-accent-foreground: var(--color-primary-950);
+  --color-primary-soft: var(--color-primary-100);
+  --color-primary-soft-accent: #d6eac4;
+  --color-primary-ink: var(--color-primary-800);
+
+  --color-focus: var(--color-primary-600);
+
+  /* Harvest gold: ratings and highlights only. 3.4:1 on white. */
+  --color-highlight: #bb800a;
+  --color-highlight-soft: #fbf1dc;
+  --color-highlight-ink: #7a5406;
 
   --color-destructive: #a91101;
   --color-destructive-accent: #7f0d01;
   --color-destructive-foreground: #fbfbfe;
+  --color-destructive-soft: #fbe9e6;
+
+  /* ── Radius ─────────────────────────────────────────────────────────
+     The leaf: two opposite corners soft, two nearly square — the Cover
+     motif, used for chosen dates, step markers and brand marks. */
+  --radius-leaf: 16px 4px;
+  --radius-leaf-sm: 11px 3px;
+  --radius-leaf-lg: 24px 6px;
+
+  /* ── Depth ──────────────────────────────────────────────────────────
+     Tinted with the ink colour instead of pure black. `xs` for resting
+     cards and buttons, `sm` on hover, `lg` for floating layers only. */
+  --shadow-xs: 0 1px 2px 0 rgb(29 33 25 / 0.06);
+  --shadow-sm: 0 2px 4px -1px rgb(29 33 25 / 0.08), 0 1px 2px 0 rgb(29 33 25 / 0.05);
+  --shadow-md: 0 8px 20px -8px rgb(29 33 25 / 0.18), 0 2px 4px -2px rgb(29 33 25 / 0.06);
+  --shadow-lg: 0 18px 44px -14px rgb(29 33 25 / 0.26), 0 4px 10px -4px rgb(29 33 25 / 0.08);
 
   @keyframes accordion-down {
     from {
       height: 0;
+      opacity: 0;
     }
     to {
       height: var(--bits-accordion-content-height);
+      opacity: 1;
     }
   }
 
   @keyframes accordion-up {
     from {
       height: var(--bits-accordion-content-height);
+      opacity: 1;
     }
     to {
       height: 0;
+      opacity: 0;
     }
   }
 
   @keyframes collapsible-down {
     from {
       height: 0;
+      opacity: 0;
     }
     to {
       height: var(--bits-collapsible-content-height);
+      opacity: 1;
     }
   }
 
   @keyframes collapsible-up {
     from {
       height: var(--bits-collapsible-content-height);
+      opacity: 1;
     }
     to {
       height: 0;
+      opacity: 0;
     }
   }
 
@@ -110,10 +181,74 @@
     }
   }
 
+  @keyframes caret-blink {
+    0%,
+    70%,
+    100% {
+      opacity: 1;
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes check-draw {
+    from {
+      stroke-dashoffset: 24;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes bloom-in {
+    0% {
+      transform: scale(0.4);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes indeterminate {
+    0% {
+      transform: translateX(-100%) scaleX(0.4);
+    }
+    60% {
+      transform: translateX(60%) scaleX(0.6);
+    }
+    100% {
+      transform: translateX(200%) scaleX(0.4);
+    }
+  }
+
+  @keyframes shimmer {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+
   @keyframes nav-menu-enter-from-left {
     from {
       opacity: 0;
-      transform: translateX(-200px);
+      transform: translateX(-40px);
     }
     to {
       opacity: 1;
@@ -124,7 +259,7 @@
   @keyframes nav-menu-enter-from-right {
     from {
       opacity: 0;
-      transform: translateX(200px);
+      transform: translateX(40px);
     }
     to {
       opacity: 1;
@@ -139,7 +274,7 @@
     }
     to {
       opacity: 0;
-      transform: translateX(-200px);
+      transform: translateX(-40px);
     }
   }
 
@@ -150,53 +285,60 @@
     }
     to {
       opacity: 0;
-      transform: translateX(200px);
+      transform: translateX(40px);
     }
   }
 
   @keyframes nav-menu-scale-in {
     from {
       opacity: 0;
-      transform: rotateX(-10deg) scale(0.9);
+      transform: translateY(-4px) scale(0.97);
     }
     to {
       opacity: 1;
-      transform: rotateX(0deg) scale(1);
+      transform: translateY(0) scale(1);
     }
   }
 
   @keyframes nav-menu-scale-out {
     from {
       opacity: 1;
-      transform: rotateX(0deg) scale(1);
+      transform: translateY(0) scale(1);
     }
     to {
       opacity: 0;
-      transform: rotateX(-10deg) scale(0.95);
+      transform: translateY(-4px) scale(0.98);
     }
   }
 }
 
 @layer base {
   :root {
+    /* Chevron for native selects (calendar month/year). */
+    --bloom-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%235f6559' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
     @apply bg-background text-foreground font-sans font-medium overflow-x-hidden
-      antialiased tracking-[-2%];
+      antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-200);
+    color: var(--color-primary-950);
   }
 
   h1 {
-    @apply text-4xl font-extrabold;
+    @apply text-4xl font-extrabold tracking-[-0.025em];
   }
 
   h2 {
-    @apply text-3xl font-extrabold;
+    @apply text-3xl font-extrabold tracking-[-0.02em];
   }
 
   h3 {
-    @apply text-2xl font-extrabold;
+    @apply text-2xl font-extrabold tracking-[-0.015em];
   }
 
   h4 {
-    @apply text-xl font-extrabold;
+    @apply text-xl font-extrabold tracking-[-0.01em];
   }
 
   p {
@@ -204,56 +346,69 @@
   }
 }
 
-@layer components {
-  .typo-h1 {
-    @apply text-4xl font-extrabold;
-  }
+@utility typo-display {
+  @apply text-5xl leading-[1.05] font-extrabold tracking-[-0.03em];
+}
 
-  .typo-h2 {
-    @apply text-3xl font-extrabold;
-  }
+@utility typo-h1 {
+  @apply text-4xl font-extrabold tracking-[-0.025em];
+}
 
-  .typo-h3 {
-    @apply text-2xl font-extrabold;
-  }
+@utility typo-h2 {
+  @apply text-3xl font-extrabold tracking-[-0.02em];
+}
 
-  .typo-h4 {
-    @apply text-xl font-extrabold;
-  }
+@utility typo-h3 {
+  @apply text-2xl font-extrabold tracking-[-0.015em];
+}
 
-  .typo-sm {
-    @apply text-sm font-semibold;
-  }
+@utility typo-h4 {
+  @apply text-xl font-extrabold tracking-[-0.01em];
+}
 
-  .typo-xs {
-    @apply text-xs font-semibold;
-  }
+@utility typo-title {
+  @apply text-lg font-extrabold tracking-[-0.01em];
+}
 
-  .typo-tiny {
-    @apply text-tiny font-semibold;
-  }
+@utility typo-p {
+  @apply text-base font-medium;
+}
 
-  .typo-p {
-    @apply text-base font-medium;
-  }
+@utility typo-md {
+  @apply text-md font-medium;
+}
 
-  .typo-md {
-    @apply text-md font-medium;
-  }
+@utility typo-button {
+  @apply text-md font-semibold;
+}
 
-  .typo-button {
-    @apply text-md font-semibold;
-  }
+@utility typo-label {
+  @apply text-sm font-medium;
+}
 
-  .typo-label {
-    @apply text-sm font-medium;
-  }
+@utility typo-sm {
+  @apply text-sm font-semibold;
+}
 
-  .typo-title {
-    @apply text-lg font-extrabold tracking-[-0.02em];
-  }
+@utility typo-xs {
+  @apply text-xs font-semibold;
+}
 
-  .typo-caption {
-    @apply text-sm text-caption font-medium;
+@utility typo-tiny {
+  @apply text-tiny font-semibold;
+}
+
+@utility typo-caption {
+  @apply text-sm text-caption font-medium;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
   }
 }

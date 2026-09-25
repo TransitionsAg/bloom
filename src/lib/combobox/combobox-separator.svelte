@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Combobox } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "my-1 h-0.5 bg-separator",
+    base: "h-0.5 bg-separator",
   })
 
   export type Props = ComponentProps<typeof Combobox.Separator>

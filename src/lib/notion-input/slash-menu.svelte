@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
 
   import type { SlashItem } from "./slash-command.ts"
 

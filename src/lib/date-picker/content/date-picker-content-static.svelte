@@ -1,11 +1,11 @@
 <script lang="ts" module>
   import { DatePicker } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
-  import { fade } from "svelte/transition"
+  import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "rounded-lg border-2 border-border bg-surface p-2 text-foreground shadow-lg",
+    base: "rounded-xl border-2 border-border bg-surface p-2 text-foreground shadow-lg",
   })
 
   export type Props = ComponentProps<typeof DatePicker.ContentStatic>
@@ -22,7 +22,7 @@
   <DatePicker.ContentStatic {...restProps} {forceMount} class={variants({ class: className })}>
     {#snippet child({ props, open })}
       {#if open}
-        <div {...props} transition:fade={{ duration: 120 }}>
+        <div {...props} in:pop out:pop={{ duration: 120, distance: 4 }}>
           {@render children?.()}
         </div>
       {/if}

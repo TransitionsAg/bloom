@@ -1,5 +1,6 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf"
+  import { TextB, TextItalic, TextUnderline } from "phosphor-svelte"
 
   import { ToggleGroup } from "../index.ts"
 
@@ -9,21 +10,9 @@
   })
 
   const formattingItems = [
-    {
-      value: "bold",
-      label: "Bold",
-      icon: "M7 5h5a3 3 0 0 1 0 6H7zm0 6h6a3 3 0 0 1 0 6H7z",
-    },
-    {
-      value: "italic",
-      label: "Italic",
-      icon: "M10 5h6M8 19h6M13 5l-4 14",
-    },
-    {
-      value: "underline",
-      label: "Underline",
-      icon: "M7 5v6a5 5 0 0 0 10 0V5M6 19h12",
-    },
+    { value: "bold", label: "Bold", icon: TextB },
+    { value: "italic", label: "Italic", icon: TextItalic },
+    { value: "underline", label: "Underline", icon: TextUnderline },
   ]
 
   const alignmentItems = [
@@ -33,25 +22,11 @@
   ]
 </script>
 
-{#snippet icon(path: string)}
-  <svg
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-    stroke-width="2"
-    aria-hidden="true"
-  >
-    <path d={path} />
-  </svg>
-{/snippet}
-
 <Story name="Multiple" asChild>
   <ToggleGroup.Root type="multiple" value={["bold"]} aria-label="Text formatting">
     {#each formattingItems as item (item.value)}
       <ToggleGroup.Item value={item.value} aria-label={item.label} class="px-0">
-        {@render icon(item.icon)}
+        <item.icon weight="bold" />
       </ToggleGroup.Item>
     {/each}
   </ToggleGroup.Root>
@@ -78,7 +53,7 @@
     <ToggleGroup.Root type="multiple" value={["bold"]} disabled aria-label="Disabled formatting">
       {#each formattingItems as item (item.value)}
         <ToggleGroup.Item value={item.value} aria-label={item.label} class="px-0">
-          {@render icon(item.icon)}
+          <item.icon weight="bold" />
         </ToggleGroup.Item>
       {/each}
     </ToggleGroup.Root>

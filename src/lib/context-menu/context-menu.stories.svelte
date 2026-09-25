@@ -31,7 +31,7 @@
     <path
       d="m6 3.5 4.5 4.5L6 12.5"
       stroke="currentColor"
-      stroke-width="1.7"
+      stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
     />
@@ -39,7 +39,7 @@
 {/snippet}
 
 {#snippet Dot()}
-  <svg class="ml-auto size-3" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+  <svg class="ml-auto size-3 animate-bloom-in text-primary!" viewBox="0 0 12 12" fill="none" aria-hidden="true">
     <circle cx="6" cy="6" r="3" fill="currentColor" />
   </svg>
 {/snippet}
@@ -47,7 +47,7 @@
 <Story name="Default" asChild>
   <ContextMenu.Root>
     <ContextMenu.Trigger
-      class="flex h-48 w-full items-center justify-center rounded-lg border-2 border-dashed border-border typo-caption"
+      class="flex h-48 w-full items-center justify-center rounded-xl border-2 border-dashed border-border-accent bg-surface typo-caption transition-colors data-[state=open]:border-primary data-[state=open]:bg-primary-50"
     >
       Right-click here
     </ContextMenu.Trigger>
@@ -66,7 +66,7 @@
 <Story name="WithRadioGroup" asChild>
   <ContextMenu.Root>
     <ContextMenu.Trigger
-      class="flex h-48 w-full items-center justify-center rounded-lg border-2 border-dashed border-border typo-caption"
+      class="flex h-48 w-full items-center justify-center rounded-xl border-2 border-dashed border-border-accent bg-surface typo-caption transition-colors data-[state=open]:border-primary data-[state=open]:bg-primary-50"
     >
       Right-click for layout options
     </ContextMenu.Trigger>
@@ -95,7 +95,7 @@
 <Story name="WithCheckboxGroup" asChild>
   <ContextMenu.Root>
     <ContextMenu.Trigger
-      class="flex h-48 w-full items-center justify-center rounded-lg border-2 border-dashed border-border typo-caption"
+      class="flex h-48 w-full items-center justify-center rounded-xl border-2 border-dashed border-border-accent bg-surface typo-caption transition-colors data-[state=open]:border-primary data-[state=open]:bg-primary-50"
     >
       Right-click for tools
     </ContextMenu.Trigger>
@@ -117,7 +117,7 @@
 <Story name="WithSubMenu" asChild>
   <ContextMenu.Root>
     <ContextMenu.Trigger
-      class="flex h-48 w-full items-center justify-center rounded-lg border-2 border-dashed border-border typo-caption"
+      class="flex h-48 w-full items-center justify-center rounded-xl border-2 border-dashed border-border-accent bg-surface typo-caption transition-colors data-[state=open]:border-primary data-[state=open]:bg-primary-50"
     >
       Right-click for nested menu
     </ContextMenu.Trigger>

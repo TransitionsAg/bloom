@@ -1,7 +1,7 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf"
 
-  import { Label } from "../index.ts"
+  import { Checkbox, Label } from "../index.ts"
 
   const { Story } = defineMeta({
     title: "Label",
@@ -47,11 +47,11 @@
 
 <Story name="Peer Disabled" asChild>
   <div class="flex items-center gap-3">
-    <input id="updates" type="checkbox" class="peer size-5" disabled />
+    <Checkbox.Root id="updates" disabled />
     <Label.Root for="updates">Send product updates</Label.Root>
   </div>
 </Story>
 
 <Story name="Custom Class" asChild>
-  <Label.Root for="company" class="text-lg font-semibold tracking-[-0.02em]">Company name</Label.Root>
+  <Label.Root for="company" class="typo-title">Farm name</Label.Root>
 </Story>

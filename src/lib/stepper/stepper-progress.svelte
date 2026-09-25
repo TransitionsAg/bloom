@@ -1,11 +1,11 @@
 <script lang="ts" module>
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { HTMLAttributes } from "svelte/elements"
 
   import { getStepperContext } from "./stepper-context.js"
 
   export const variants = cva({
-    base: "relative h-2 w-full overflow-hidden rounded-full bg-muted after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring-2 after:inset-ring-border",
+    base: "relative h-1.5 w-full overflow-hidden rounded-full bg-secondary",
   })
 
   export type Props = HTMLAttributes<HTMLDivElement>

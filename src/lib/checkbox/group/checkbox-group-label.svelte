@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Checkbox } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "typo-sm text-muted-foreground data-[disabled]:opacity-50",
+    base: "typo-sm text-foreground data-[disabled]:text-disabled-foreground",
   })
 
   export type Props = ComponentProps<typeof Checkbox.GroupLabel>

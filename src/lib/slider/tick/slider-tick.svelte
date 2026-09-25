@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Slider } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "z-20 rounded-full bg-background inset-ring-2 inset-ring-border data-[orientation=horizontal]:size-2 data-[orientation=vertical]:size-2",
+    base: "z-20 rounded-full bg-control data-[orientation=horizontal]:size-1.5 data-[orientation=vertical]:size-1.5 data-[bounded]:bg-primary-foreground/40",
   })
 
   export type Props = ComponentProps<typeof Slider.Tick>

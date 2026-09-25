@@ -1,5 +1,5 @@
 <script lang="ts" module>
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { HTMLAttributes } from "svelte/elements"
 
   export const variants = cva({

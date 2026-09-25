@@ -13,22 +13,30 @@ Defined in `src/lib/theme/theme.css`. All CSS variables under `@theme`:
 
 | Token | Value | Usage |
 |---|---|---|
-| `--color-background` | `#fbfbfe` | Page background |
-| `--color-foreground` | `#222222` | Text |
-| `--color-primary` | `#74b24c` | Accent, focus rings |
-| `--color-primary-accent` | `#5d8f3d` | Hover variant |
-| `--color-primary-foreground` | `--color-background` | Text on primary |
-| `--color-secondary` | `#f7f7f7` | Subtle fills on interactive elements |
-| `--color-muted` | `--color-secondary` | Non-interactive fills, hover washes |
-| `--color-muted-foreground` | `#737373` | Caption text |
-| `--color-border` | `#ececfd` | Borders, separators |
-| `--color-separator` | `#ececfd` | Separator lines |
-| `--color-field` | `--color-secondary` | Form field background |
-| `--color-field-accent` | `--color-secondary-accent` | Field hover |
-| `--color-field-foreground` | `--color-secondary-foreground` | Field text |
-| `--color-surface` | `#ffffff` | Card/popup surfaces (elevated) |
-| `--color-destructive` | `#a91101` | Error/danger |
-| `--color-focus` | `#74b24c` | Focus outline color |
+| `--color-background` | `#f6f7f3` | Page background (warm, green-tinted) |
+| `--color-foreground` | `#1d2119` | Text |
+| `--color-surface` | `#ffffff` | Cards, popovers, dialogs, menus |
+| `--color-surface-accent` | `#f1f3ec` | Hover wash on surfaces (menu items, ghost buttons) |
+| `--color-secondary` | `#eceee7` | Tracks and interactive fills |
+| `--color-muted` | `#f1f3ec` | Non-interactive fills, nested tiles |
+| `--color-muted-foreground` | `#5f6559` | Captions, placeholders (≥5:1) |
+| `--color-field` | `#f3f4ef` | Resting field fill (turns `surface` on focus) |
+| `--color-border` | `#e1e4d9` | Container borders, separators |
+| `--color-border-accent` | `#c9cebf` | Hover borders |
+| `--color-control` | `#8e9483` | Unchecked checkbox/radio/switch outline (3.1:1) |
+| `--color-primary` | `#74b24c` | The one action + checked controls |
+| `--color-primary-foreground` | `#152511` | Ink on primary (6.3:1) |
+| `--color-primary-accent` / `-pressed` | `#82bd5b` / `#6aa843` | Hover / pressed of green fills |
+| `--color-primary-soft` / `-soft-accent` | `#e4f1d8` / `#d6eac4` | Selected states + hover |
+| `--color-primary-ink` | `#3b6224` | Text on soft green, links |
+| `--color-primary-50…950` | scale | Illustration and states |
+| `--color-focus` | `#5a9138` | Focus outline + focused field border |
+| `--color-highlight` | `#bb800a` | Rating stars, highlights (+ `-soft`, `-ink`) |
+| `--color-destructive` | `#a91101` | Danger (+ `-accent`, `-soft`) |
+| `--color-disabled*` | | Disabled fill / text / border |
+| `--radius-leaf(-sm/-lg)` | `16px 4px` … | The leaf: chosen dates, step markers, marks |
+| `--shadow-xs/sm/md/lg` | ink-tinted | resting / hover lift / tooltip / floating |
+| `--ease-out-soft`, `--ease-spring` | curves | arrivals / touched controls |
 
 ### Background layers
 
@@ -38,7 +46,12 @@ The neutral stack, from page to elevated: `background` (page, `#fbfbfe`) → `su
 - `muted` — **non-interactive** fills and hover washes: scroll thumbs, item hover, skeletons. Same base value as `secondary` (aliased), but its `-accent` hover is stronger.
 - `field` — form inputs only; aliases `secondary`.
 - The `-accent` suffix always means the **hover/active variant** of its base token (e.g. `bg-secondary hover:bg-secondary-accent`), never a standalone role.
-- `disabled` / `disabled-foreground` / `disabled-border` are dedicated tokens distinct from the muted family — use them instead of dimming muted colors with opacity.
+- `disabled` / `disabled-foreground` / `disabled-border` are dedicated tokens distinct from the muted family — use them instead of dimming with opacity. **Never use `opacity-*` for disabled** (no `disabled:opacity-50`). Read-only is not disabled: keep full-contrast text.
+
+### Green has two jobs
+
+- Solid `bg-primary text-primary-foreground`: the one primary action per view, and *checked* controls (checkbox, radio, switch, chosen date, slider range, progress).
+- *Selected* states (active tab, pressed toggle/toolbar item, current page, open menu/nav trigger, date range fill) use `bg-primary-soft text-primary-ink inset-ring-2 inset-ring-primary-200`, hover `bg-primary-soft-accent`.
 
 ## Typography
 
@@ -60,7 +73,9 @@ Rules:
 - Use `typo-h1`, `typo-h2`, `typo-h3`, `typo-h4`, `typo-p`, `typo-sm`, `typo-xs`, `typo-tiny`, or `typo-caption` wherever they match the intended type style.
 - Keep color, alignment, leading, tracking, tabular number, and state utilities separate from the `typo-*` class.
 - Do not write raw `text-* font-*` combinations when an existing `typo-*` class expresses the same type style.
-- Typography must always use at least `font-medium`; never leave a raw `text-*` size utility at browser/default weight.
+- Typography must always use at least `font-medium` (500) — weight is an accessibility feature in Bloom. Body, field and caption text 500; form labels `typo-sm` (600); buttons 600; titles and headings 800; rich-text bold 800. Tight tracking only on headings.
+- `typo-*` are `@utility` classes, so variants work (`[&_.tiptap_h1]:typo-h1`, `md:typo-h2`).
+- Every field value is `typo-md`; every form label is `typo-sm`; menu/list items are `typo-label`.
 - If a component needs a recurring type style with no matching `typo-*` class, add or request a new `typo-*` token instead of inlining the raw text/font utilities repeatedly.
 
 ## Border & Ring Patterns
@@ -250,6 +265,8 @@ This creates one continuous outline: the content border runs to the arrow, angle
 
 ## Variants Pattern (cva)
 
+Import `cva` from `../internal/cva.js` (not from `"cva"`): it is the same API, with tailwind-merge applied so a consumer `class` wins over a base utility for the same property. Button-shaped parts build from `internal/button-classes.ts` (`buttonBase`, `buttonIntent`, `buttonSize`) so heights (40/48/56), press feedback and disabled styles never drift.
+
 ```svelte
 <script lang="ts" module>
   import { ComponentName } from "bits-ui"
@@ -284,9 +301,20 @@ For accordion/collapsible transparent mode:
 - Separator: visible via `border-b border-border` on items or `border-t` on content
 - Trigger: keep hover state visible
 
+## Motion
+
+- Accordion/collapsible triggers hover with an inset pill (`before:inset-x-2 before:inset-y-1.5 before:rounded-lg before:bg-surface-accent`) so the item borders stay visible; the item border turns `border-accent` while its trigger is hovered; panel content keeps `pt-1 pb-6`.
+
+- Floating content (menus, popovers, tooltips, select/combobox/picker content) uses `in:pop out:pop={{ duration: 120, distance: 4 }}` from `internal/motion.ts` (reads `data-side`, grows out of the trigger) and sets `origin-(--bits-floating-transform-origin)`. Default `collisionPadding = 8`.
+- Dialog content uses `in:rise out:rise`; overlays `softFade`.
+- Buttons: `hover:-translate-y-px hover:shadow-sm active:scale-[0.97]`; group items `active:scale-[0.94]`.
+- Touched controls use `ease-spring` (checkbox, radio dot `animate-bloom-in`, switch thumb, stars); arrivals `ease-out-soft`.
+- Fields: `focus-visible:border-focus focus-visible:bg-surface focus-visible:ring-4 focus-visible:ring-primary/20`.
+- `prefers-reduced-motion` collapses all of it (theme.css).
+
 ## Seamless Grouped Items
 
-Pattern for lists of selectable items inside a bordered container (pagination pages, tabs, toggle groups, segmented controls). The container frames the group; items are flush fill-zones with no visible dividers.
+Pattern for lists of selectable items inside a bordered container (pagination pages, tabs, toggle groups, toolbar). **Updated:** the container is `rounded-lg bg-surface p-1 gap-1 shadow-xs inset-ring-2 inset-ring-border`; items are `h-8 rounded-md`, transparent until hovered (`hover:bg-surface-accent`), soft green when selected. Tabs add a sliding indicator measured from the active trigger. The flush/inherit-radius notes below are kept for history but no longer apply to these four.
 
 ### Container
 
@@ -363,10 +391,9 @@ For **vertical orientation**, override to round top/bottom edges instead:
 
 ## Slider
 
-Thumb must NOT use `transition-all` — causes positional lag. Use `transition-colors` instead:
+Thumb must NOT use `transition-all` — causes positional lag. Transition only `box-shadow, scale, border-color`:
 ```
-// Keep data-active scale for press feedback
-base: "... transition-colors data-active:scale-[0.96] ..."
+base: "... border-[3px] border-primary bg-surface shadow-md transition-[box-shadow,scale,border-color] ease-spring hover:ring-8 hover:ring-primary/15 data-active:scale-110 ..."
 ```
 
 ## Toolbar
@@ -384,7 +411,7 @@ base: "... transition-colors data-active:scale-[0.96] ..."
 ## Rating Group
 
 - Stars: phosphor `Star` with `weight="bold"` default, `weight="fill"` active
-- Color: `text-border` default, `text-yellow-400` active/hover/partial
+- Color: `text-border-accent` default, `text-highlight` active/hover/partial (never Tailwind palette colours); stars `animate-bloom-in` when they become active; a half star layers a clipped `fill` star over the `bold` outline
 
 ## Story Cross-Referencing
 

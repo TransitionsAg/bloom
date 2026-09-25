@@ -1,5 +1,6 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf"
+  import { Leaf } from "phosphor-svelte"
 
   import { Checkbox } from "../index.ts"
 
@@ -12,15 +13,15 @@
 {#snippet row(id: string, label: string, description: string, props: Record<string, unknown> = {})}
   <div class="flex items-start gap-3">
     <Checkbox.Root {id} aria-labelledby={`${id}-label`} {...props} />
-    <label for={id} class="grid gap-1 typo-label leading-none text-foreground">
-      <span id={`${id}-label`} class="font-semibold">{label}</span>
-      <span class="text-muted-foreground">{description}</span>
+    <label for={id} class="grid gap-0.5 text-foreground peer-disabled:[&>*]:text-disabled-foreground">
+      <span id={`${id}-label`} class="typo-sm">{label}</span>
+      <span class="typo-caption">{description}</span>
     </label>
   </div>
 {/snippet}
 
 <Story name="Default" asChild>
-  <div class="grid max-w-lg gap-4 rounded-lg border-2 border-border bg-surface p-6">
+  <div class="grid max-w-lg gap-4 rounded-xl border-2 border-border bg-surface p-6">
     {@render row("checkbox-updates", "Product updates", "Receive release notes and product announcements.")}
     {@render row("checkbox-terms", "Accept terms", "Required before continuing to checkout.", { checked: true, required: true })}
     {@render row("checkbox-partial", "Team permissions", "Some nested permissions are currently selected.", { indeterminate: true })}
@@ -29,7 +30,7 @@
 </Story>
 
 <Story name="Group" asChild>
-  <Checkbox.Group value={["email", "security"]} name="notifications" class="max-w-lg rounded-lg border-2 border-border bg-surface p-6">
+  <Checkbox.Group value={["email", "security"]} name="notifications" class="max-w-lg rounded-xl border-2 border-border bg-surface p-6">
     <Checkbox.Group.Label>Notification preferences</Checkbox.Group.Label>
     <div class="grid gap-4">
       {@render row("checkbox-email", "Email digest", "A weekly summary of workspace activity.", { value: "email" })}
@@ -40,16 +41,14 @@
 </Story>
 
 <Story name="Custom Indicator" asChild>
-  <div class="flex items-center gap-3 rounded-lg border-2 border-border bg-surface p-6">
-    <Checkbox.Root id="checkbox-custom" checked class="size-6 rounded-full">
+  <div class="flex items-center gap-3 rounded-xl border-2 border-border bg-surface p-6">
+    <Checkbox.Root id="checkbox-custom" checked class="size-6 rounded-leaf-sm">
       {#snippet children({ checked })}
         {#if checked}
-          <svg class="size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d="M8 1.5 9.7 6l4.8.2-3.8 3 1.3 4.6L8 11.2l-4 2.6 1.3-4.6-3.8-3L6.3 6 8 1.5Z" />
-          </svg>
+          <Leaf class="size-3.5 animate-bloom-in" weight="fill" />
         {/if}
       {/snippet}
     </Checkbox.Root>
-    <label for="checkbox-custom" class="typo-sm text-foreground">Use a custom inline SVG indicator</label>
+    <label for="checkbox-custom" class="typo-label text-foreground">Use your own indicator</label>
   </div>
 </Story>

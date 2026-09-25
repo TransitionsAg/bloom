@@ -1,11 +1,11 @@
 <script lang="ts" module>
   import { DropdownMenu } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
-  import { fade } from "svelte/transition"
+  import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "z-50 min-w-44 overflow-hidden rounded-lg border-2 border-border bg-surface text-foreground shadow-lg outline-none transition-colors has-[[data-highlighted]]:border-border-accent",
+    base: "z-50 min-w-44 overflow-hidden rounded-lg border-2 border-border bg-surface text-foreground shadow-lg outline-none",
   })
 
   export type Props = ComponentProps<typeof DropdownMenu.ContentStatic>
@@ -22,7 +22,7 @@
   <DropdownMenu.ContentStatic {...restProps} {forceMount} class={variants({ class: className })}>
     {#snippet child({ props, open })}
       {#if open}
-        <div {...props} transition:fade={{ duration: 120 }}>
+        <div {...props} in:pop out:pop={{ duration: 120, distance: 4 }}>
           {@render children?.()}
         </div>
       {/if}

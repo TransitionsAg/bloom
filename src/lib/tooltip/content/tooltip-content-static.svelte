@@ -1,11 +1,11 @@
 <script lang="ts" module>
   import { Tooltip } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
-  import { fade } from "svelte/transition"
+  import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "z-50 max-w-xs rounded-lg inset-ring-2 inset-ring-border bg-surface px-3 py-2 typo-label leading-5 text-foreground shadow-lg outline-none",
+    base: "z-50 max-w-64 rounded-md bg-foreground px-2.5 py-1.5 typo-label leading-5 text-background shadow-md outline-none",
   })
 
   export type Props = ComponentProps<typeof Tooltip.ContentStatic>
@@ -22,7 +22,7 @@
   <Tooltip.ContentStatic {...restProps} {forceMount} class={variants({ class: className })}>
     {#snippet child({ props, open })}
       {#if open}
-        <div {...props} transition:fade={{ duration: 120 }}>
+        <div {...props} in:pop out:pop={{ duration: 120, distance: 4 }}>
           {@render children?.()}
         </div>
       {/if}

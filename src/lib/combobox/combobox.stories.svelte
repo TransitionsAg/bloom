@@ -98,7 +98,7 @@
 {/snippet}
 
 <Story name="Default" asChild>
-  <div class="w-full max-w-sm rounded-lg border-2 border-border bg-background p-5">
+  <div class="w-full max-w-sm">
     <Combobox.Root
       type="single"
       name="discipline"
@@ -132,14 +132,14 @@
                     {#snippet children({ selected })}
                       <span>{item.label}</span>
                       {#if selected}
-                        <span class="ml-auto text-primary">{@render checkmark()}</span>
+                        <span class="ml-auto text-primary-ink animate-bloom-in">{@render checkmark()}</span>
                       {/if}
                     {/snippet}
                   </Combobox.Item>
                 {/each}
               </Combobox.Group>
             {:else}
-              <span class="block px-3 py-4 typo-caption">No results found.</span>
+              <span class="block px-4 py-4 typo-caption">No results found.</span>
             {/each}
           </Combobox.Viewport>
           <Combobox.Scroll.Down>

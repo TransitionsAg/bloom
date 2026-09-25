@@ -1,8 +1,8 @@
 <script lang="ts" module>
   import { LinkPreview } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
-  import { fade } from "svelte/transition"
+  import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
     base: "w-[min(22rem,calc(100vw-2rem))] overflow-visible rounded-lg border-2 border-border bg-surface p-4 text-foreground shadow-lg outline-none",
@@ -22,7 +22,7 @@
   <LinkPreview.ContentStatic {...restProps} {forceMount} class={variants({ class: className })}>
     {#snippet child({ props, open })}
       {#if open}
-        <div {...props} transition:fade={{ duration: 120 }}>
+        <div {...props} in:pop out:pop={{ duration: 120, distance: 4 }}>
           {@render children?.()}
         </div>
       {/if}

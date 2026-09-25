@@ -1,14 +1,14 @@
 <script lang="ts" module>
   import { Accordion } from "bits-ui"
-  import { cva, type VariantProps } from "cva"
+  import { cva, type VariantProps } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "relative flex w-full flex-col overflow-hidden rounded-lg text-foreground data-[orientation=horizontal]:flex-row data-[disabled]:text-disabled-foreground",
+    base: "relative flex w-full flex-col overflow-hidden rounded-xl text-foreground data-[orientation=horizontal]:flex-row data-[disabled]:text-disabled-foreground",
     variants: {
       variant: {
         default:
-          "bg-surface inset-ring-2 inset-ring-border data-[disabled]:bg-disabled data-[disabled]:inset-ring-disabled-border",
+          "bg-surface shadow-xs inset-ring-2 inset-ring-border data-[disabled]:inset-ring-disabled-border",
         transparent: "bg-transparent",
       },
     },

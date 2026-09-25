@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Toolbar } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "inline-flex h-10 select-none items-center justify-center gap-2 whitespace-nowrap rounded px-3 typo-sm text-foreground no-underline transition-all hover:bg-secondary hover:text-secondary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.98] [&_svg]:size-4 [&_svg]:shrink-0",
+    base: "inline-flex h-8 select-none items-center justify-center gap-2 whitespace-nowrap rounded-md px-3 typo-sm text-foreground no-underline transition-[color,background-color,scale] duration-200 ease-out-soft hover:bg-surface-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.94] [&_svg]:size-4 [&_svg]:shrink-0",
   })
 
   export type Props = ComponentProps<typeof Toolbar.Link>

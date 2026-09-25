@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Command } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "h-0.5 bg-border",
+    base: "h-0.5 bg-separator",
   })
 
   export type Props = ComponentProps<typeof Command.Separator>

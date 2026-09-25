@@ -1,51 +1,19 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf"
+  import { Archive, ArrowSquareOut, BookOpen, PencilSimple, Plant, Plus, UserPlus } from "phosphor-svelte"
 
   import { Command } from "../index.ts"
 
   const suggestions = [
-    {
-      value: "open-board",
-      label: "Open board",
-      detail: "Projects",
-      keywords: ["workspace", "project", "kanban"],
-      shortcut: "B",
-    },
-    {
-      value: "new-note",
-      label: "New note",
-      detail: "Capture",
-      keywords: ["write", "document", "draft"],
-      shortcut: "N",
-    },
-    {
-      value: "invite-member",
-      label: "Invite member",
-      detail: "Team",
-      keywords: ["person", "user", "email"],
-      shortcut: "I",
-    },
+    { value: "new-field", label: "Add a field", detail: "Draw it on the map", keywords: ["parcel", "plot", "map"], shortcut: "F", icon: Plus },
+    { value: "log-practice", label: "Log a practice", detail: "Cover crop, tillage, grazing", keywords: ["note", "record"], shortcut: "L", icon: PencilSimple },
+    { value: "invite-grower", label: "Invite a grower", detail: "Send an email invite", keywords: ["person", "user", "email"], shortcut: "I", icon: UserPlus },
   ]
 
   const records = [
-    {
-      value: "transition-plan",
-      label: "Transition plan",
-      detail: "Updated today",
-      keywords: ["roadmap", "strategy"],
-    },
-    {
-      value: "carbon-budget",
-      label: "Carbon budget",
-      detail: "Finance",
-      keywords: ["report", "emissions"],
-    },
-    {
-      value: "supplier-map",
-      label: "Supplier map",
-      detail: "Operations",
-      keywords: ["network", "partners"],
-    },
+    { value: "ferme-des-saules", label: "Ferme des Saules", detail: "Vaud · 42 ha", keywords: ["willow", "vaud"] },
+    { value: "hof-am-bach", label: "Hof am Bach", detail: "Bern · 28 ha", keywords: ["stream", "bern"] },
+    { value: "domaine-du-lac", label: "Domaine du Lac", detail: "Genève · 61 ha", keywords: ["lake", "geneva"] },
   ]
 
   const { Story } = defineMeta({
@@ -59,29 +27,33 @@
     <div class="flex items-end justify-between gap-4">
       <div>
         <p class="typo-sm text-foreground">Command palette</p>
-        <p class="typo-label text-muted-foreground">Search actions, records, and links.</p>
+        <p class="typo-caption">Jump to a farm, a field or an action.</p>
       </div>
-      <kbd class="rounded border-2 border-border bg-background px-2 py-1 text-xs font-medium text-caption">Ctrl K</kbd>
+      <span class="flex items-center gap-1 typo-xs text-muted-foreground">
+        <kbd class="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-surface px-1.5 font-sans shadow-xs inset-ring-2 inset-ring-border">⌘</kbd>
+        <kbd class="inline-flex h-6 min-w-6 items-center justify-center rounded-md bg-surface px-1.5 font-sans shadow-xs inset-ring-2 inset-ring-border">K</kbd>
+      </span>
     </div>
 
-    <Command.Root value="open-board">
-      <Command.Input placeholder="Search commands..." />
+    <Command.Root value="new-field">
+      <Command.Input placeholder="Search farms, fields and actions" />
       <Command.List>
         <Command.Viewport>
-          <Command.Empty>No matching command found.</Command.Empty>
+          <Command.Empty>Nothing matches. Try a farm or field name.</Command.Empty>
 
           <Command.Group>
-            <Command.Group.Heading>Suggestions</Command.Group.Heading>
+            <Command.Group.Heading>Actions</Command.Group.Heading>
             <Command.Group.Items>
               {#each suggestions as item (item.value)}
                 <Command.Item value={item.value} keywords={item.keywords}>
-                  <span class="flex size-7 items-center justify-center rounded bg-muted typo-xs text-foreground">
-                    {item.shortcut}
+                  <span class="flex size-8 shrink-0 items-center justify-center rounded-leaf-sm bg-primary-soft text-primary-ink [&>svg]:text-primary-ink!">
+                    <item.icon weight="bold" />
                   </span>
                   <span class="flex min-w-0 flex-1 flex-col">
-                    <span class="truncate font-medium">{item.label}</span>
-                    <span class="truncate text-xs font-medium text-muted-foreground">{item.detail}</span>
+                    <span class="truncate">{item.label}</span>
+                    <span class="truncate typo-caption text-xs">{item.detail}</span>
                   </span>
+                  <kbd class="font-sans typo-xs text-muted-foreground">{item.shortcut}</kbd>
                 </Command.Item>
               {/each}
             </Command.Group.Items>
@@ -90,14 +62,14 @@
           <Command.Separator />
 
           <Command.Group>
-            <Command.Group.Heading>Records</Command.Group.Heading>
+            <Command.Group.Heading>Farms</Command.Group.Heading>
             <Command.Group.Items>
               {#each records as item (item.value)}
                 <Command.Item value={item.value} keywords={item.keywords}>
-                  <span class="size-2 rounded bg-primary"></span>
+                  <Plant weight="bold" />
                   <span class="flex min-w-0 flex-1 items-center justify-between gap-4">
-                    <span class="truncate font-medium">{item.label}</span>
-                    <span class="shrink-0 text-xs font-medium text-muted-foreground">{item.detail}</span>
+                    <span class="truncate">{item.label}</span>
+                    <span class="shrink-0 typo-caption text-xs">{item.detail}</span>
                   </span>
                 </Command.Item>
               {/each}
@@ -107,20 +79,20 @@
           <Command.Separator />
 
           <Command.Group>
-            <Command.Group.Heading>Links</Command.Group.Heading>
+            <Command.Group.Heading>Help</Command.Group.Heading>
             <Command.Group.Items>
-              <Command.Link href="#docs" value="docs" keywords={["help", "reference"]}>
-                <span class="size-2 rounded bg-secondary"></span>
+              <Command.Link href="#guide" value="guide" keywords={["help", "reference"]}>
+                <BookOpen weight="bold" />
                 <span class="flex flex-1 items-center justify-between gap-4">
-                  <span class="font-medium">Open documentation</span>
-                  <span class="text-xs font-medium text-muted-foreground">Link</span>
+                  <span>Open the transition guide</span>
+                  <ArrowSquareOut weight="bold" />
                 </span>
               </Command.Link>
               <Command.Item value="archive" disabled>
-                <span class="size-2 rounded bg-disabled"></span>
+                <Archive weight="bold" />
                 <span class="flex flex-1 items-center justify-between gap-4">
-                  <span class="font-medium">Archive workspace</span>
-                  <span class="text-xs font-medium text-muted-foreground">Disabled</span>
+                  <span>Archive farm</span>
+                  <span class="typo-caption text-xs">Owners only</span>
                 </span>
               </Command.Item>
             </Command.Group.Items>

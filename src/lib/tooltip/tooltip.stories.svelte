@@ -1,90 +1,69 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf"
+  import { Info, Plant } from "phosphor-svelte"
 
-  import { Tooltip } from "../index.ts"
+  import { Button, Tooltip } from "../index.ts"
 
   const { Story } = defineMeta({
     title: "Tooltip",
     component: Tooltip.Root,
   })
+
+  const sides = [
+    { side: "top", label: "Top", tip: "Shows above" },
+    { side: "left", label: "Left", tip: "Shows on the left" },
+    { side: "right", label: "Right", tip: "Shows on the right" },
+    { side: "bottom", label: "Bottom", tip: "Shows below" },
+  ] as const
 </script>
 
-{#snippet Tip(label: string, detail: string)}
-  <Tooltip.Portal>
-    <Tooltip.Content sideOffset={8}>
-      <p class="typo-sm">{label}</p>
-      <p class="mt-1 text-xs font-medium leading-5 text-muted-foreground">{detail}</p>
-      <Tooltip.Arrow />
-    </Tooltip.Content>
-  </Tooltip.Portal>
+{#snippet sideTip(item: (typeof sides)[number])}
+  <Tooltip.Root>
+    <Tooltip.Trigger>
+      {#snippet child({ props })}
+        <Button.Root {...props} intent="secondary" size="sm" class="w-24">{item.label}</Button.Root>
+      {/snippet}
+    </Tooltip.Trigger>
+    <Tooltip.Portal>
+      <Tooltip.Content side={item.side} sideOffset={6}>
+        {item.tip}
+        <Tooltip.Arrow />
+      </Tooltip.Content>
+    </Tooltip.Portal>
+  </Tooltip.Root>
 {/snippet}
 
 <Story name="Default" asChild>
   <Tooltip.Provider delayDuration={200}>
     <Tooltip.Root>
-      <Tooltip.Trigger class="rounded bg-primary px-5 py-3 font-semibold text-primary-foreground hover:bg-primary-accent hover:text-primary-foreground active:bg-primary-accent">
-        Hover for details
+      <Tooltip.Trigger>
+        {#snippet child({ props })}
+          <Button.Root {...props} intent="secondary" size="square" aria-label="Add a field">
+            <Plant weight="bold" />
+          </Button.Root>
+        {/snippet}
       </Tooltip.Trigger>
-      {@render Tip("Bloom tooltip", "Supplementary context appears without interrupting the task.")}
+      <Tooltip.Portal>
+        <Tooltip.Content sideOffset={6}>
+          Add a field
+          <Tooltip.Arrow />
+        </Tooltip.Content>
+      </Tooltip.Portal>
     </Tooltip.Root>
   </Tooltip.Provider>
 </Story>
 
 <Story name="Sides" asChild>
   <Tooltip.Provider delayDuration={150}>
-    <div class="grid w-fit grid-cols-3 gap-3">
+    <div class="grid w-fit grid-cols-3 place-items-center gap-3 p-8">
       <div></div>
-      <Tooltip.Root>
-        <Tooltip.Trigger class="rounded border-2 border-border bg-surface px-4 py-2 typo-sm hover:border-border-accent hover:bg-muted hover:text-foreground">
-          Top
-        </Tooltip.Trigger>
-        <Tooltip.Portal>
-          <Tooltip.Content side="top" sideOffset={8}>
-            Placed above the trigger.
-            <Tooltip.Arrow />
-          </Tooltip.Content>
-        </Tooltip.Portal>
-      </Tooltip.Root>
+      {@render sideTip(sides[0])}
       <div></div>
-
-      <Tooltip.Root>
-        <Tooltip.Trigger class="rounded border-2 border-border bg-surface px-4 py-2 typo-sm hover:border-border-accent hover:bg-muted hover:text-foreground">
-          Left
-        </Tooltip.Trigger>
-        <Tooltip.Portal>
-          <Tooltip.Content side="left" sideOffset={8}>
-            Placed to the left.
-            <Tooltip.Arrow />
-          </Tooltip.Content>
-        </Tooltip.Portal>
-      </Tooltip.Root>
-      <div class="rounded-lg border-2 border-border bg-background px-6 py-3 text-center typo-sm text-muted-foreground">
-        Trigger sides
-      </div>
-      <Tooltip.Root>
-        <Tooltip.Trigger class="rounded border-2 border-border bg-surface px-4 py-2 typo-sm hover:border-border-accent hover:bg-muted hover:text-foreground">
-          Right
-        </Tooltip.Trigger>
-        <Tooltip.Portal>
-          <Tooltip.Content side="right" sideOffset={8}>
-            Placed to the right.
-            <Tooltip.Arrow />
-          </Tooltip.Content>
-        </Tooltip.Portal>
-      </Tooltip.Root>
-
+      {@render sideTip(sides[1])}
+      <span class="typo-caption">Hover a side</span>
+      {@render sideTip(sides[2])}
       <div></div>
-      <Tooltip.Root>
-        <Tooltip.Trigger class="rounded border-2 border-border bg-surface px-4 py-2 typo-sm hover:border-border-accent hover:bg-muted hover:text-foreground">
-          Bottom
-        </Tooltip.Trigger>
-        <Tooltip.Portal>
-          <Tooltip.Content side="bottom" sideOffset={8}>
-            Placed below the trigger.
-            <Tooltip.Arrow />
-          </Tooltip.Content>
-        </Tooltip.Portal>
-      </Tooltip.Root>
+      {@render sideTip(sides[3])}
       <div></div>
     </div>
   </Tooltip.Provider>
@@ -92,11 +71,19 @@
 
 <Story name="Instant" asChild>
   <Tooltip.Provider delayDuration={0}>
-    <Tooltip.Root>
-      <Tooltip.Trigger class="rounded bg-secondary px-5 py-3 font-semibold text-secondary-foreground inset-ring-2 inset-ring-border hover:bg-secondary-accent hover:inset-ring-border-accent hover:text-secondary-foreground">
-        No delay
-      </Tooltip.Trigger>
-      {@render Tip("Instant tooltip", "The provider can remove the default hover delay for dense interfaces.")}
-    </Tooltip.Root>
+    <p class="flex items-center gap-1.5 typo-md text-foreground">
+      Soil organic matter
+      <Tooltip.Root>
+        <Tooltip.Trigger class="text-muted-foreground" aria-label="What is soil organic matter?">
+          <Info class="size-4" weight="bold" />
+        </Tooltip.Trigger>
+        <Tooltip.Portal>
+          <Tooltip.Content sideOffset={6}>
+            Share of the topsoil made of living and decomposed matter.
+            <Tooltip.Arrow />
+          </Tooltip.Content>
+        </Tooltip.Portal>
+      </Tooltip.Root>
+    </p>
   </Tooltip.Provider>
 </Story>

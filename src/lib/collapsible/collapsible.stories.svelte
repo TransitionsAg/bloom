@@ -10,7 +10,7 @@
 </script>
 
 {#snippet indicator()}
-  <span class="inline-flex size-8 items-center justify-center rounded bg-transparent text-muted-foreground transition-colors group-hover:text-foreground">
+  <span class="inline-flex size-8 items-center justify-center rounded-md">
     <svg
       class="size-[18px]"
       viewBox="0 0 20 20"
@@ -21,7 +21,7 @@
       stroke-width="2"
       aria-hidden="true"
     >
-      <path d="m7.5 5 5 5-5 5" />
+      <path d="m5 7.5 5 5 5-5" />
     </svg>
   </span>
 {/snippet}
@@ -32,9 +32,9 @@
       Confirm migration notes, owner sign-off, and a rollback decision before the release window.
     </p>
     <div class="grid gap-2 sm:grid-cols-3">
-      <span class="rounded bg-muted px-3 py-2 text-foreground">Docs ready</span>
-      <span class="rounded bg-muted px-3 py-2 text-foreground">Owner assigned</span>
-      <span class="rounded bg-muted px-3 py-2 text-foreground">Rollback noted</span>
+      <span class="rounded-lg bg-muted px-3 py-2 typo-label text-foreground">Docs ready</span>
+      <span class="rounded-lg bg-muted px-3 py-2 typo-label text-foreground">Owner assigned</span>
+      <span class="rounded-lg bg-muted px-3 py-2 typo-label text-foreground">Rollback noted</span>
     </div>
   </div>
 {/snippet}
@@ -65,13 +65,13 @@
 </Story>
 
 <Story name="Transparent" asChild>
-  <Collapsible.Root open variant="transparent" class="max-w-md border-y-2 border-border rounded-none">
-    <Collapsible.Trigger class="group px-0">
+  <Collapsible.Root open variant="transparent" class="max-w-md rounded-none border-y-2 border-border">
+    <Collapsible.Trigger class="group">
       <span>Handoff notes</span>
       {@render indicator()}
     </Collapsible.Trigger>
-    <Collapsible.Content class="border-border">
-      <p class="px-0">
+    <Collapsible.Content>
+      <p>
         Keep the owner rotation visible, link the decision record, and call out any follow-up review.
       </p>
     </Collapsible.Content>

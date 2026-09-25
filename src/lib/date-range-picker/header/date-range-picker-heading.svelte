@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { DateRangePicker } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "flex-1 text-center typo-sm text-foreground data-[disabled]:text-disabled-foreground",
+    base: "flex-1 text-center typo-sm text-foreground capitalize data-[disabled]:text-disabled-foreground",
   })
 
   export type Props = ComponentProps<typeof DateRangePicker.Heading>

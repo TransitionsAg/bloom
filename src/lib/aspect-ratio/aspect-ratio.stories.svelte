@@ -1,5 +1,6 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf"
+  import { Image } from "phosphor-svelte"
 
   import { AspectRatio } from "../index.ts"
 
@@ -20,69 +21,61 @@
   type AspectRatioStoryArgs = {
     ratio?: number
   }
+
+  // A small field of leaves, drawn with the same leaf shape as the cover.
+  const leaves = [
+    { x: 8, y: 14, s: 18, tone: "bg-primary" },
+    { x: 26, y: 38, s: 12, tone: "bg-primary-300" },
+    { x: 44, y: 10, s: 22, tone: "bg-primary-700" },
+    { x: 63, y: 44, s: 14, tone: "bg-primary" },
+    { x: 78, y: 18, s: 16, tone: "bg-primary-200" },
+    { x: 86, y: 58, s: 10, tone: "bg-highlight" },
+  ]
 </script>
 
 {#snippet template(args: AspectRatioStoryArgs)}
-  <div class="w-full max-w-3xl">
+  <figure class="grid w-full max-w-3xl gap-3">
     <AspectRatio.Root {...args}>
-      <div class="flex h-full w-full flex-col justify-between bg-gradient-to-br from-primary via-secondary to-muted p-6 text-primary-foreground">
-        <div class="flex items-center justify-between gap-4 typo-sm uppercase tracking-[0.18em]">
-          <span>Bloom Field Notes</span>
-          <span>16:9</span>
-        </div>
-        <div class="max-w-md space-y-3">
-          <p class="text-3xl font-semibold leading-none sm:text-5xl">Aspect-safe media frame</p>
-          <p class="typo-label text-primary-foreground/80 sm:text-base">
-            Content keeps its proportions while the wrapper carries Bloom surface, border, and
-            radius styling.
-          </p>
-        </div>
+      <div class="relative h-full w-full bg-primary-50">
+        {#each leaves as leaf, i (i)}
+          <span
+            class="absolute rounded-[50%_6px] {leaf.tone} animate-[bloom-in_0.6s_var(--ease-spring)_both]"
+            style:left="{leaf.x}%"
+            style:top="{leaf.y}%"
+            style:width="{leaf.s}%"
+            style:aspect-ratio="1"
+            style:animation-delay="{i * 60}ms"
+          ></span>
+        {/each}
       </div>
     </AspectRatio.Root>
-  </div>
+    <figcaption class="typo-caption">North parcel, cover crop density · 16:9</figcaption>
+  </figure>
 {/snippet}
 
 <Story name="Default" />
 
 <Story name="Ratios" asChild>
   <div class="grid w-full max-w-5xl gap-6 md:grid-cols-3">
-    <div class="space-y-2">
-      <AspectRatio.Root ratio={1}>
-        <div class="grid h-full w-full place-items-center bg-muted text-muted-foreground">
-          <span class="text-lg font-semibold">1:1</span>
-        </div>
-      </AspectRatio.Root>
-      <p class="typo-label text-muted-foreground">Square preview</p>
-    </div>
-    <div class="space-y-2">
-      <AspectRatio.Root ratio={4 / 3}>
-        <div class="grid h-full w-full place-items-center bg-secondary text-secondary-foreground">
-          <span class="text-lg font-semibold">4:3</span>
-        </div>
-      </AspectRatio.Root>
-      <p class="typo-label text-muted-foreground">Editorial card</p>
-    </div>
-    <div class="space-y-2">
-      <AspectRatio.Root ratio={16 / 9}>
-        <div class="grid h-full w-full place-items-center bg-primary text-primary-foreground">
-          <span class="text-lg font-semibold">16:9</span>
-        </div>
-      </AspectRatio.Root>
-      <p class="typo-label text-muted-foreground">Wide media</p>
-    </div>
+    {#each [{ ratio: 1, label: "1:1", note: "Square preview" }, { ratio: 4 / 3, label: "4:3", note: "Editorial card" }, { ratio: 16 / 9, label: "16:9", note: "Wide media" }] as item (item.label)}
+      <figure class="grid content-start gap-2">
+        <AspectRatio.Root ratio={item.ratio}>
+          <div class="grid h-full w-full place-items-center bg-muted">
+            <span class="typo-title tabular-nums text-muted-foreground">{item.label}</span>
+          </div>
+        </AspectRatio.Root>
+        <figcaption class="typo-caption">{item.note}</figcaption>
+      </figure>
+    {/each}
   </div>
 </Story>
 
 <Story name="Image Placeholder" asChild>
   <AspectRatio.Root ratio={14 / 9} class="max-w-3xl">
-    <div class="relative h-full w-full overflow-hidden bg-surface">
-      <div class="absolute inset-0 bg-gradient-to-br from-primary via-surface to-secondary"></div>
-      <div class="absolute inset-x-8 bottom-8 rounded-lg bg-background/80 p-5 text-foreground inset-ring-2 inset-ring-border">
-        <p class="typo-sm uppercase tracking-[0.18em] text-muted-foreground">
-          Placeholder
-        </p>
-        <p class="mt-2 text-2xl font-semibold">No network image required</p>
-      </div>
+    <div class="flex h-full w-full flex-col items-center justify-center gap-3 rounded-[inherit] border-2 border-dashed border-border-accent bg-muted text-muted-foreground">
+      <Image class="size-8" weight="bold" />
+      <p class="typo-sm text-foreground">Drop a field photo</p>
+      <p class="typo-caption">JPG or PNG, up to 10 MB</p>
     </div>
   </AspectRatio.Root>
 </Story>

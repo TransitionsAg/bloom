@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { ScrollArea } from "bits-ui"
-  import { cva, type VariantProps } from "cva"
+  import { cva, type VariantProps } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "flex touch-none select-none bg-muted p-0.5 transition-all duration-200 data-[state=hidden]:opacity-0 data-[state=visible]:opacity-100 hover:bg-muted-accent",
+    base: "flex touch-none select-none bg-transparent p-0.5 transition-[opacity,background-color] duration-200 data-[state=hidden]:opacity-0 data-[state=visible]:opacity-100 hover:bg-muted",
     variants: {
       orientation: {
         vertical: "h-full w-3 border-l-2 border-l-transparent",

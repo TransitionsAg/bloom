@@ -1,6 +1,7 @@
 <script lang="ts" module>
   import { CalendarDate, CalendarDateTime, today, getLocalTimeZone } from "@internationalized/date"
   import { defineMeta } from "@storybook/addon-svelte-csf"
+  import { WarningCircle } from "phosphor-svelte"
 
   import { DateField } from "../index.ts"
 
@@ -53,7 +54,7 @@
       <div class="flex flex-col gap-2">
         <DateField.Label>Invalid date</DateField.Label>
         {@render DateFieldInput("invalid-date")}
-        <p class="typo-caption">Must be today or later.</p>
+        <p class="flex items-center gap-1.5 typo-caption text-destructive animate-rise-in"><WarningCircle class="size-4 shrink-0" weight="bold" />Must be today or later.</p>
       </div>
     </DateField.Root>
 
@@ -61,7 +62,7 @@
       <div class="flex flex-col gap-2">
         <DateField.Label>Disabled date</DateField.Label>
         {@render DateFieldInput("disabled-date")}
-        <p class="typo-caption">Unavailable until scheduling opens.</p>
+        <p class="typo-caption text-disabled-foreground">Unavailable until scheduling opens.</p>
       </div>
     </DateField.Root>
   </div>

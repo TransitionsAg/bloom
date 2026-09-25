@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { DateRangePicker } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "flex w-full items-center justify-between",
+    base: "grid w-full grid-cols-7 gap-0",
   })
 
   export type Props = ComponentProps<typeof DateRangePicker.GridRow>

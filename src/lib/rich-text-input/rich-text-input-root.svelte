@@ -3,7 +3,7 @@
   import { BubbleMenu } from "@tiptap/extension-bubble-menu"
   import { Placeholder } from "@tiptap/extensions"
   import StarterKit from "@tiptap/starter-kit"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import { untrack } from "svelte"
   import type { HTMLAttributes } from "svelte/elements"
 
@@ -12,7 +12,7 @@
   export const variants = cva({
     // Heading sizes/weights mirror Bloom's typo-h* scale; set as utilities so
     // they win over Tailwind's preflight reset inside the contenteditable.
-    base: "flex min-h-24 w-full min-w-0 flex-col rounded border-2 border-border bg-field px-4 py-3 typo-md text-foreground transition-all hover:bg-field-accent hover:border-border-accent focus-within:border-primary hover:focus-within:border-primary focus-within:bg-field hover:focus-within:bg-field focus-within:outline-none aria-invalid:border-destructive aria-invalid:focus-within:border-destructive data-disabled:cursor-not-allowed data-disabled:border-disabled data-disabled:bg-disabled data-disabled:text-disabled-foreground data-disabled:hover:bg-disabled [&_.tiptap>*+*]:mt-2 [&_.tiptap_h1]:text-4xl [&_.tiptap_h1]:font-extrabold [&_.tiptap_h2]:text-3xl [&_.tiptap_h2]:font-extrabold [&_.tiptap_h3]:text-2xl [&_.tiptap_h3]:font-extrabold [&_.tiptap_h4]:text-xl [&_.tiptap_h4]:font-extrabold",
+    base: "flex min-h-24 w-full min-w-0 flex-col rounded-lg border-2 border-border bg-field px-4 py-3 typo-md text-field-foreground transition-[color,background-color,border-color,box-shadow] duration-150 ease-out-soft hover:border-border-accent hover:bg-field-accent focus-within:border-focus focus-within:bg-surface focus-within:outline-none focus-within:ring-4 focus-within:ring-primary/20 hover:focus-within:border-focus hover:focus-within:bg-surface aria-invalid:border-destructive aria-invalid:focus-within:border-destructive aria-invalid:focus-within:ring-destructive/15 data-readonly:cursor-default data-readonly:bg-surface data-readonly:hover:border-border data-readonly:hover:bg-surface [&_.tiptap>*+*]:mt-2 [&_.tiptap_h1]:typo-h1 [&_.tiptap_h2]:typo-h2 [&_.tiptap_h3]:typo-h3 [&_.tiptap_h4]:typo-h4",
   })
 
   export type Props = {
@@ -51,7 +51,6 @@
           content: value,
           extensions: [
             StarterKit.configure({
-              // Default body weight is medium, so bold needs to be noticeably heavier.
               bold: { HTMLAttributes: { class: "font-extrabold" } },
               bulletList: { HTMLAttributes: { class: "list-disc pl-5" } },
               orderedList: { HTMLAttributes: { class: "list-decimal pl-5" } },
@@ -63,7 +62,7 @@
               },
               code: { HTMLAttributes: { class: "rounded bg-muted px-1 py-0.5 font-mono text-[0.9em]" } },
               codeBlock: { HTMLAttributes: { class: "rounded bg-muted p-3 font-mono text-sm" } },
-              link: { HTMLAttributes: { class: "text-primary underline underline-offset-2" } },
+              link: { HTMLAttributes: { class: "text-primary-ink underline decoration-primary/50 underline-offset-2" } },
             }),
             Placeholder.configure({ placeholder }),
             BubbleMenu.configure({ element: menuElement }),
@@ -99,7 +98,7 @@
 <div
   bind:this={element}
   data-bloom-rich-text-input
-  data-disabled={editable ? undefined : ""}
+  data-readonly={editable ? undefined : ""}
   {...restProps}
   class={variants({ class: className })}
 ></div>

@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Checkbox } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "peer inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded border-2 border-border bg-field text-primary-foreground transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 data-[readonly]:cursor-default data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=unchecked]:hover:bg-field-accent data-[state=unchecked]:hover:border-border-accent",
+    base: "peer inline-flex size-5 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border-2 border-control bg-surface text-primary-foreground transition-[background-color,border-color,box-shadow,scale] duration-200 ease-spring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-90 disabled:pointer-events-none disabled:cursor-not-allowed disabled:border-disabled-border disabled:bg-disabled disabled:text-disabled-foreground data-[readonly]:cursor-default data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary data-[state=unchecked]:hover:border-foreground/60 data-[state=unchecked]:hover:ring-4 data-[state=unchecked]:hover:ring-primary/15 disabled:data-[state=checked]:border-disabled-border disabled:data-[state=checked]:bg-disabled disabled:data-[state=indeterminate]:border-disabled-border disabled:data-[state=indeterminate]:bg-disabled",
   })
 
   export type Props = ComponentProps<typeof Checkbox.Root>
@@ -25,11 +25,11 @@
         <span class="inline-flex size-3.5 items-center justify-center">
           {#if indeterminate}
             <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.5" aria-hidden="true">
-              <path d="M3.5 8h9" />
+              <path d="M3.5 8h9" pathLength="24" stroke-dasharray="24" class="animate-check-draw" />
             </svg>
           {:else if checked}
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" aria-hidden="true">
-              <path d="m3.5 8 3 3 6-6" />
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75" aria-hidden="true">
+              <path d="m3.5 8 3 3 6-6" pathLength="24" stroke-dasharray="24" class="animate-check-draw" />
             </svg>
           {/if}
         </span>

@@ -1,6 +1,6 @@
 <script lang="ts" module>
   import { TimeField } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({

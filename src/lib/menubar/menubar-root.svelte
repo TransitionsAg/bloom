@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Menubar } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "inline-flex h-12 items-center gap-1 rounded-lg inset-ring-2 inset-ring-border bg-background px-1",
+    base: "inline-flex h-12 items-center gap-0.5 rounded-lg bg-surface px-1 shadow-xs inset-ring-2 inset-ring-border",
   })
 
   export type Props = ComponentProps<typeof Menubar.Root>

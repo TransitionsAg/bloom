@@ -1,29 +1,29 @@
 <script lang="ts" module>
   import { DropdownMenu } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
-  import { fade } from "svelte/transition"
+  import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "z-50 min-w-44 overflow-visible rounded-lg border-2 border-border bg-surface text-foreground shadow-lg outline-none transition-colors has-[[data-highlighted]]:border-border-accent",
+    base: "z-50 min-w-44 overflow-visible rounded-lg border-2 border-border bg-surface text-foreground shadow-lg outline-none origin-(--bits-floating-transform-origin)",
   })
 
   export type Props = ComponentProps<typeof DropdownMenu.Content>
 </script>
 
 <script lang="ts">
-  const { class: className, child: customChild, children, forceMount: forceMountProp, ...restProps }: Props = $props()
+  const { class: className, collisionPadding = 8, child: customChild, children, forceMount: forceMountProp, ...restProps }: Props = $props()
   const forceMount = $derived(forceMountProp ?? true)
 </script>
 
 {#if customChild}
-  <DropdownMenu.Content data-bloom-menu-content {...restProps} child={customChild} forceMount={forceMountProp} class={variants({ class: className })} />
+  <DropdownMenu.Content data-bloom-menu-content {...restProps} {collisionPadding} child={customChild} forceMount={forceMountProp} class={variants({ class: className })} />
 {:else}
-  <DropdownMenu.Content data-bloom-menu-content {...restProps} {forceMount} class={variants({ class: className })}>
+  <DropdownMenu.Content data-bloom-menu-content {...restProps} {collisionPadding} {forceMount} class={variants({ class: className })}>
     {#snippet child({ props, wrapperProps, open })}
       {#if open}
         <div {...wrapperProps}>
-          <div {...props} transition:fade={{ duration: 120 }}>
+          <div {...props} in:pop out:pop={{ duration: 120, distance: 4 }}>
             {@render children?.()}
           </div>
         </div>

@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Label } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "select-none typo-sm leading-none text-foreground peer-disabled:cursor-not-allowed peer-disabled:text-disabled-foreground peer-disabled:opacity-50",
+    base: "select-none typo-sm text-foreground peer-disabled:cursor-not-allowed peer-disabled:text-disabled-foreground",
   })
 
   export type Props = ComponentProps<typeof Label.Root>

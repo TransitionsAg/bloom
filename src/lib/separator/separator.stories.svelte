@@ -40,33 +40,31 @@
 <Story name="Vertical" args={{ orientation: "vertical" }} />
 
 <Story name="Content Sections" asChild>
-  <div class="max-w-xl rounded-lg border-2 border-border bg-surface p-6 text-foreground">
+  <div class="max-w-xl rounded-xl border-2 border-border bg-surface p-6 text-foreground">
     <div class="space-y-1">
-      <h3 class="text-lg font-semibold tracking-[-0.02em]">Quarterly transition plan</h3>
-      <p class="typo-label text-muted-foreground">
-        Separate dense content without adding another container treatment.
-      </p>
+      <h3 class="typo-title">Ferme des Saules · 2026 plan</h3>
+      <p class="typo-caption">Separate dense content without another box.</p>
     </div>
     <Separator.Root class="my-5" />
     <div class="grid gap-3 typo-label">
       <div class="flex items-center justify-between gap-4">
-        <span class="font-medium">Baseline assessment</span>
-        <span class="text-muted-foreground">Complete</span>
+        <span>Baseline soil assessment</span>
+        <span class="rounded-md bg-primary-soft px-2 py-0.5 typo-xs text-primary-ink">Done</span>
       </div>
       <div class="flex items-center justify-between gap-4">
-        <span class="font-medium">Stakeholder review</span>
-        <span class="text-muted-foreground">In progress</span>
+        <span>Advisor review</span>
+        <span class="rounded-md bg-highlight-soft px-2 py-0.5 typo-xs text-highlight-ink">In progress</span>
       </div>
     </div>
   </div>
 </Story>
 
 <Story name="Inline Navigation" asChild>
-  <div class="flex h-8 items-center gap-4 typo-label text-foreground">
-    <a class="font-medium underline-offset-4 hover:underline" href="/">Overview</a>
+  <div class="flex h-6 items-center gap-4 typo-label text-foreground">
+    <a class="rounded-sm text-foreground decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-primary-ink hover:underline" href="/">Overview</a>
     <Separator.Root orientation="vertical" />
-    <a class="font-medium underline-offset-4 hover:underline" href="/">Docs</a>
+    <a class="rounded-sm text-foreground decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-primary-ink hover:underline" href="/">Docs</a>
     <Separator.Root orientation="vertical" />
-    <a class="font-medium underline-offset-4 hover:underline" href="/">Source</a>
+    <a class="rounded-sm text-foreground decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-primary-ink hover:underline" href="/">Source</a>
   </div>
 </Story>

@@ -17,7 +17,7 @@
 </script>
 
 <Story name="Single" asChild>
-  <div class="max-w-md rounded-lg border-2 border-border bg-surface p-6">
+  <div class="max-w-md rounded-xl border-2 border-border bg-surface p-6">
     <Slider.Root type="single" bind:value={singleValue} min={0} max={100} step={1}>
       <Slider.Range />
       <Slider.Thumb index={0} aria-label="Volume" />
@@ -27,7 +27,7 @@
 </Story>
 
 <Story name="Range" asChild>
-  <div class="max-w-md rounded-lg border-2 border-border bg-surface p-6">
+  <div class="max-w-md rounded-xl border-2 border-border bg-surface p-6">
     <Slider.Root type="multiple" bind:value={rangeValue} min={0} max={100} step={1}>
       {#snippet children({ thumbItems })}
         <Slider.Range />
@@ -41,7 +41,7 @@
 </Story>
 
 <Story name="Ticks And Labels" asChild>
-  <div class="max-w-md rounded-lg border-2 border-border bg-surface p-6">
+  <div class="max-w-md rounded-xl border-2 border-border bg-surface p-6">
     <Slider.Root type="single" bind:value={labeledValue} min={0} max={100} step={25}>
       {#snippet children({ tickItems })}
         <Slider.Range />
@@ -58,7 +58,7 @@
 </Story>
 
 <Story name="Vertical" asChild>
-  <div class="flex h-80 w-40 items-center justify-center rounded-lg border-2 border-border bg-surface p-6">
+  <div class="flex h-80 w-40 items-center justify-center rounded-xl border-2 border-border bg-surface p-6">
     <Slider.Root type="single" bind:value={verticalValue} orientation="vertical" min={0} max={100} step={1}>
       <Slider.Range />
       <Slider.Thumb index={0} aria-label="Brightness" />
@@ -67,7 +67,7 @@
 </Story>
 
 <Story name="Disabled" asChild>
-  <div class="max-w-md rounded-lg border-2 border-border bg-surface p-6">
+  <div class="max-w-md rounded-xl border-2 border-border bg-surface p-6">
     <Slider.Root type="single" value={55} disabled>
       <Slider.Range />
       <Slider.Thumb index={0} aria-label="Disabled value" />

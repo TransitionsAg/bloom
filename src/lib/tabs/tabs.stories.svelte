@@ -12,15 +12,15 @@
 {#snippet accountPanel()}
   <div class="space-y-3">
     <div>
-      <h3 class="text-lg font-bold">Account</h3>
-      <p class="text-muted-foreground">Manage your profile, email address, and sign-in methods.</p>
+      <h3 class="typo-title">Account</h3>
+      <p class="typo-md text-muted-foreground">Manage your profile, email address, and sign-in methods.</p>
     </div>
     <div class="grid gap-2 sm:grid-cols-2">
-      <div class="rounded border-2 border-border bg-background p-4">
+      <div class="rounded-lg bg-muted p-4">
         <p class="typo-sm">Plan</p>
         <p class="typo-label text-muted-foreground">Team workspace</p>
       </div>
-      <div class="rounded border-2 border-border bg-background p-4">
+      <div class="rounded-lg bg-muted p-4">
         <p class="typo-sm">Status</p>
         <p class="typo-label text-muted-foreground">Active</p>
       </div>
@@ -31,10 +31,10 @@
 {#snippet billingPanel()}
   <div class="space-y-3">
     <div>
-      <h3 class="text-lg font-bold">Billing</h3>
-      <p class="text-muted-foreground">Review invoices, payment methods, and billing contacts.</p>
+      <h3 class="typo-title">Billing</h3>
+      <p class="typo-md text-muted-foreground">Review invoices, payment methods, and billing contacts.</p>
     </div>
-    <div class="rounded border-2 border-border bg-background p-4">
+    <div class="rounded-lg bg-muted p-4">
       <p class="typo-sm">Next invoice</p>
       <p class="typo-label text-muted-foreground">June 14, 2026 for $84.00</p>
     </div>
@@ -44,13 +44,13 @@
 {#snippet teamPanel()}
   <div class="space-y-3">
     <div>
-      <h3 class="text-lg font-bold">Team</h3>
-      <p class="text-muted-foreground">Invite teammates and tune workspace permissions.</p>
+      <h3 class="typo-title">Team</h3>
+      <p class="typo-md text-muted-foreground">Invite teammates and tune workspace permissions.</p>
     </div>
     <ul class="grid gap-2 typo-label text-muted-foreground">
-      <li class="rounded bg-muted px-3 py-2">3 owners</li>
-      <li class="rounded bg-muted px-3 py-2">12 editors</li>
-      <li class="rounded bg-muted px-3 py-2">28 viewers</li>
+      <li class="rounded-lg bg-muted px-3 py-2">3 owners</li>
+      <li class="rounded-lg bg-muted px-3 py-2">12 editors</li>
+      <li class="rounded-lg bg-muted px-3 py-2">28 viewers</li>
     </ul>
   </div>
 {/snippet}

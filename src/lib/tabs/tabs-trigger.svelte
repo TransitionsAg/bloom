@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Tabs } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "inline-flex min-h-10 flex-1 cursor-pointer select-none items-center justify-center whitespace-nowrap px-4 py-2 typo-sm text-muted-foreground transition-all hover:bg-muted hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:text-disabled-foreground disabled:opacity-50 active:scale-[0.98] data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground data-[disabled]:opacity-50 data-[state=active]:bg-primary data-[state=active]:text-primary-foreground data-[state=active]:hover:bg-primary-accent data-[orientation=vertical]:w-full data-[orientation=vertical]:justify-start",
+    base: "inline-flex min-h-8 flex-1 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-md px-4 py-1.5 typo-sm text-muted-foreground transition-[color,background-color,scale] duration-200 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.97] disabled:pointer-events-none disabled:text-disabled-foreground data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground data-[state=inactive]:hover:bg-surface-accent data-[state=inactive]:hover:text-foreground data-[state=active]:text-primary-ink data-[orientation=vertical]:w-full data-[orientation=vertical]:flex-none data-[orientation=vertical]:justify-start [&_svg]:size-4 [&_svg]:shrink-0",
   })
 
   export type Props = ComponentProps<typeof Tabs.Trigger>

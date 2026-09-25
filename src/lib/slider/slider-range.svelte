@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Slider } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "absolute z-10 rounded-full bg-primary data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2",
+    base: "absolute z-10 rounded-full bg-primary data-[disabled]:bg-disabled-foreground data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2",
   })
 
   export type Props = ComponentProps<typeof Slider.Range>

@@ -28,7 +28,7 @@
         {/each}
       </div>
       <div class="flex w-7 items-center justify-center" aria-hidden="true">
-        <div class="h-1 w-3 rounded-full bg-border"></div>
+        <div class="h-0.5 w-3 rounded-full bg-control"></div>
       </div>
       <div class="flex gap-2">
         {#each cells.slice(3, 6) as cell, index (index)}

@@ -107,7 +107,7 @@
                 {#snippet children({ selected })}
                   <span>{item.label}</span>
                   {#if selected}
-                    <span class="ml-auto text-primary">{@render checkmark()}</span>
+                    <span class="ml-auto text-primary-ink animate-bloom-in">{@render checkmark()}</span>
                   {/if}
                 {/snippet}
               </Select.Item>
@@ -123,7 +123,7 @@
 {/snippet}
 
 <Story name="Default" asChild>
-  <div class="w-full max-w-sm rounded-lg border-2 border-border bg-background p-5">
+  <div class="w-full max-w-sm">
     <Select.Root type="single" items={items} value={selectedHabitat}>
       <Select.Trigger aria-label="Select habitat">
         <Select.Value placeholder="Select habitat" />
@@ -135,7 +135,7 @@
 </Story>
 
 <Story name="Multiple" asChild>
-  <div class="w-full max-w-sm rounded-lg border-2 border-border bg-background p-5">
+  <div class="w-full max-w-sm">
     <Select.Root type="multiple" items={items} value={selectedSeasons}>
       <Select.Trigger aria-label="Select seasons">
         <Select.Value placeholder="Select seasons" />

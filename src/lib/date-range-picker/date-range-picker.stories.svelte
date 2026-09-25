@@ -30,9 +30,15 @@
 {/snippet}
 
 {#snippet DateFields()}
-  <div class="flex min-h-12 w-full items-center gap-1 rounded-lg px-2 text-foreground transition-colors">
+  <!-- One field around both halves: the inputs go bare inside it. -->
+  <div
+    class="flex h-12 w-full items-center gap-1 rounded-lg border-2 border-border bg-field pl-3 pr-1.5 typo-md text-field-foreground transition-[background-color,border-color,box-shadow] duration-150 ease-out-soft hover:border-border-accent hover:bg-field-accent focus-within:border-focus focus-within:bg-surface focus-within:ring-4 focus-within:ring-primary/20 has-[[data-disabled]]:pointer-events-none has-[[data-disabled]]:border-disabled-border has-[[data-disabled]]:bg-disabled has-[[data-disabled]]:text-disabled-foreground"
+  >
     {#each inputTypes as type (type)}
-      <DateRangePicker.Field.Input {type}>
+      <DateRangePicker.Field.Input
+        {type}
+        class="h-auto w-auto min-w-0 flex-none gap-0 border-0 bg-transparent p-0 hover:bg-transparent focus-within:bg-transparent focus-within:ring-0 hover:focus-within:bg-transparent data-disabled:bg-transparent"
+      >
         {#snippet children({ segments })}
           {#each segments as { part, value }, i (part + i)}
             <DateRangePicker.Field.Segment {part}>{value}</DateRangePicker.Field.Segment>
@@ -41,7 +47,7 @@
       </DateRangePicker.Field.Input>
 
       {#if type === "start"}
-        <span class="px-1 text-muted-foreground" aria-hidden="true">to</span>
+        <span class="px-1.5 text-muted-foreground" aria-hidden="true">–</span>
       {/if}
     {/each}
 
@@ -97,10 +103,9 @@
 
 <Story name="Default" asChild>
   <div class="min-h-[34rem] bg-background p-8 text-foreground">
-    <div class="max-w-xl rounded-xl border-2 border-border bg-surface p-6">
-      <p class="mb-2 typo-sm text-caption">Plan an itinerary</p>
+    <div class="max-w-sm">
       <DateRangePicker.Root weekdayFormat="short" fixedWeeks={true} numberOfMonths={2}>
-        <DateRangePicker.Field.Label>Travel window</DateRangePicker.Field.Label>
+        <DateRangePicker.Field.Label>Sowing window</DateRangePicker.Field.Label>
         {@render DateFields()}
         {@render CalendarContent()}
       </DateRangePicker.Root>
@@ -109,9 +114,9 @@
 </Story>
 
 <Story name="Disabled" asChild>
-  <div class="bg-background p-8 text-foreground">
+  <div class="max-w-sm bg-background p-8 text-foreground">
     <DateRangePicker.Root disabled weekdayFormat="short" fixedWeeks={true}>
-      <DateRangePicker.Field.Label>Unavailable dates</DateRangePicker.Field.Label>
+      <DateRangePicker.Field.Label>Harvest window (locked)</DateRangePicker.Field.Label>
       {@render DateFields()}
     </DateRangePicker.Root>
   </div>

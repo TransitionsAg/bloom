@@ -1,29 +1,29 @@
 <script lang="ts" module>
   import { Tooltip } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
-  import { fade } from "svelte/transition"
+  import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "z-50 max-w-xs overflow-visible rounded-lg border-2 border-border bg-surface px-3 py-2 typo-label leading-5 text-foreground shadow-lg outline-none",
+    base: "z-50 max-w-64 overflow-visible rounded-md bg-foreground px-2.5 py-1.5 typo-label leading-5 text-background shadow-md outline-none origin-(--bits-floating-transform-origin)",
   })
 
   export type Props = ComponentProps<typeof Tooltip.Content>
 </script>
 
 <script lang="ts">
-  const { class: className, child: customChild, children, forceMount: forceMountProp, ...restProps }: Props = $props()
+  const { class: className, collisionPadding = 8, child: customChild, children, forceMount: forceMountProp, ...restProps }: Props = $props()
   const forceMount = $derived(forceMountProp ?? true)
 </script>
 
 {#if customChild}
-  <Tooltip.Content {...restProps} child={customChild} forceMount={forceMountProp} class={variants({ class: className })} />
+  <Tooltip.Content {...restProps} {collisionPadding} child={customChild} forceMount={forceMountProp} class={variants({ class: className })} />
 {:else}
-  <Tooltip.Content {...restProps} {forceMount} class={variants({ class: className })}>
+  <Tooltip.Content {...restProps} {collisionPadding} {forceMount} class={variants({ class: className })}>
     {#snippet child({ props, wrapperProps, open })}
       {#if open}
         <div {...wrapperProps}>
-          <div {...props} transition:fade={{ duration: 120 }}>
+          <div {...props} in:pop out:pop={{ duration: 120, distance: 4 }}>
             {@render children?.()}
           </div>
         </div>

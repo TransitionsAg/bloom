@@ -1,10 +1,11 @@
 <script lang="ts" module>
   import { DatePicker } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
+  import { buttonBase, buttonIntent, buttonSize } from "../internal/button-classes.js"
 
   export const variants = cva({
-    base: "inline-flex cursor-pointer items-center justify-center rounded bg-secondary px-3 py-2 typo-sm text-secondary-foreground transition-all hover:bg-secondary-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:text-disabled-foreground disabled:opacity-50 active:scale-[0.98]",
+    base: `${buttonBase} ${buttonSize.sm} ${buttonIntent.secondary}`,
   })
 
   export type Props = ComponentProps<typeof DatePicker.Close>

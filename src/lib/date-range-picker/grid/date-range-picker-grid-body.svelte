@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { DateRangePicker } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "space-y-1",
+    base: "",
   })
 
   export type Props = ComponentProps<typeof DateRangePicker.GridBody>

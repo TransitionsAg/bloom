@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { ScrollArea } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "bg-muted",
+    base: "bg-transparent",
   })
 
   export type Props = ComponentProps<typeof ScrollArea.Corner>

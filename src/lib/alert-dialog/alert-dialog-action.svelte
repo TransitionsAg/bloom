@@ -1,15 +1,16 @@
 <script lang="ts" module>
   import { AlertDialog } from "bits-ui"
-  import { cva, type VariantProps } from "cva"
+  import { cva, type VariantProps } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
+  import { buttonBase, buttonIntent, buttonSize } from "../internal/button-classes.js"
 
   export const variants = cva({
-    base: "inline-flex h-12 w-full cursor-pointer select-none items-center justify-center whitespace-nowrap rounded px-5 typo-button transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]",
+    base: `${buttonBase} ${buttonSize.md}`,
     variants: {
       intent: {
-        primary: "bg-primary text-primary-foreground hover:bg-primary-accent",
+        primary: buttonIntent.primary,
         destructive:
-          "bg-destructive text-destructive-foreground hover:bg-destructive-accent",
+          buttonIntent.destructive,
       },
     },
     defaultVariants: {

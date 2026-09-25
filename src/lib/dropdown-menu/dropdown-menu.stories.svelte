@@ -1,5 +1,6 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf"
+  import { CaretDown, Copy, Export, PencilSimple, Plus, Trash } from "phosphor-svelte"
 
   import { Button, DropdownMenu } from "../index.ts"
 
@@ -25,7 +26,7 @@
     <path
       d="m6 3.5 4.5 4.5L6 12.5"
       stroke="currentColor"
-      stroke-width="1.7"
+      stroke-width="2"
       stroke-linecap="round"
       stroke-linejoin="round"
     />
@@ -33,7 +34,7 @@
 {/snippet}
 
 {#snippet Dot()}
-  <svg class="ml-auto size-3" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+  <svg class="ml-auto size-3 animate-bloom-in text-primary!" viewBox="0 0 12 12" fill="none" aria-hidden="true">
     <circle cx="6" cy="6" r="3" fill="currentColor" />
   </svg>
 {/snippet}
@@ -42,18 +43,19 @@
   <div class="flex h-48 items-start justify-center p-8">
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        <Button.Root intent="secondary">Open menu</Button.Root>
+        {#snippet child({ props })}
+          <Button.Root {...props} intent="secondary">Open menu<CaretDown weight="bold" class="text-muted-foreground" /></Button.Root>
+        {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content sideOffset={6} class="w-48">
-          <DropdownMenu.Item>New transition</DropdownMenu.Item>
-          <DropdownMenu.Item>Open workspace</DropdownMenu.Item>
-          <DropdownMenu.Item disabled>Import legacy plan</DropdownMenu.Item>
+        <DropdownMenu.Content sideOffset={6} class="w-52">
+          <DropdownMenu.Item><Plus weight="bold" />New field</DropdownMenu.Item>
+          <DropdownMenu.Item><PencilSimple weight="bold" />Rename farm</DropdownMenu.Item>
+          <DropdownMenu.Item disabled><Export weight="bold" />Export season</DropdownMenu.Item>
           <DropdownMenu.Separator />
-          <DropdownMenu.Item>Settings</DropdownMenu.Item>
-          <DropdownMenu.Item>Keyboard shortcuts</DropdownMenu.Item>
+          <DropdownMenu.Item><Copy weight="bold" />Duplicate plan</DropdownMenu.Item>
           <DropdownMenu.Separator />
-          <DropdownMenu.Item>About</DropdownMenu.Item>
+          <DropdownMenu.Item intent="destructive"><Trash weight="bold" />Delete farm</DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
@@ -64,7 +66,9 @@
   <div class="flex h-52 items-start justify-center p-8">
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        <Button.Root intent="secondary">With arrow</Button.Root>
+        {#snippet child({ props })}
+          <Button.Root {...props} intent="secondary">With arrow<CaretDown weight="bold" class="text-muted-foreground" /></Button.Root>
+        {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content sideOffset={10} class="w-48">
@@ -84,7 +88,9 @@
   <div class="flex h-72 items-start justify-center p-8">
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        <Button.Root intent="secondary">Actions</Button.Root>
+        {#snippet child({ props })}
+          <Button.Root {...props} intent="secondary">Actions<CaretDown weight="bold" class="text-muted-foreground" /></Button.Root>
+        {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content sideOffset={6} class="w-56">
@@ -113,7 +119,9 @@
   <div class="flex h-48 items-start justify-center p-8">
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        <Button.Root intent="secondary">Export</Button.Root>
+        {#snippet child({ props })}
+          <Button.Root {...props} intent="secondary">Export<CaretDown weight="bold" class="text-muted-foreground" /></Button.Root>
+        {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content sideOffset={6} class="w-48">
@@ -141,7 +149,9 @@
   <div class="flex h-60 items-start justify-center p-8">
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        <Button.Root intent="secondary">View</Button.Root>
+        {#snippet child({ props })}
+          <Button.Root {...props} intent="secondary">View<CaretDown weight="bold" class="text-muted-foreground" /></Button.Root>
+        {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content sideOffset={6} class="w-48">
@@ -163,7 +173,9 @@
   <div class="flex h-60 items-start justify-center p-8">
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        <Button.Root intent="secondary">Layout</Button.Root>
+        {#snippet child({ props })}
+          <Button.Root {...props} intent="secondary">Layout<CaretDown weight="bold" class="text-muted-foreground" /></Button.Root>
+        {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content sideOffset={6} class="w-48">

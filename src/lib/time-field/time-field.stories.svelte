@@ -1,6 +1,7 @@
 <script lang="ts" module>
   import { Time } from "@internationalized/date"
   import { defineMeta } from "@storybook/addon-svelte-csf"
+  import { WarningCircle } from "phosphor-svelte"
 
   import { TimeField } from "../index.ts"
 
@@ -53,7 +54,7 @@
       <div class="flex flex-col gap-2">
         <TimeField.Label>Invalid time</TimeField.Label>
         {@render TimeFieldInput("invalid-time")}
-        <p class="typo-caption">Must be 9:00 AM or later.</p>
+        <p class="flex items-center gap-1.5 typo-caption text-destructive animate-rise-in"><WarningCircle class="size-4 shrink-0" weight="bold" />Must be 9:00 AM or later.</p>
       </div>
     </TimeField.Root>
 
@@ -61,7 +62,7 @@
       <div class="flex flex-col gap-2">
         <TimeField.Label>Disabled time</TimeField.Label>
         {@render TimeFieldInput("disabled-time")}
-        <p class="typo-caption">Unavailable until scheduling opens.</p>
+        <p class="typo-caption text-disabled-foreground">Unavailable until scheduling opens.</p>
       </div>
     </TimeField.Root>
   </div>

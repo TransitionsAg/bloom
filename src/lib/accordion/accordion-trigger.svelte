@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Accordion } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "flex w-full flex-1 cursor-pointer select-none items-center justify-between gap-4 px-5 py-5 text-left typo-button text-foreground transition-all hover:text-primary-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:text-disabled-foreground disabled:opacity-50 [&[data-state=open]>span>svg]:rotate-180 [&_svg]:transition-transform [&_svg]:duration-200",
+    base: "flex w-full flex-1 cursor-pointer select-none items-center justify-between gap-4 px-6 py-5 text-left typo-button text-foreground relative isolate before:pointer-events-none before:absolute before:inset-x-2 before:inset-y-1.5 before:-z-10 before:rounded-lg before:bg-surface-accent before:opacity-0 before:transition-opacity before:duration-150 hover:before:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:text-disabled-foreground disabled:before:hidden [[data-variant=transparent]_&]:px-3 [[data-variant=transparent]_&]:before:inset-x-0 [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground [&_svg]:transition-transform [&_svg]:duration-300 [&_svg]:ease-out-soft [&[data-state=open]_svg]:rotate-180 [&[data-state=open]_svg]:text-foreground",
   })
 
   export type Props = ComponentProps<typeof Accordion.Trigger>

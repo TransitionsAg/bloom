@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Progress } from "bits-ui"
-  import { cva, type VariantProps } from "cva"
+  import { cva, type VariantProps } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "relative w-full overflow-hidden rounded-full bg-muted after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:inset-ring-2 after:inset-ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[disabled]:bg-disabled data-[disabled]:after:inset-ring-disabled-border",
+    base: "relative w-full overflow-hidden rounded-full bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[disabled]:bg-disabled",
     variants: {
       size: {
         sm: "h-2",
@@ -51,9 +51,13 @@
   {#if children}
     {@render children()}
   {:else}
-    <div
-      class="h-full rounded-full bg-primary transition-transform duration-300 ease-out"
-      style={`transform: translateX(-${100 - percentage}%)`}
-    ></div>
+    {#if value === null}
+      <div class="h-full w-full animate-indeterminate rounded-full bg-primary"></div>
+    {:else}
+      <div
+        class="h-full rounded-full bg-primary transition-transform duration-500 ease-out-soft"
+        style={`transform: translateX(-${100 - percentage}%)`}
+      ></div>
+    {/if}
   {/if}
 </Progress.Root>

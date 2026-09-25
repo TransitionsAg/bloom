@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { ToggleGroup } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "inline-flex h-10 min-w-10 cursor-pointer select-none items-center justify-center gap-2 px-3 typo-sm text-muted-foreground transition-all hover:bg-muted-accent hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:text-disabled-foreground disabled:opacity-50 data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground data-[disabled]:opacity-50 data-[state=on]:bg-primary data-[state=on]:text-primary-foreground data-[state=on]:hover:bg-primary-accent data-[orientation=vertical]:w-full active:scale-[0.98] [&_svg]:size-4 [&_svg]:shrink-0",
+    base: "inline-flex h-8 min-w-8 cursor-pointer select-none items-center justify-center gap-2 rounded-md px-3 typo-sm text-muted-foreground transition-[color,background-color,box-shadow,scale] duration-200 ease-out-soft hover:bg-surface-accent hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus active:scale-[0.94] disabled:pointer-events-none disabled:text-disabled-foreground data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground data-[state=on]:bg-primary-soft data-[state=on]:text-primary-ink data-[state=on]:inset-ring-2 data-[state=on]:inset-ring-primary-200 data-[state=on]:hover:bg-primary-soft-accent data-[disabled]:data-[state=on]:bg-disabled data-[disabled]:data-[state=on]:text-disabled-foreground data-[disabled]:data-[state=on]:inset-ring-0 data-[orientation=vertical]:w-full [&_svg]:size-4 [&_svg]:shrink-0",
   })
 
   export type Props = ComponentProps<typeof ToggleGroup.Item>

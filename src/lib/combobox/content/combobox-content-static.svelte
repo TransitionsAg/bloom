@@ -1,11 +1,11 @@
 <script lang="ts" module>
   import { Combobox } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
-  import { fade } from "svelte/transition"
+  import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "max-h-72 overflow-hidden rounded-lg inset-ring-2 inset-ring-border bg-surface p-1 text-foreground outline-none",
+    base: "max-h-72 overflow-hidden rounded-lg border-2 border-border bg-surface p-0 text-foreground outline-none",
   })
 
   export type Props = ComponentProps<typeof Combobox.ContentStatic>
@@ -22,7 +22,7 @@
   <Combobox.ContentStatic {...restProps} {forceMount} class={variants({ class: className })}>
     {#snippet child({ props, open })}
       {#if open}
-        <div {...props} transition:fade={{ duration: 120 }}>
+        <div {...props} in:pop out:pop={{ duration: 120, distance: 4 }}>
           {@render children?.()}
         </div>
       {/if}

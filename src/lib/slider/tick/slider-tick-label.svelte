@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { Slider } from "bits-ui"
-  import { cva } from "cva"
+  import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "text-xs font-medium tabular-nums text-muted-foreground data-[disabled]:text-disabled-foreground",
+    base: "typo-xs tabular-nums text-muted-foreground data-[disabled]:text-disabled-foreground",
   })
 
   export type Props = ComponentProps<typeof Slider.TickLabel>

@@ -165,6 +165,7 @@
 		"svelte"
 	],
 	"dependencies": {
+		"@fontsource-variable/dm-sans": "^5.3.1",
 		"@fontsource-variable/newsreader": "^5.3.1",
 		"@internationalized/date": "^3.12.1",
 		"bits-ui": "^2.18.1",

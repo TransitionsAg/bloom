@@ -5,11 +5,11 @@
  * feedback and disabled states never drift apart.
  */
 export const buttonBase =
-  "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium transition-[color,background-color,box-shadow,translate,scale] duration-150 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-safe:active:scale-[0.97] active:duration-75 disabled:pointer-events-none disabled:bg-disabled disabled:text-disabled-foreground disabled:shadow-none disabled:inset-ring-0 data-[disabled]:pointer-events-none data-[disabled]:bg-disabled data-[disabled]:text-disabled-foreground [&_svg]:size-4 [&_svg]:shrink-0"
+  "relative inline-flex shrink-0 cursor-pointer select-none items-center justify-center gap-2 rounded-full text-center font-semibold transition-[color,background-color,box-shadow,translate,scale] duration-150 ease-out-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-safe:active:scale-[0.97] active:duration-75 disabled:pointer-events-none disabled:bg-disabled disabled:text-disabled-foreground disabled:shadow-none disabled:inset-ring-0 data-[disabled]:pointer-events-none data-[disabled]:bg-disabled data-[disabled]:text-disabled-foreground [&_svg]:size-4 [&_svg]:shrink-0"
 
 export const buttonIntent = {
   primary:
-    "bg-foreground text-surface hover:bg-zinc-800 motion-safe:hover:-translate-y-px hover:shadow-sm active:translate-y-0 active:bg-primary-ink active:shadow-none data-[state=open]:bg-primary-ink",
+    "bg-primary-900 text-surface hover:bg-primary-800 motion-safe:hover:-translate-y-px hover:shadow-sm active:translate-y-0 active:bg-primary-950 active:shadow-none data-[state=open]:bg-primary-950",
   secondary:
     "bg-surface text-secondary-foreground inset-ring inset-ring-control motion-safe:hover:-translate-y-px hover:bg-stage hover:inset-ring-primary-ink hover:shadow-sm active:translate-y-0 active:bg-secondary active:shadow-none data-[state=open]:bg-surface-accent data-[state=open]:inset-ring-border-accent",
   destructive:
@@ -19,10 +19,10 @@ export const buttonIntent = {
 } as const
 
 export const buttonSize = {
-  sm: "h-10 px-4 typo-sm",
-  md: "h-12 px-5 typo-button",
-  lg: "h-14 px-6 text-base font-semibold",
+  sm: "min-h-11 px-4 py-2 typo-sm",
+  md: "min-h-12 px-5 py-2 typo-button",
+  lg: "min-h-14 px-6 py-3 text-lg font-semibold",
   square: "size-12 p-0",
-  squareSm: "size-10 p-0",
-  fit: "h-8 px-3 typo-sm",
+  squareSm: "size-11 p-0",
+  fit: "min-h-8 pointer-coarse:min-h-11 px-3 typo-sm",
 } as const

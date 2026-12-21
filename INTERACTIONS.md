@@ -5,7 +5,7 @@ Inventory: [Ark UI components](https://ark-ui.com/docs/components/accordion), ex
 ## Review checklist
 
 - Hover suggests the next action without changing the value. For example, the switch thumb stretches toward its destination; a checkbox gains a tinted surface but no checkmark. Never require hover to discover or operate a control.
-- Reserve Newsreader for headings and system sans for UI. Ink identifies primary actions. Pale lime previews a choice; solid lime with a dark mark confirms it. Passive content stays still.
+- Reserve Newsreader for headings and DM Sans for UI. Start at 500, use 600 for labels and actions, and 700+ for emphasis. MentorAg forest identifies primary actions. Pale green previews a choice; solid leaf green with a dark mark confirms it. Passive content stays still.
 - Tab through the controls. Verify visible focus independent of selection, then activate with the keyboard. Check invalid, read-only and disabled states. Keep error text associated with the control.
 - Test both directions, including interrupted transitions. Aim for 75–150 ms on press and hover, 150–240 ms for state changes. Verify reduced motion and forced colors separately.
 

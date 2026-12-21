@@ -1,12 +1,13 @@
+@import "@fontsource-variable/dm-sans";
 @import "@fontsource-variable/newsreader/opsz.css";
 
 @theme {
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
   --color-stage: oklch(0.97 0.018 125);
-  --text-tiny: 0.675rem;
-  --text-md: 0.9375rem;
-  --text-md--line-height: 1.375rem;
+  --text-tiny: 0.875rem;
+  --text-md: 1.0625rem;
+  --text-md--line-height: 1.5rem;
 
   /* ── Motion ─────────────────────────────────────────────────────────
      Two curves do almost everything: `ease-out-soft` for things that
@@ -49,7 +50,7 @@
 
   --color-muted: #fafafa;
   --color-muted-accent: #e4e4e7;
-  --color-muted-foreground: #52525b;
+  --color-muted-foreground: #414149;
 
   --color-field: #ffffff;
   --color-field-accent: #fafafa;
@@ -61,40 +62,40 @@
      on hover; small controls (checkbox, radio, switch) use `control`,
      which meets 3:1 so an unchecked box is always visible. */
   --color-border: #e4e4e7;
-  --color-border-accent: #71717a;
-  --color-control: #777780;
+  --color-border-accent: #52525b;
+  --color-control: #585860;
   --color-separator: #e4e4e7;
 
   --color-disabled: #f4f4f5;
-  --color-disabled-foreground: #63636d;
+  --color-disabled-foreground: #56565e;
   --color-disabled-border: #d4d4d8;
 
   /* ── Brand green ────────────────────────────────────────────────────
-     Use zinc ink for primary actions. Lime marks checked controls,
+     MentorAg forest (900) for actions and leaf (500) for checked controls,
      with dark ink for their glyphs and outlines. Pair primary-soft
      and primary-ink for selected tabs, pages and menu choices. */
-  --color-primary-50: #f2f8ec;
-  --color-primary-100: #eaf9d3;
-  --color-primary-200: #c9e4b0;
-  --color-primary-300: #a7d284;
-  --color-primary-400: #8ac263;
-  --color-primary-500: #74b24c;
-  --color-primary-600: #5a9138;
-  --color-primary-700: #477330;
-  --color-primary-800: #3b6224;
-  --color-primary-900: #2a431b;
-  --color-primary-950: #152511;
+  --color-primary-50: #f2f9ef;
+  --color-primary-100: #e5f4de;
+  --color-primary-200: #c9e7bd;
+  --color-primary-300: #abda99;
+  --color-primary-400: #93cc80;
+  --color-primary-500: #7dbb6a;
+  --color-primary-600: #509646;
+  --color-primary-700: #35713e;
+  --color-primary-800: #245938;
+  --color-primary-900: #163c2b;
+  --color-primary-950: #0a2318;
 
-  --color-primary: #a4d75c;
-  --color-primary-accent: #b6e877;
-  --color-primary-pressed: #93c94b;
+  --color-primary: var(--color-primary-500);
+  --color-primary-accent: var(--color-primary-400);
+  --color-primary-pressed: #71b05f;
   --color-primary-foreground: var(--color-primary-950);
   --color-primary-accent-foreground: var(--color-primary-950);
   --color-primary-soft: var(--color-primary-100);
-  --color-primary-soft-accent: #dbf3b3;
+  --color-primary-soft-accent: #d6edce;
   --color-primary-ink: var(--color-primary-800);
 
-  --color-focus: #256044;
+  --color-focus: var(--color-primary-800);
 
   /* Harvest gold: ratings and highlights only. 3.4:1 on white. */
   --color-highlight: #bb800a;
@@ -318,9 +319,18 @@
   :root {
     /* Chevron for native selects (calendar month/year). */
     --bloom-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%235f6559' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
-    letter-spacing: -0.011em;
+    letter-spacing: normal;
     @apply bg-background text-foreground font-sans font-medium overflow-x-hidden
       antialiased;
+  }
+
+  @media (prefers-contrast: more) {
+    :root {
+      --color-control: var(--color-foreground);
+      --color-border: var(--color-control);
+      --color-muted-foreground: var(--color-foreground);
+      --color-focus: var(--color-primary-950);
+    }
   }
 
   @media (forced-colors: active) {
@@ -336,19 +346,19 @@
   }
 
   h1 {
-    @apply text-4xl font-serif font-medium tracking-[-0.025em];
+    @apply text-4xl font-serif font-semibold tracking-[-0.025em];
   }
 
   h2 {
-    @apply text-3xl font-serif font-medium tracking-[-0.02em];
+    @apply text-3xl font-serif font-semibold tracking-[-0.02em];
   }
 
   h3 {
-    @apply text-2xl font-serif font-medium tracking-[-0.015em];
+    @apply text-2xl font-serif font-semibold tracking-[-0.015em];
   }
 
   h4 {
-    @apply text-xl font-serif font-medium tracking-[-0.01em];
+    @apply text-xl font-serif font-semibold tracking-[-0.01em];
   }
 
   p {
@@ -357,23 +367,23 @@
 }
 
 @utility typo-display {
-  @apply text-5xl leading-[1.05] font-serif font-medium tracking-[-0.03em];
+  @apply text-5xl leading-[1.05] font-serif font-semibold tracking-[-0.03em];
 }
 
 @utility typo-h1 {
-  @apply text-4xl font-serif font-medium tracking-[-0.025em];
+  @apply text-4xl font-serif font-semibold tracking-[-0.025em];
 }
 
 @utility typo-h2 {
-  @apply text-3xl font-serif font-medium tracking-[-0.02em];
+  @apply text-3xl font-serif font-semibold tracking-[-0.02em];
 }
 
 @utility typo-h3 {
-  @apply text-2xl font-serif font-medium tracking-[-0.015em];
+  @apply text-2xl font-serif font-semibold tracking-[-0.015em];
 }
 
 @utility typo-h4 {
-  @apply text-xl font-serif font-medium tracking-[-0.01em];
+  @apply text-xl font-serif font-semibold tracking-[-0.01em];
 }
 
 @utility typo-title {
@@ -393,15 +403,15 @@
 }
 
 @utility typo-label {
-  @apply text-sm font-medium;
+  @apply text-base font-semibold;
 }
 
 @utility typo-sm {
-  @apply text-sm font-semibold;
+  @apply text-base font-semibold;
 }
 
 @utility typo-xs {
-  @apply text-xs font-semibold;
+  @apply text-sm font-semibold;
 }
 
 @utility typo-tiny {
@@ -409,7 +419,7 @@
 }
 
 @utility typo-caption {
-  @apply text-sm text-caption font-medium;
+  @apply text-base text-caption font-medium;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -8,7 +8,7 @@
     variants: {
       variant: {
         default:
-          "inline-flex size-5 shrink-0 items-center justify-center rounded-full border-2 border-control bg-surface text-primary-foreground data-[state=unchecked]:not-data-[readonly]:hover:border-primary-ink data-[state=unchecked]:not-data-[readonly]:hover:bg-primary-soft data-[state=checked]:not-data-[disabled]:border-primary-ink data-[state=checked]:not-data-[disabled]:bg-primary disabled:border-disabled-border disabled:bg-disabled disabled:text-disabled-foreground data-[disabled]:border-disabled-border data-[disabled]:bg-disabled data-[disabled]:text-disabled-foreground",
+          "inline-flex size-5 shrink-0 items-center justify-center rounded-full border-2 border-control bg-surface text-primary-foreground data-[state=unchecked]:not-data-[readonly]:hover:border-foreground data-[state=unchecked]:not-data-[readonly]:hover:bg-surface-accent data-[state=checked]:not-data-[disabled]:border-primary-ink data-[state=checked]:not-data-[disabled]:bg-primary disabled:border-disabled-border disabled:bg-disabled disabled:text-disabled-foreground data-[disabled]:border-disabled-border data-[disabled]:bg-disabled data-[disabled]:text-disabled-foreground",
         card: "group/radio-card flex w-full items-start gap-3 rounded-xl border-2 border-border bg-surface p-4 text-left text-foreground data-[state=unchecked]:not-data-[readonly]:hover:border-control data-[state=checked]:not-data-[disabled]:border-primary-ink data-[state=checked]:not-data-[disabled]:bg-primary-soft data-[disabled]:border-disabled-border data-[disabled]:bg-disabled data-[disabled]:text-disabled-foreground",
       },
     },
@@ -36,7 +36,7 @@
             "mt-0.5 inline-flex size-5 shrink-0 items-center justify-center rounded-full border-2 transition-[background-color,border-color] duration-150 ease-out motion-reduce:transition-none",
             checked
               ? "border-primary-ink bg-primary text-primary-foreground group-data-[disabled]/radio-card:border-disabled-border group-data-[disabled]/radio-card:bg-disabled group-data-[disabled]/radio-card:text-disabled-foreground"
-              : "border-control bg-surface group-[:not([data-readonly]):hover]/radio-card:border-primary-ink group-[:not([data-readonly]):hover]/radio-card:bg-primary-soft group-data-[disabled]/radio-card:border-disabled-border group-data-[disabled]/radio-card:bg-disabled",
+              : "border-control bg-surface group-[:not([data-readonly]):hover]/radio-card:border-foreground group-[:not([data-readonly]):hover]/radio-card:bg-surface-accent group-data-[disabled]/radio-card:border-disabled-border group-data-[disabled]/radio-card:bg-disabled",
           ]}
           aria-hidden="true"
         >

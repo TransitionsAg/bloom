@@ -42,7 +42,8 @@
   --color-foreground: #09090b;
 
   --color-surface: #ffffff;
-  --color-surface-accent: #f4f4f5;
+  /* Hover shades the resting surface; it does not signal selection. */
+  --color-surface-accent: color-mix(in srgb, var(--color-surface), var(--color-foreground) 5%);
 
   --color-secondary: #f4f4f5;
   --color-secondary-accent: #e4e4e7;
@@ -53,7 +54,7 @@
   --color-muted-foreground: #414149;
 
   --color-field: #ffffff;
-  --color-field-accent: #fafafa;
+  --color-field-accent: color-mix(in srgb, var(--color-field), var(--color-field-foreground) 5%);
   --color-field-foreground: var(--color-foreground);
 
   --color-caption: var(--color-muted-foreground);

@@ -61,10 +61,10 @@
 
 <Story name="Inline Navigation" asChild>
   <div class="flex h-6 items-center gap-4 typo-label text-foreground">
-    <a class="rounded-sm text-foreground decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-primary-ink hover:underline" href="/">Overview</a>
+    <a class="rounded-sm text-foreground decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-foreground hover:underline" href="/">Overview</a>
     <Separator.Root orientation="vertical" />
-    <a class="rounded-sm text-foreground decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-primary-ink hover:underline" href="/">Docs</a>
+    <a class="rounded-sm text-foreground decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-foreground hover:underline" href="/">Docs</a>
     <Separator.Root orientation="vertical" />
-    <a class="rounded-sm text-foreground decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-primary-ink hover:underline" href="/">Source</a>
+    <a class="rounded-sm text-foreground decoration-primary decoration-2 underline-offset-4 transition-colors hover:text-foreground hover:underline" href="/">Source</a>
   </div>
 </Story>

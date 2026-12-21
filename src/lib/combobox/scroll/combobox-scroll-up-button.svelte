@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "flex w-full cursor-default items-center justify-center rounded py-1 text-caption hover:bg-primary-soft hover:text-primary-ink motion-safe:transition-colors duration-150 motion-safe:[&_svg]:transition-transform motion-safe:hover:[&_svg]:-translate-y-0.5",
+    base: "flex w-full cursor-default items-center justify-center rounded py-1 text-caption hover:bg-surface-accent hover:text-foreground motion-safe:transition-colors duration-150 motion-safe:[&_svg]:transition-transform motion-safe:hover:[&_svg]:-translate-y-0.5",
   })
 
   export type Props = ComponentProps<typeof Combobox.ScrollUpButton>

@@ -14,4 +14,4 @@
   const { class: className, ...restProps }: Props = $props()
 </script>
 
-<ScrollArea.Viewport {...restProps} class={variants({ class: className })} />
+<ScrollArea.Viewport tabindex={0} {...restProps} class={variants({ class: className })} />

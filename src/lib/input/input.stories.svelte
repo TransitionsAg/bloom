@@ -38,5 +38,5 @@
 <Story name="With Value" args={{ value: "hello@transitions.ag", type: "email" }} />
 <Story name="Disabled" args={{ value: "Disabled input", disabled: true }} />
 <Story name="Invalid" asChild>
-  <Input.Root value="not-an-email" aria-invalid="true" class="max-w-sm" />
+  <Input.Root aria-label="Email" value="not-an-email" aria-invalid="true" class="max-w-sm" />
 </Story>

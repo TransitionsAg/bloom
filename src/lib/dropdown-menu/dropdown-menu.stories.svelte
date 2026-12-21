@@ -44,18 +44,18 @@
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
         {#snippet child({ props })}
-          <Button.Root {...props} intent="secondary">Open menu<CaretDown weight="bold" class="text-muted-foreground" /></Button.Root>
+          <Button.Root {...props} intent="secondary">Open menu<CaretDown aria-hidden="true" weight="bold" class="text-muted-foreground" /></Button.Root>
         {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content sideOffset={6} class="w-52">
-          <DropdownMenu.Item><Plus weight="bold" />New field</DropdownMenu.Item>
-          <DropdownMenu.Item><PencilSimple weight="bold" />Rename farm</DropdownMenu.Item>
-          <DropdownMenu.Item disabled><Export weight="bold" />Export season</DropdownMenu.Item>
+          <DropdownMenu.Item><Plus aria-hidden="true" weight="bold" />New field</DropdownMenu.Item>
+          <DropdownMenu.Item><PencilSimple aria-hidden="true" weight="bold" />Rename farm</DropdownMenu.Item>
+          <DropdownMenu.Item disabled><Export aria-hidden="true" weight="bold" />Export season</DropdownMenu.Item>
           <DropdownMenu.Separator />
-          <DropdownMenu.Item><Copy weight="bold" />Duplicate plan</DropdownMenu.Item>
+          <DropdownMenu.Item><Copy aria-hidden="true" weight="bold" />Duplicate plan</DropdownMenu.Item>
           <DropdownMenu.Separator />
-          <DropdownMenu.Item intent="destructive"><Trash weight="bold" />Delete farm</DropdownMenu.Item>
+          <DropdownMenu.Item intent="destructive"><Trash aria-hidden="true" weight="bold" />Delete farm</DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
     </DropdownMenu.Root>
@@ -67,7 +67,7 @@
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
         {#snippet child({ props })}
-          <Button.Root {...props} intent="secondary">With arrow<CaretDown weight="bold" class="text-muted-foreground" /></Button.Root>
+          <Button.Root {...props} intent="secondary">With arrow<CaretDown aria-hidden="true" weight="bold" class="text-muted-foreground" /></Button.Root>
         {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
@@ -89,7 +89,7 @@
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
         {#snippet child({ props })}
-          <Button.Root {...props} intent="secondary">Actions<CaretDown weight="bold" class="text-muted-foreground" /></Button.Root>
+          <Button.Root {...props} intent="secondary">Actions<CaretDown aria-hidden="true" weight="bold" class="text-muted-foreground" /></Button.Root>
         {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
@@ -120,7 +120,7 @@
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
         {#snippet child({ props })}
-          <Button.Root {...props} intent="secondary">Export<CaretDown weight="bold" class="text-muted-foreground" /></Button.Root>
+          <Button.Root {...props} intent="secondary">Export<CaretDown aria-hidden="true" weight="bold" class="text-muted-foreground" /></Button.Root>
         {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
@@ -150,7 +150,7 @@
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
         {#snippet child({ props })}
-          <Button.Root {...props} intent="secondary">View<CaretDown weight="bold" class="text-muted-foreground" /></Button.Root>
+          <Button.Root {...props} intent="secondary">View<CaretDown aria-hidden="true" weight="bold" class="text-muted-foreground" /></Button.Root>
         {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
@@ -174,7 +174,7 @@
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
         {#snippet child({ props })}
-          <Button.Root {...props} intent="secondary">Layout<CaretDown weight="bold" class="text-muted-foreground" /></Button.Root>
+          <Button.Root {...props} intent="secondary">Layout<CaretDown aria-hidden="true" weight="bold" class="text-muted-foreground" /></Button.Root>
         {/snippet}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>

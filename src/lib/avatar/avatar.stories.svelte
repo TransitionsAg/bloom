@@ -72,7 +72,7 @@
 <Story name="Custom Fallback" asChild>
   <Avatar.Root size="lg" class="rounded-leaf-lg">
     <Avatar.Fallback class="bg-primary text-primary-foreground">
-      <Plant class="size-6" weight="bold" />
+      <Plant aria-label="Plant" class="size-6" weight="bold" />
     </Avatar.Fallback>
   </Avatar.Root>
 </Story>

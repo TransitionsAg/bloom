@@ -76,7 +76,7 @@
       <RadioGroup.Item id="radio-custom" value="signal" class="size-6 rounded-leaf-sm">
         {#snippet children({ checked })}
           {#if checked}
-            <Leaf class="size-3.5 animate-bloom-in" weight="fill" />
+            <Leaf aria-hidden="true" class="size-3.5 animate-bloom-in" weight="fill" />
           {/if}
         {/snippet}
       </RadioGroup.Item>

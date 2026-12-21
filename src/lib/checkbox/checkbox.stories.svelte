@@ -21,7 +21,7 @@
 {/snippet}
 
 <Story name="Default" asChild>
-  <div class="grid max-w-lg gap-4 rounded-xl border-2 border-border bg-surface p-6">
+  <div class="grid max-w-lg gap-4 rounded-xl border border-border bg-surface p-6">
     {@render row("checkbox-updates", "Product updates", "Receive release notes and product announcements.")}
     {@render row("checkbox-terms", "Accept terms", "Required before continuing to checkout.", { checked: true, required: true })}
     {@render row("checkbox-partial", "Team permissions", "Some nested permissions are currently selected.", { indeterminate: true })}
@@ -30,7 +30,7 @@
 </Story>
 
 <Story name="Group" asChild>
-  <Checkbox.Group value={["email", "security"]} name="notifications" class="max-w-lg rounded-xl border-2 border-border bg-surface p-6">
+  <Checkbox.Group value={["email", "security"]} name="notifications" class="max-w-lg rounded-xl border border-border bg-surface p-6">
     <Checkbox.Group.Label>Notification preferences</Checkbox.Group.Label>
     <div class="grid gap-4">
       {@render row("checkbox-email", "Email digest", "A weekly summary of workspace activity.", { value: "email" })}
@@ -41,11 +41,11 @@
 </Story>
 
 <Story name="Custom Indicator" asChild>
-  <div class="flex items-center gap-3 rounded-xl border-2 border-border bg-surface p-6">
+  <div class="flex items-center gap-3 rounded-xl border border-border bg-surface p-6">
     <Checkbox.Root id="checkbox-custom" checked class="size-6 rounded-leaf-sm">
       {#snippet children({ checked })}
         {#if checked}
-          <Leaf class="size-3.5 animate-bloom-in" weight="fill" />
+          <Leaf aria-hidden="true" class="size-3.5 animate-bloom-in" weight="fill" />
         {/if}
       {/snippet}
     </Checkbox.Root>

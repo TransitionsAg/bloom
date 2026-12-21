@@ -34,7 +34,7 @@
 </script>
 
 {#snippet template(args: SwitchStoryArgs)}
-  <Switch.Root {...args}>
+  <Switch.Root aria-label="Moisture alerts" {...args}>
     <Switch.Thumb />
   </Switch.Root>
 {/snippet}
@@ -54,7 +54,7 @@
 <Story name="Default" args={{ checked: true }} />
 
 <Story name="Settings" asChild>
-  <div class="grid max-w-lg gap-4 rounded-xl border-2 border-border bg-surface p-6">
+  <div class="grid max-w-lg gap-4 rounded-xl border border-border bg-surface p-6">
     {@render row("switch-notifications", "Product notifications", "Receive release notes and workspace activity.", { checked: true, name: "notifications" })}
     {@render row("switch-digest", "Weekly digest", "Send a concise summary every Monday morning.")}
     {@render row("switch-security", "Security alerts", "Important account and access notifications stay enabled.", { checked: true, disabled: true })}
@@ -62,7 +62,7 @@
 </Story>
 
 <Story name="States" asChild>
-  <div class="flex flex-wrap items-center gap-4 rounded-xl border-2 border-border bg-surface p-6">
+  <div class="flex flex-wrap items-center gap-4 rounded-xl border border-border bg-surface p-6">
     <Switch.Root aria-label="Unchecked">
       <Switch.Thumb />
     </Switch.Root>
@@ -79,7 +79,7 @@
 </Story>
 
 <Story name="Form Value" asChild>
-  <form class="grid max-w-lg gap-4 rounded-xl border-2 border-border bg-surface p-6">
+  <form class="grid max-w-lg gap-4 rounded-xl border border-border bg-surface p-6">
     {@render row("switch-marketing", "Marketing opt-in", "Submits a custom value when checked.", { name: "marketing", value: "accepted", required: true })}
   </form>
 </Story>

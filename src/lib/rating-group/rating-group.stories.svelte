@@ -13,13 +13,13 @@
 {#snippet starIcon(state: "active" | "partial" | "inactive")}
   {#if state === "partial"}
     <span class="relative block size-full">
-      <Star class="absolute inset-0 size-full text-border-accent" weight="bold" />
+      <Star aria-hidden="true" class="absolute inset-0 size-full text-border-accent" weight="bold" />
       <span class="absolute inset-y-0 left-0 w-1/2 overflow-hidden">
-        <Star class="h-full w-[200%] max-w-none" weight="fill" />
+        <Star aria-hidden="true" class="h-full w-[200%] max-w-none" weight="fill" />
       </span>
     </span>
   {:else}
-    <Star class="size-full" weight={state === "active" ? "fill" : "bold"} />
+    <Star aria-hidden="true" class="size-full" weight={state === "active" ? "fill" : "bold"} />
   {/if}
 {/snippet}
 

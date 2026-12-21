@@ -39,7 +39,7 @@
       <Tooltip.Trigger>
         {#snippet child({ props })}
           <Button.Root {...props} intent="secondary" size="square" aria-label="Add a field">
-            <Plant weight="bold" />
+            <Plant aria-hidden="true" weight="bold" />
           </Button.Root>
         {/snippet}
       </Tooltip.Trigger>
@@ -75,7 +75,7 @@
       Soil organic matter
       <Tooltip.Root>
         <Tooltip.Trigger class="text-muted-foreground" aria-label="What is soil organic matter?">
-          <Info class="size-4" weight="bold" />
+          <Info aria-hidden="true" class="size-4" weight="bold" />
         </Tooltip.Trigger>
         <Tooltip.Portal>
           <Tooltip.Content sideOffset={6}>

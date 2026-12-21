@@ -150,7 +150,7 @@
             Field team
             {@render Chevron()}
           </NavigationMenu.Trigger>
-          <NavigationMenu.Content class="left-full top-0 ml-3 rounded-xl border-2 border-border bg-surface shadow-lg">
+          <NavigationMenu.Content class="left-full top-0 ml-3 rounded-xl border border-border bg-surface shadow-lg">
             <ul class="grid w-72 list-none gap-2 p-3">
               {@render MenuLink({
                 href: "/field-visits",

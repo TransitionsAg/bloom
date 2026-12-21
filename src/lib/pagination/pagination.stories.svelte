@@ -95,7 +95,7 @@
     count={45}
     perPage={5}
     page={5}
-    class="rounded-lg border-2 border-border bg-background p-4"
+    class="rounded-lg border border-border bg-background p-4"
   >
     {#snippet children({ pages })}
       <div class="flex flex-wrap items-center gap-2">

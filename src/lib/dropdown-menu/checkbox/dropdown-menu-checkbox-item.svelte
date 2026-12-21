@@ -19,7 +19,7 @@
 <DropdownMenu.CheckboxItem {...restProps} class={variants({ class: className })}>
   {#snippet children({ checked, indeterminate })}
     {@render childrenProp?.({ checked, indeterminate })}
-    <span aria-hidden="true" class="ml-auto inline-flex size-4 shrink-0 items-center justify-center rounded-sm border border-control text-primary-ink [[data-disabled]>&]:text-disabled-foreground">
+    <span aria-hidden="true" class="ml-auto inline-flex size-4 shrink-0 items-center justify-center rounded-sm border-2 border-control text-primary-ink [[data-disabled]>&]:text-disabled-foreground">
       {#if indeterminate}
         <Minus class="text-current!" weight="bold" />
       {:else if checked}

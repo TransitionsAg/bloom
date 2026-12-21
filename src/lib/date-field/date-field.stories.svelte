@@ -54,7 +54,7 @@
       <div class="flex flex-col gap-2">
         <DateField.Label>Invalid date</DateField.Label>
         {@render DateFieldInput("invalid-date")}
-        <p class="flex items-center gap-1.5 typo-caption text-destructive animate-rise-in"><WarningCircle class="size-4 shrink-0" weight="bold" />Must be today or later.</p>
+        <p class="flex items-center gap-1.5 typo-caption text-destructive animate-rise-in"><WarningCircle aria-hidden="true" class="size-4 shrink-0" weight="bold" />Must be today or later.</p>
       </div>
     </DateField.Root>
 

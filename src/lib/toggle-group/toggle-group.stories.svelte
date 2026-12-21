@@ -26,7 +26,7 @@
   <ToggleGroup.Root type="multiple" value={["bold"]} aria-label="Text formatting">
     {#each formattingItems as item (item.value)}
       <ToggleGroup.Item value={item.value} aria-label={item.label} class="px-0">
-        <item.icon weight="bold" />
+        <item.icon aria-hidden="true" weight="bold" />
       </ToggleGroup.Item>
     {/each}
   </ToggleGroup.Root>
@@ -53,7 +53,7 @@
     <ToggleGroup.Root type="multiple" value={["bold"]} disabled aria-label="Disabled formatting">
       {#each formattingItems as item (item.value)}
         <ToggleGroup.Item value={item.value} aria-label={item.label} class="px-0">
-          <item.icon weight="bold" />
+          <item.icon aria-hidden="true" weight="bold" />
         </ToggleGroup.Item>
       {/each}
     </ToggleGroup.Root>

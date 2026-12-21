@@ -11,7 +11,7 @@ export const buttonIntent = {
   primary:
     "bg-primary-900 text-surface hover:bg-primary-800 motion-safe:hover:-translate-y-px hover:shadow-sm active:translate-y-0 active:bg-primary-950 active:shadow-none data-[state=open]:bg-primary-950",
   secondary:
-    "bg-surface text-secondary-foreground inset-ring inset-ring-control motion-safe:hover:-translate-y-px hover:bg-stage hover:inset-ring-primary-ink hover:shadow-sm active:translate-y-0 active:bg-secondary active:shadow-none data-[state=open]:bg-surface-accent data-[state=open]:inset-ring-border-accent",
+    "bg-surface text-secondary-foreground inset-ring-2 inset-ring-control motion-safe:hover:-translate-y-px hover:bg-stage hover:inset-ring-primary-ink hover:shadow-sm active:translate-y-0 active:bg-secondary active:shadow-none data-[state=open]:bg-surface-accent data-[state=open]:inset-ring-border-accent",
   destructive:
     "bg-destructive text-destructive-foreground shadow-xs inset-shadow-[0_1px_0_rgb(255_255_255/0.16)] motion-safe:hover:-translate-y-px hover:bg-destructive-accent hover:shadow-sm active:translate-y-0 active:shadow-none",
   ghost:

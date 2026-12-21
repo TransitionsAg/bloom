@@ -10,7 +10,7 @@
 </script>
 
 <Story name="Default" asChild>
-  <PinInput.Root maxlength={6}>
+  <PinInput.Root aria-label="Verification code" maxlength={6}>
     {#snippet children({ cells })}
       {#each cells as cell, index (index)}
         <PinInput.Cell {cell} />
@@ -20,7 +20,7 @@
 </Story>
 
 <Story name="Grouped" asChild>
-  <PinInput.Root maxlength={6} class="gap-3">
+  <PinInput.Root aria-label="Verification code" maxlength={6} class="gap-3">
     {#snippet children({ cells })}
       <div class="flex gap-2">
         {#each cells.slice(0, 3) as cell, index (index)}
@@ -40,7 +40,7 @@
 </Story>
 
 <Story name="Filled" asChild>
-  <PinInput.Root value="284913" maxlength={6}>
+  <PinInput.Root aria-label="Verification code" value="284913" maxlength={6}>
     {#snippet children({ cells })}
       {#each cells as cell, index (index)}
         <PinInput.Cell {cell} />
@@ -50,7 +50,7 @@
 </Story>
 
 <Story name="Disabled" asChild>
-  <PinInput.Root value="1204" maxlength={4} disabled>
+  <PinInput.Root aria-label="Verification code" value="1204" maxlength={4} disabled>
     {#snippet children({ cells })}
       {#each cells as cell, index (index)}
         <PinInput.Cell {cell} />

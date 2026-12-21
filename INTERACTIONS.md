@@ -11,6 +11,22 @@ Inventory: [Ark UI components](https://ark-ui.com/docs/components/accordion), ex
 
 Run `pnpm dev` for the interactive sample or `pnpm storybook` for the Ark UI counterparts below. Add new counterparts to `arkComponents` in `.storybook/main.ts`.
 
+## Run the interaction review
+
+Start Storybook on localhost:6006. Run from the project environment with `agent-browser` on PATH. Use a persistent temporary directory outside the Nix shell for the report.
+
+```nu
+# Automated accessibility checks and screenshots only
+nix develop -c env TMPDIR=/tmp node scripts/judge-components.mjs
+
+# Optional: one low-thinking Pi visual judge per component (omit names for all)
+nix develop -c env TMPDIR=/tmp node scripts/judge-components.mjs --judge checkbox select
+```
+
+The runner prints the directory containing `report.md`, screenshots and axe details. It scans each resting story, then samples one interaction sequence per family at 520 × 500. Avatar and Progress get a resting frame only. Hover and Tab may target different controls. Do not edit stories during a run: hot reload can invalidate screenshots.
+
+The opt-in judges receive only the sample screenshots, story identifiers, rule IDs and rubric. Use non-sensitive fixtures. Four workers run at most; each judge uses low thinking and no tools. Inspect REVIEW and BLOCK findings against the images before making changes. Only scan findings or runner failures cause a nonzero exit. These checks do not cover timing, touch, zoom, forced colors or every possible state combination.
+
 ## Existing counterparts (27)
 
 | Ark UI | Bloom source |

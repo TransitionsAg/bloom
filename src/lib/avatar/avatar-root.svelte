@@ -4,8 +4,9 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "relative inline-flex shrink-0 overflow-hidden rounded-full bg-primary-soft align-middle text-primary-ink ring-2 ring-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[status=loaded]:bg-transparent",
+    base: "relative inline-flex shrink-0 overflow-hidden bg-primary-soft align-middle text-primary-ink ring-2 ring-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[status=loaded]:bg-transparent",
     variants: {
+      shape: { circle: "rounded-full", square: "rounded-lg" },
       size: {
         sm: "size-8 [&_[data-avatar-fallback]]:text-[11px]",
         md: "size-10 [&_[data-avatar-fallback]]:typo-xs",
@@ -13,6 +14,7 @@
       },
     },
     defaultVariants: {
+      shape: "circle",
       size: "md",
     },
   })
@@ -21,7 +23,7 @@
 </script>
 
 <script lang="ts">
-  const { size, class: className, ...restProps }: Props = $props()
+  const { size, shape, class: className, ...restProps }: Props = $props()
 </script>
 
-<Avatar.Root {...restProps} class={variants({ size, class: className })} />
+<Avatar.Root {...restProps} class={variants({ size, shape, class: className })} />

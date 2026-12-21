@@ -15,6 +15,24 @@ Run `pnpm dev` for the interactive sample or `pnpm storybook` for the Ark UI cou
 
 Button, Card, Label, Separator and Textarea supplement Ark UI. Compose a Card from `Card.Root`, `Card.Header`, `Card.Title`, `Card.Description`, `Card.Content` and `Card.Footer`. Card and Scroll Area share a neutral gray frame; reserve green for interactive states.
 
+## Visual variants
+
+Variants change classes only. Use the existing state props and bindings for behavior. The first value in each row is the default.
+
+| Component or part | Visual prop | Values |
+| --- | --- | --- |
+| Input.Root, Textarea.Root, Select.Trigger, DropdownMenu.Trigger, Combobox.Input, DateField.Input, DatePicker.Field.Input | `variant` | `outline`, `filled` |
+| Same fields | `controlSize` | `md`, `sm`, `lg` (48, 40, 56px for single-line controls) |
+| Card.Root, ScrollArea.Root | `variant` | `default`, `flat`, `elevated`, `muted` |
+| Checkbox.Root, RadioGroup.Item, Switch.Root | `tone` | `leaf`, `forest` |
+| Tabs.List | `variant` | `segmented`, `underline` |
+| Avatar.Root | `shape` | `circle`, `square` |
+| Dialog.Content, Popover.Content, Popover.Content.Static | `size` | `md`, `sm`, `lg` |
+| Button.Root | `intent` | `primary`, `secondary`, `ghost`, `destructive`, `destructive-ghost`, `link` |
+| Button.Root | `size` | `md`, `sm`, `lg`, `square`, `square-sm`, `square-lg`, `fit` |
+
+`controlSize` leaves the native input `size` attribute available. Use an accessible name on icon-only buttons. A custom DropdownMenu trigger rendered through `child` keeps its own styling.
+
 ## Run the interaction review
 
 Start Storybook on localhost:6006. Run from the project environment with `agent-browser` on PATH. Use a persistent temporary directory outside the Nix shell for the report.

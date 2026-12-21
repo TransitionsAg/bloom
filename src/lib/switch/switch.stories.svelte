@@ -83,3 +83,14 @@
     {@render row("switch-marketing", "Marketing opt-in", "Submits a custom value when checked.", { name: "marketing", value: "accepted", required: true })}
   </form>
 </Story>
+
+<Story name="Tones" asChild>
+  <div class="grid gap-4">
+    {#each (["leaf", "forest"] as const) as tone}
+      <div class="flex items-center gap-4">
+        <span class="w-16 typo-label capitalize">{tone}</span>
+        <Switch.Root {tone} checked aria-label={`Moisture alerts · ${tone}`}><Switch.Thumb /></Switch.Root>
+      </div>
+    {/each}
+  </div>
+</Story>

@@ -99,3 +99,16 @@
     </Card.Root>
   </div>
 </Story>
+
+<Story name="Surfaces" asChild>
+  <div class="grid max-w-3xl gap-6 bg-neutral-50 p-6 sm:grid-cols-2">
+    {#each (["default", "flat", "elevated", "muted"] as const) as variant}
+      <Card.Root {variant}>
+        <Card.Header>
+          <Card.Title class="capitalize">{variant}</Card.Title>
+          <Card.Description>North meadow · 12.5 ha</Card.Description>
+        </Card.Header>
+      </Card.Root>
+    {/each}
+  </div>
+</Story>

@@ -55,8 +55,8 @@
   </div>
 {/snippet}
 
-{#snippet tabsContent()}
-  <Tabs.List>
+{#snippet tabsContent(variant: "segmented" | "underline" = "segmented")}
+  <Tabs.List {variant}>
     <Tabs.Trigger value="account">Account</Tabs.Trigger>
     <Tabs.Trigger value="billing">Billing</Tabs.Trigger>
     <Tabs.Trigger value="team">Team</Tabs.Trigger>
@@ -94,5 +94,11 @@
     <Tabs.Content value="account">{@render accountPanel()}</Tabs.Content>
     <Tabs.Content value="billing">{@render billingPanel()}</Tabs.Content>
     <Tabs.Content value="team">{@render teamPanel()}</Tabs.Content>
+  </Tabs.Root>
+</Story>
+
+<Story name="Underline" asChild>
+  <Tabs.Root value="account" class="max-w-2xl">
+    {@render tabsContent("underline")}
   </Tabs.Root>
 </Story>

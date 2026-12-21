@@ -86,3 +86,17 @@
     </div>
   </RadioGroup.Root>
 </Story>
+
+<Story name="Tones" asChild>
+  <div class="grid gap-4">
+    {#each (["leaf", "forest"] as const) as tone}
+      <div class="flex items-center gap-4">
+        <span class="w-16 typo-label capitalize">{tone}</span>
+        <RadioGroup.Root value="a" aria-label={`Parcel · ${tone}`} class="flex gap-4">
+          <RadioGroup.Item {tone} value="a" aria-label="North" />
+          <RadioGroup.Item {tone} value="b" aria-label="South" />
+        </RadioGroup.Root>
+      </div>
+    {/each}
+  </div>
+</Story>

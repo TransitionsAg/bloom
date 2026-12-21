@@ -52,3 +52,15 @@
     <label for="checkbox-custom" class="typo-label text-foreground">Use your own indicator</label>
   </div>
 </Story>
+
+<Story name="Tones" asChild>
+  <div class="grid gap-4">
+    {#each (["leaf", "forest"] as const) as tone}
+      <div class="flex items-center gap-4">
+        <span class="w-16 typo-label capitalize">{tone}</span>
+        <Checkbox.Root {tone} checked aria-label={`Weekly report · ${tone}`} />
+        <Checkbox.Root {tone} indeterminate aria-label={`All alerts · ${tone}`} />
+      </div>
+    {/each}
+  </div>
+</Story>

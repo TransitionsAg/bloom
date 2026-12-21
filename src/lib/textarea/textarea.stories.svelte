@@ -39,3 +39,16 @@
 <Story name="Invalid" asChild>
   <Textarea.Root aria-label="Field notes" value="Too short" aria-invalid="true" class="max-w-sm" />
 </Story>
+
+<Story name="Variants" asChild>
+  <div class="grid max-w-3xl gap-5 sm:grid-cols-2">
+    {#each (["outline", "filled"] as const) as variant}
+      <div class="grid gap-3">
+        <span class="typo-label capitalize">{variant}</span>
+        {#each (["sm", "md", "lg"] as const) as controlSize}
+          <Textarea.Root {controlSize} {variant} aria-label={`Plot · ${variant} ${controlSize}`} value="North meadow" />
+        {/each}
+      </div>
+    {/each}
+  </div>
+</Story>

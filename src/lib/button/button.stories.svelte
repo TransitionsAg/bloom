@@ -15,11 +15,11 @@
     argTypes: {
       intent: {
         control: "select",
-        options: ["primary", "secondary", "destructive", "link"],
+        options: ["primary", "secondary", "ghost", "destructive", "destructive-ghost", "link"],
       },
       size: {
         control: "select",
-        options: ["sm", "md", "lg", "square", "fit"],
+        options: ["sm", "md", "lg", "square-sm", "square", "square-lg", "fit"],
       },
       children: {
         control: "text",
@@ -29,8 +29,8 @@
 
   type ButtonStoryArgs = {
     children: string
-    intent?: "primary" | "secondary" | "destructive" | "link"
-    size?: "sm" | "md" | "lg" | "square" | "fit"
+    intent?: "primary" | "secondary" | "ghost" | "destructive" | "destructive-ghost" | "link"
+    size?: "sm" | "md" | "lg" | "square-sm" | "square" | "square-lg" | "fit"
     disabled?: boolean
   }
 </script>
@@ -49,7 +49,9 @@
     <Button.Root size="sm">Small</Button.Root>
     <Button.Root size="md">Medium</Button.Root>
     <Button.Root size="lg">Large</Button.Root>
-    <Button.Root size="square" aria-label="Add">+</Button.Root>
+    {#each (["square-sm", "square", "square-lg"] as const) as size}
+      <Button.Root {size} aria-label="Add">+</Button.Root>
+    {/each}
     <Button.Root size="fit">Fit content</Button.Root>
   </div>
 </Story>
@@ -58,7 +60,9 @@
   <div class="flex flex-wrap items-center gap-4">
     <Button.Root intent="primary">Primary</Button.Root>
     <Button.Root intent="secondary">Secondary</Button.Root>
+    <Button.Root intent="ghost">Ghost</Button.Root>
     <Button.Root intent="destructive">Destructive</Button.Root>
+    <Button.Root intent="destructive-ghost">Remove</Button.Root>
     <Button.Root intent="link" size="fit">Link</Button.Root>
   </div>
 </Story>

@@ -158,3 +158,21 @@
     </Dialog.Portal>
   </Dialog.Root>
 </Story>
+
+<Story name="Sizes" asChild>
+  <div class="flex flex-wrap gap-4">
+    {#each (["sm", "md", "lg"] as const) as size}
+      <Dialog.Root>
+        <Dialog.Trigger>Open {size}</Dialog.Trigger>
+        <Dialog.Portal>
+          <Dialog.Overlay />
+          <Dialog.Content {size}>
+            <Dialog.Title>Field notes</Dialog.Title>
+            <p class="typo-md">Clover is emerging along the northern hedgerow.</p>
+            <Dialog.Close>Close</Dialog.Close>
+          </Dialog.Content>
+        </Dialog.Portal>
+      </Dialog.Root>
+    {/each}
+  </div>
+</Story>

@@ -206,3 +206,22 @@
     </DropdownMenu.Root>
   </div>
 </Story>
+
+<Story name="Variants" asChild>
+  <div class="grid max-w-sm gap-4">
+    {#each (["sm", "md", "lg"] as const) as controlSize}
+      <DropdownMenu.Root>
+        <DropdownMenu.Trigger {controlSize} variant="filled">
+          Plot actions
+          {@render chevron()}
+        </DropdownMenu.Trigger>
+        <DropdownMenu.Portal>
+          <DropdownMenu.Content sideOffset={8}>
+            <DropdownMenu.Item>Rename plot</DropdownMenu.Item>
+            <DropdownMenu.Item>Export notes</DropdownMenu.Item>
+          </DropdownMenu.Content>
+        </DropdownMenu.Portal>
+      </DropdownMenu.Root>
+    {/each}
+  </div>
+</Story>

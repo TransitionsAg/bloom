@@ -1,11 +1,13 @@
 <script lang="ts" module>
   import { RadioGroup } from "bits-ui"
   import { cva, type VariantProps } from "../internal/cva.js"
+  import { choiceTone } from "../internal/control-variants.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
     base: "peer cursor-pointer transition-[background-color,border-color] duration-150 ease-out motion-reduce:transition-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:cursor-not-allowed data-[disabled]:pointer-events-none data-[disabled]:cursor-not-allowed data-[readonly]:cursor-default",
     variants: {
+      tone: choiceTone,
       variant: {
         default:
           "inline-flex size-5 shrink-0 items-center justify-center rounded-full border-2 border-control bg-surface text-primary-foreground data-[state=unchecked]:not-data-[readonly]:hover:border-foreground data-[state=unchecked]:not-data-[readonly]:hover:bg-surface-accent data-[state=checked]:not-data-[disabled]:border-primary-ink data-[state=checked]:not-data-[disabled]:bg-primary disabled:border-disabled-border disabled:bg-disabled disabled:text-disabled-foreground data-[disabled]:border-disabled-border data-[disabled]:bg-disabled data-[disabled]:text-disabled-foreground",
@@ -13,6 +15,7 @@
       },
     },
     defaultVariants: {
+      tone: "leaf",
       variant: "default",
     },
   })
@@ -21,13 +24,13 @@
 </script>
 
 <script lang="ts">
-  const { variant, class: className, child, children: childContent, ...restProps }: Props = $props()
+  const { variant, tone, class: className, child, children: childContent, ...restProps }: Props = $props()
 </script>
 
 {#if child}
-  <RadioGroup.Item {...restProps} {child} class={variants({ variant, class: className })} />
+  <RadioGroup.Item {...restProps} {child} class={variants({ variant, tone, class: className })} />
 {:else}
-  <RadioGroup.Item {...restProps} data-variant={variant ?? "default"} class={variants({ variant, class: className })}>
+  <RadioGroup.Item {...restProps} data-variant={variant ?? "default"} class={variants({ variant, tone, class: className })}>
     {#snippet children({ checked })}
       {#if variant === "card"}
         <!-- Choice card: the dot is drawn for you, content goes beside it. -->

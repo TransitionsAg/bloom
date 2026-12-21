@@ -1,23 +1,26 @@
 <script lang="ts" module>
   import { Checkbox } from "bits-ui"
-  import { cva } from "../internal/cva.js"
+  import { cva, type VariantProps } from "../internal/cva.js"
+  import { choiceTone } from "../internal/control-variants.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
     base: "peer inline-flex size-6 shrink-0 cursor-pointer items-center justify-center rounded-[5px] border-2 border-control bg-surface text-primary-foreground motion-safe:transition-[background-color,border-color,box-shadow,scale] duration-150 ease-out focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus motion-safe:enabled:not-data-[readonly]:active:scale-95 disabled:cursor-not-allowed disabled:border-disabled-border disabled:bg-disabled disabled:text-disabled-foreground data-[readonly]:cursor-default data-[state=checked]:border-primary-ink data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary-ink data-[state=indeterminate]:bg-primary enabled:not-data-[readonly]:data-[state=checked]:hover:bg-primary-pressed enabled:not-data-[readonly]:hover:ring-4 enabled:not-data-[readonly]:hover:ring-foreground/10 enabled:not-data-[readonly]:data-[state=indeterminate]:hover:bg-primary-pressed enabled:not-data-[readonly]:data-[state=unchecked]:hover:border-foreground enabled:not-data-[readonly]:data-[state=unchecked]:hover:bg-surface-accent disabled:data-[state=checked]:border-disabled-border disabled:data-[state=checked]:bg-disabled disabled:data-[state=indeterminate]:border-disabled-border disabled:data-[state=indeterminate]:bg-disabled",
+    variants: { tone: choiceTone },
+    defaultVariants: { tone: "leaf" },
   })
 
-  export type Props = ComponentProps<typeof Checkbox.Root>
+  export type Props = ComponentProps<typeof Checkbox.Root> & VariantProps<typeof variants>
 </script>
 
 <script lang="ts">
-  let { checked = $bindable(false), indeterminate = $bindable(false), class: className, child, children: childContent, ...restProps }: Props = $props()
+  let { checked = $bindable(false), indeterminate = $bindable(false), tone, class: className, child, children: childContent, ...restProps }: Props = $props()
 </script>
 
 {#if child}
-  <Checkbox.Root bind:checked bind:indeterminate {...restProps} {child} class={variants({ class: className })} />
+  <Checkbox.Root bind:checked bind:indeterminate {...restProps} {child} class={variants({ tone, class: className })} />
 {:else}
-  <Checkbox.Root bind:checked bind:indeterminate {...restProps} class={variants({ class: className })}>
+  <Checkbox.Root bind:checked bind:indeterminate {...restProps} class={variants({ tone, class: className })}>
     {#snippet children({ checked, indeterminate })}
       {#if childContent}
         {@render childContent({ checked, indeterminate })}

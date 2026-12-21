@@ -96,3 +96,19 @@
     <ScrollArea.Corner />
   </ScrollArea.Root>
 </Story>
+
+<Story name="Surfaces" asChild>
+  <div class="grid max-w-3xl gap-6 bg-neutral-50 p-6 sm:grid-cols-2">
+    {#each (["default", "flat", "elevated", "muted"] as const) as variant}
+      <ScrollArea.Root {variant} type="auto" class="h-40">
+        <ScrollArea.Viewport aria-label={variant}>
+          <div class="space-y-3 p-6">
+            <h3 class="typo-title capitalize">{variant}</h3>
+            {#each practices as practice}<p>{practice}</p>{/each}
+          </div>
+        </ScrollArea.Viewport>
+        <ScrollArea.Scrollbar orientation="vertical"><ScrollArea.Thumb /></ScrollArea.Scrollbar>
+      </ScrollArea.Root>
+    {/each}
+  </div>
+</Story>

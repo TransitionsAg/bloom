@@ -11,8 +11,8 @@
   })
 </script>
 
-{#snippet DateFieldInput(name: string)}
-  <DateField.Input {name}>
+{#snippet DateFieldInput(name: string, variant: "outline" | "filled" = "outline")}
+  <DateField.Input {name} {variant}>
     {#snippet children({ segments })}
       {#each segments as { part, value }, index (part + index)}
         <DateField.Segment {part}>{value}</DateField.Segment>
@@ -66,4 +66,13 @@
       </div>
     </DateField.Root>
   </div>
+</Story>
+
+<Story name="Filled" asChild>
+  <DateField.Root value={new CalendarDate(2026, 5, 27)}>
+    <div class="grid max-w-sm gap-2">
+      <DateField.Label>Visit date</DateField.Label>
+      {@render DateFieldInput("visit", "filled")}
+    </div>
+  </DateField.Root>
 </Story>

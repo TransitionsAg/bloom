@@ -48,8 +48,8 @@
   </svg>
 {/snippet}
 
-{#snippet field()}
-  <DatePicker.Field.Input>
+{#snippet field(variant: "outline" | "filled" = "outline")}
+  <DatePicker.Field.Input {variant}>
     {#snippet children({ segments })}
       {#each segments as { part, value }, index (part + index)}
         <DatePicker.Field.Segment {part}>{value}</DatePicker.Field.Segment>
@@ -132,5 +132,15 @@
       <DatePicker.Field.Label>Disabled date picker</DatePicker.Field.Label>
       {@render field()}
     </div>
+  </DatePicker.Root>
+</Story>
+
+<Story name="Filled" asChild>
+  <DatePicker.Root value={selectedDate} weekdayFormat="short" fixedWeeks>
+    <div class="grid max-w-sm gap-2">
+      <DatePicker.Field.Label>Visit date</DatePicker.Field.Label>
+      {@render field("filled")}
+    </div>
+    {@render calendar()}
   </DatePicker.Root>
 </Story>

@@ -19,10 +19,10 @@ export const buttonIntent = {
 } as const
 
 export const buttonSize = {
-  sm: "min-h-11 px-4 py-2 typo-sm",
+  sm: "min-h-10 pointer-coarse:min-h-11 px-4 py-2 typo-sm",
   md: "min-h-12 px-5 py-2 typo-button",
   lg: "min-h-14 px-6 py-3 text-lg font-semibold",
   square: "size-12 p-0",
-  squareSm: "size-11 p-0",
+  squareSm: "size-10 pointer-coarse:size-11 p-0",
   fit: "min-h-8 pointer-coarse:min-h-11 px-3 typo-sm",
 } as const

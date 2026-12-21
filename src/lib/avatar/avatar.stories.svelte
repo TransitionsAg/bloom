@@ -76,3 +76,10 @@
     </Avatar.Fallback>
   </Avatar.Root>
 </Story>
+
+<Story name="Shapes" asChild>
+  <div class="flex items-center gap-4">
+    <Avatar.Root size="lg" shape="circle"><Avatar.Fallback>AG</Avatar.Fallback></Avatar.Root>
+    <Avatar.Root size="lg" shape="square"><Avatar.Fallback>AG</Avatar.Fallback></Avatar.Root>
+  </div>
+</Story>

@@ -97,7 +97,7 @@
   </svg>
 {/snippet}
 
-<Story name="Default" asChild>
+{#snippet example(variant: "outline" | "filled")}
   <div class="w-full max-w-sm">
     <Combobox.Root
       type="single"
@@ -108,6 +108,7 @@
     >
       <div class="relative">
         <Combobox.Input
+          {variant}
           class="pr-12"
           placeholder="Choose a discipline"
           aria-label="Choose a discipline"
@@ -149,6 +150,14 @@
       </Combobox.Portal>
     </Combobox.Root>
   </div>
+{/snippet}
+
+<Story name="Default" asChild>
+  {@render example("outline")}
+</Story>
+
+<Story name="Filled" asChild>
+  {@render example("filled")}
 </Story>
 
 <Story name="Disabled" asChild>

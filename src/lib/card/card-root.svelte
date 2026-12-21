@@ -1,11 +1,12 @@
 <script lang="ts" module>
-  import { cardSurface } from "../internal/card-classes.js"
+  import { cardSurface, cardVariants } from "../internal/card-classes.js"
   import { cva, type VariantProps } from "../internal/cva.js"
   import type { HTMLAttributes } from "svelte/elements"
 
   export const variants = cva({
     base: cardSurface,
     variants: {
+      variant: cardVariants,
       size: {
         sm: "text-sm font-medium [&_[data-bloom-card-title]]:text-base [&_[data-bloom-card-description]]:text-sm [&_[data-bloom-card-header]]:gap-1 [&_[data-bloom-card-content]]:pt-4 [&_[data-bloom-card-footer]]:pt-4",
         normal:
@@ -20,6 +21,7 @@
       },
     },
     defaultVariants: {
+      variant: "default",
       size: "normal",
       padding: "normal",
     },
@@ -29,14 +31,14 @@
 </script>
 
 <script lang="ts">
-  const { size, padding, class: className, children, ...restProps }: Props = $props()
+  const { size, padding, variant, class: className, children, ...restProps }: Props = $props()
 </script>
 
 <div
   {...restProps}
   data-size={size ?? "normal"}
   data-padding={padding ?? "normal"}
-  class={variants({ size, padding, class: className })}
+  class={variants({ size, padding, variant, class: className })}
 >
   {@render children?.()}
 </div>

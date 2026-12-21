@@ -87,3 +87,20 @@
     </Popover.Portal>
   </Popover.Root>
 </Story>
+
+<Story name="Sizes" asChild>
+  <div class="flex flex-wrap gap-4">
+    {#each (["sm", "md", "lg"] as const) as size}
+      <Popover.Root>
+        <Popover.Trigger>Open {size}</Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Content {size}>
+            <h3 class="typo-title">Field notes</h3>
+            <p class="typo-md">Clover is emerging along the northern hedgerow.</p>
+            <Popover.Close>Close</Popover.Close>
+          </Popover.Content>
+        </Popover.Portal>
+      </Popover.Root>
+    {/each}
+  </div>
+</Story>

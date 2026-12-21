@@ -156,3 +156,17 @@
     </Select.Root>
   </div>
 </Story>
+
+<Story name="Variants" asChild>
+  <div class="grid max-w-sm gap-4">
+    {#each (["sm", "md", "lg"] as const) as controlSize}
+      <Select.Root type="single" {items} value="orchard">
+        <Select.Trigger {controlSize} variant="filled" aria-label={`Habitat · ${controlSize}`}>
+          <Select.Value placeholder="Select habitat" />
+          {@render chevron()}
+        </Select.Trigger>
+        {@render menuContent()}
+      </Select.Root>
+    {/each}
+  </div>
+</Story>

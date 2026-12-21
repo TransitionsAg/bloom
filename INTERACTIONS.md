@@ -9,7 +9,7 @@ Inventory: [Ark UI components](https://ark-ui.com/docs/components/accordion), ex
 - Tab through the controls. Verify visible focus independent of selection, then activate with the keyboard. Check invalid, read-only and disabled states. Keep error text associated with the control.
 - Test both directions, including interrupted transitions. Aim for 75–150 ms on press and hover, 150–240 ms for state changes. Verify reduced motion and forced colors separately.
 
-Run `pnpm dev` for the interactive sample or `pnpm storybook` for individual components.
+Run `pnpm dev` for the interactive sample or `pnpm storybook` for the Ark UI counterparts below. Add new counterparts to `arkComponents` in `.storybook/main.ts`.
 
 ## Existing counterparts (27)
 

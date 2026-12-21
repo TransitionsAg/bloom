@@ -1,10 +1,11 @@
 <script lang="ts" module>
   import { ScrollArea } from "bits-ui"
+  import { cardSurface } from "../internal/card-classes.js"
   import { cva } from "../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "relative overflow-hidden rounded-xl border border-border bg-surface text-foreground",
+    base: `${cardSurface} relative overflow-hidden`,
   })
 
   export type Props = ComponentProps<typeof ScrollArea.Root>

@@ -1,9 +1,10 @@
 <script lang="ts" module>
+  import { cardSurface } from "../internal/card-classes.js"
   import { cva, type VariantProps } from "../internal/cva.js"
   import type { HTMLAttributes } from "svelte/elements"
 
   export const variants = cva({
-    base: "rounded-xl bg-surface text-foreground shadow-xs inset-ring-2 inset-ring-border",
+    base: cardSurface,
     variants: {
       size: {
         sm: "text-sm font-medium [&_[data-bloom-card-title]]:text-base [&_[data-bloom-card-description]]:text-xs [&_[data-bloom-card-header]]:gap-1 [&_[data-bloom-card-content]]:pt-4 [&_[data-bloom-card-footer]]:pt-4",

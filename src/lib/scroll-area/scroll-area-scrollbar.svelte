@@ -4,11 +4,11 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "flex touch-none select-none bg-transparent p-0.5 transition-[opacity,background-color] duration-150 motion-reduce:transition-none data-[state=hidden]:opacity-0 data-[state=visible]:opacity-100 hover:bg-muted",
+    base: "flex touch-none select-none bg-transparent transition-[opacity,background-color] duration-150 motion-reduce:transition-none data-[state=hidden]:opacity-0 data-[state=visible]:opacity-100 hover:bg-muted/50",
     variants: {
       orientation: {
-        vertical: "h-full w-3 border-l-2 border-l-transparent",
-        horizontal: "h-3 w-full flex-col border-t-2 border-t-transparent",
+        vertical: "h-full w-3.5 px-1 py-3",
+        horizontal: "h-3.5 w-full flex-col px-3 py-1",
       },
     },
   })

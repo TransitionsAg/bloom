@@ -1,10 +1,11 @@
 <script lang="ts" module>
   import { Combobox } from "bits-ui"
   import { cva } from "../../internal/cva.js"
+  import { optionHeading } from "../../internal/option-classes.js"
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "px-4 pb-1 pt-2 typo-xs uppercase tracking-[0.06em] text-caption",
+    base: optionHeading,
   })
 
   export type Props = ComponentProps<typeof Combobox.GroupHeading>

@@ -1,11 +1,12 @@
 <script lang="ts" module>
   import { DropdownMenu } from "bits-ui"
+  import { optionPanel } from "../../internal/option-classes.js"
   import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
   import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "z-50 min-w-44 overflow-visible rounded-lg border border-border bg-surface text-foreground shadow-lg outline-none origin-(--bits-floating-transform-origin)",
+    base: `${optionPanel} z-50 min-w-44 overflow-visible origin-(--bits-floating-transform-origin) py-1 w-(--bits-dropdown-menu-anchor-width)`,
   })
 
   export type Props = ComponentProps<typeof DropdownMenu.Content>
@@ -31,14 +32,3 @@
     {/snippet}
   </DropdownMenu.Content>
 {/if}
-
-<style>
-  :global([data-bloom-menu-content]) > :global(:first-child) {
-    border-top-left-radius: inherit;
-    border-top-right-radius: inherit;
-  }
-  :global([data-bloom-menu-content]) > :global(:last-child) {
-    border-bottom-left-radius: inherit;
-    border-bottom-right-radius: inherit;
-  }
-</style>

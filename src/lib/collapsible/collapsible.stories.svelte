@@ -26,79 +26,62 @@
   </span>
 {/snippet}
 
-{#snippet releaseContent()}
-  <div class="space-y-3">
-    <p>
-      Confirm migration notes, owner sign-off, and a rollback decision before the release window.
-    </p>
-    <div class="grid gap-2 sm:grid-cols-3">
-      <span class="rounded-lg bg-muted px-3 py-2 typo-label text-foreground">Docs ready</span>
-      <span class="rounded-lg bg-muted px-3 py-2 typo-label text-foreground">Owner assigned</span>
-      <span class="rounded-lg bg-muted px-3 py-2 typo-label text-foreground">Rollback noted</span>
-    </div>
-  </div>
-{/snippet}
-
 <Story name="Default" asChild>
-  <Collapsible.Root class="max-w-md">
-    <Collapsible.Trigger class="group">
-      <span>Release checklist</span>
+  <Collapsible.Root class="max-w-2xl">
+    <Collapsible.Trigger>
+      <span>What counts as a regenerative practice?</span>
       {@render indicator()}
     </Collapsible.Trigger>
     <Collapsible.Content>
-      {@render releaseContent()}
+      Anything that leaves the soil healthier than it was: cover crops, reduced tillage, diverse rotations and living roots through the winter.
     </Collapsible.Content>
   </Collapsible.Root>
 </Story>
 
 <Story name="Initially Open" asChild>
-  <Collapsible.Root open class="max-w-md">
-    <Collapsible.Trigger class="group">
-      <span>Sprint health</span>
+  <Collapsible.Root open class="max-w-2xl">
+    <Collapsible.Trigger>
+      <span>How long does a transition take?</span>
       {@render indicator()}
     </Collapsible.Trigger>
     <Collapsible.Content>
-      Scope is stable, customer-facing changes are paired with acceptance notes, and open risks have
-      owners.
+      Most farms see measurable change in three to five seasons. We plan the first year with you, field by field.
     </Collapsible.Content>
   </Collapsible.Root>
 </Story>
 
 <Story name="Transparent" asChild>
-  <Collapsible.Root open variant="transparent" class="max-w-md rounded-none border-y-2 border-border">
-    <Collapsible.Trigger class="group">
-      <span>Handoff notes</span>
+  <Collapsible.Root open variant="transparent" class="max-w-2xl">
+    <Collapsible.Trigger>
+      <span>Who pays for the first assessment?</span>
       {@render indicator()}
     </Collapsible.Trigger>
     <Collapsible.Content>
-      <p>
-        Keep the owner rotation visible, link the decision record, and call out any follow-up review.
-      </p>
+      Your buyer or cooperative usually does. Ask your advisor and we will set it up together.
     </Collapsible.Content>
   </Collapsible.Root>
 </Story>
 
 <Story name="Hidden Until Found" asChild>
-  <Collapsible.Root class="max-w-md">
-    <Collapsible.Trigger class="group">
-      <span>Searchable release note</span>
+  <Collapsible.Root class="max-w-2xl">
+    <Collapsible.Trigger>
+      <span>When should I sow a cover crop?</span>
       {@render indicator()}
     </Collapsible.Trigger>
     <Collapsible.Content hiddenUntilFound>
-      This collapsed section includes searchable content for browser find-in-page support.
+      Check soil moisture and the local planting window before choosing your sowing date.
     </Collapsible.Content>
   </Collapsible.Root>
 </Story>
 
 <Story name="Disabled" asChild>
-  <Collapsible.Root open disabled class="max-w-md">
-    <Collapsible.Trigger class="group">
-      <span>Locked retrospective</span>
+  <Collapsible.Root open disabled class="max-w-2xl">
+    <Collapsible.Trigger>
+      <span>Soil test results</span>
       {@render indicator()}
     </Collapsible.Trigger>
     <Collapsible.Content>
-      Retrospective notes remain visible here, but the trigger is disabled until the facilitator
-      unlocks edits.
+      You can read the last report while the laboratory processes your new samples.
     </Collapsible.Content>
   </Collapsible.Root>
 </Story>

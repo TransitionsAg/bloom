@@ -1,11 +1,12 @@
 <script lang="ts" module>
   import { DropdownMenu } from "bits-ui"
+  import { optionPanel } from "../../internal/option-classes.js"
   import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
   import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "z-50 min-w-44 overflow-hidden rounded-lg border border-border bg-surface text-foreground shadow-lg outline-none",
+    base: `${optionPanel} z-50 min-w-44 overflow-hidden py-1`,
   })
 
   export type Props = ComponentProps<typeof DropdownMenu.SubContentStatic>

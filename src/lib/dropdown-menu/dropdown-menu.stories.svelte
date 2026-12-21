@@ -1,8 +1,8 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf"
-  import { CaretDown, Copy, Export, PencilSimple, Plus, Trash } from "phosphor-svelte"
+  import { Copy, Export, PencilSimple, Plus, Trash } from "phosphor-svelte"
 
-  import { Button, DropdownMenu } from "../index.ts"
+  import { DropdownMenu } from "../index.ts"
 
   const { Story } = defineMeta({
     title: "Dropdown Menu",
@@ -20,6 +20,21 @@
     { value: "calendar", label: "Calendar" },
   ]
 </script>
+
+{#snippet chevron()}
+  <svg
+    class="ml-auto size-5 text-muted-foreground"
+    viewBox="0 0 20 20"
+    fill="none"
+    stroke="currentColor"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="2"
+    aria-hidden="true"
+  >
+    <path d="m6 8 4 4 4-4" />
+  </svg>
+{/snippet}
 
 {#snippet ChevronRight()}
   <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -40,15 +55,14 @@
 {/snippet}
 
 <Story name="Default" asChild>
-  <div class="flex h-48 items-start justify-center p-8">
+  <div class="w-full max-w-sm">
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        {#snippet child({ props })}
-          <Button.Root {...props} intent="secondary">Open menu<CaretDown aria-hidden="true" weight="bold" class="text-muted-foreground" /></Button.Root>
-        {/snippet}
+        <span>Open menu</span>
+        {@render chevron()}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content sideOffset={6} class="w-52">
+        <DropdownMenu.Content sideOffset={8}>
           <DropdownMenu.Item><Plus aria-hidden="true" weight="bold" />New field</DropdownMenu.Item>
           <DropdownMenu.Item><PencilSimple aria-hidden="true" weight="bold" />Rename farm</DropdownMenu.Item>
           <DropdownMenu.Item disabled><Export aria-hidden="true" weight="bold" />Export season</DropdownMenu.Item>
@@ -63,15 +77,14 @@
 </Story>
 
 <Story name="WithArrow" asChild>
-  <div class="flex h-52 items-start justify-center p-8">
+  <div class="w-full max-w-sm">
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        {#snippet child({ props })}
-          <Button.Root {...props} intent="secondary">With arrow<CaretDown aria-hidden="true" weight="bold" class="text-muted-foreground" /></Button.Root>
-        {/snippet}
+        <span>With arrow</span>
+        {@render chevron()}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content sideOffset={10} class="w-48">
+        <DropdownMenu.Content sideOffset={10}>
           <DropdownMenu.Arrow />
           <DropdownMenu.Item>New transition</DropdownMenu.Item>
           <DropdownMenu.Item>Open workspace</DropdownMenu.Item>
@@ -85,15 +98,14 @@
 </Story>
 
 <Story name="Groups" asChild>
-  <div class="flex h-72 items-start justify-center p-8">
+  <div class="w-full max-w-sm">
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        {#snippet child({ props })}
-          <Button.Root {...props} intent="secondary">Actions<CaretDown aria-hidden="true" weight="bold" class="text-muted-foreground" /></Button.Root>
-        {/snippet}
+        <span>Actions</span>
+        {@render chevron()}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content sideOffset={6} class="w-56">
+        <DropdownMenu.Content sideOffset={8}>
           <DropdownMenu.Group>
             <DropdownMenu.Group.Heading>Workspace</DropdownMenu.Group.Heading>
             <DropdownMenu.Item>New transition</DropdownMenu.Item>
@@ -116,15 +128,14 @@
 </Story>
 
 <Story name="SubMenu" asChild>
-  <div class="flex h-48 items-start justify-center p-8">
+  <div class="w-full max-w-sm">
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        {#snippet child({ props })}
-          <Button.Root {...props} intent="secondary">Export<CaretDown aria-hidden="true" weight="bold" class="text-muted-foreground" /></Button.Root>
-        {/snippet}
+        <span>Export</span>
+        {@render chevron()}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content sideOffset={6} class="w-48">
+        <DropdownMenu.Content sideOffset={8}>
           <DropdownMenu.Item>New project</DropdownMenu.Item>
           <DropdownMenu.Item>Open</DropdownMenu.Item>
           <DropdownMenu.Separator />
@@ -146,15 +157,14 @@
 </Story>
 
 <Story name="Checkboxes" asChild>
-  <div class="flex h-60 items-start justify-center p-8">
+  <div class="w-full max-w-sm">
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        {#snippet child({ props })}
-          <Button.Root {...props} intent="secondary">View<CaretDown aria-hidden="true" weight="bold" class="text-muted-foreground" /></Button.Root>
-        {/snippet}
+        <span>View</span>
+        {@render chevron()}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content sideOffset={6} class="w-48">
+        <DropdownMenu.Content sideOffset={8}>
           <DropdownMenu.Checkbox.Group value={checkedTools}>
             <DropdownMenu.Group.Heading>Tools</DropdownMenu.Group.Heading>
             <DropdownMenu.Checkbox.Item value="grid">Show grid</DropdownMenu.Checkbox.Item>
@@ -170,15 +180,14 @@
 </Story>
 
 <Story name="Radio" asChild>
-  <div class="flex h-60 items-start justify-center p-8">
+  <div class="w-full max-w-sm">
     <DropdownMenu.Root>
       <DropdownMenu.Trigger>
-        {#snippet child({ props })}
-          <Button.Root {...props} intent="secondary">Layout<CaretDown aria-hidden="true" weight="bold" class="text-muted-foreground" /></Button.Root>
-        {/snippet}
+        <span>Layout</span>
+        {@render chevron()}
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
-        <DropdownMenu.Content sideOffset={6} class="w-48">
+        <DropdownMenu.Content sideOffset={8}>
           <DropdownMenu.Radio.Group value={selectedLayout}>
             <DropdownMenu.Group.Heading>Layout</DropdownMenu.Group.Heading>
             {#each layouts as layout (layout.value)}

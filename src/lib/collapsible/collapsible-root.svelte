@@ -1,21 +1,10 @@
 <script lang="ts" module>
   import { Collapsible } from "bits-ui"
-  import { cva, type VariantProps } from "../internal/cva.js"
+  import type { VariantProps } from "../internal/cva.js"
+  import { disclosureRoot } from "../internal/disclosure-classes.js"
   import type { ComponentProps } from "svelte"
 
-  export const variants = cva({
-    base: "relative flex w-full flex-col overflow-hidden rounded-xl text-foreground data-[disabled]:text-disabled-foreground",
-    variants: {
-      variant: {
-        default:
-          "border border-border bg-surface data-[disabled]:border-disabled-border",
-        transparent: "bg-transparent",
-      },
-    },
-    defaultVariants: {
-      variant: "default",
-    },
-  })
+  export const variants = disclosureRoot
 
   export type Props = ComponentProps<typeof Collapsible.Root> & VariantProps<typeof variants>
 </script>
@@ -30,5 +19,5 @@
   {disabled}
   data-disabled={disabled ? "" : undefined}
   data-variant={variant ?? "default"}
-  class={variants({ variant, class: className })}
+  class={variants({ variant, class: [variant === "transparent" && "border-b border-border", className] })}
 />

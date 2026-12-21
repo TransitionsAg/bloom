@@ -1,11 +1,12 @@
 <script lang="ts" module>
   import { Select } from "bits-ui"
+  import { optionPanel } from "../../internal/option-classes.js"
   import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
   import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "z-50 max-h-[var(--bits-select-content-available-height)] min-w-[var(--bits-select-anchor-width)] overflow-hidden rounded-lg border border-border bg-surface p-0 text-foreground shadow-lg outline-none origin-(--bits-floating-transform-origin)",
+    base: `${optionPanel} z-50 max-h-[var(--bits-select-content-available-height)] min-w-[var(--bits-select-anchor-width)] overflow-hidden origin-(--bits-floating-transform-origin)`,
   })
 
   export type Props = ComponentProps<typeof Select.Content>

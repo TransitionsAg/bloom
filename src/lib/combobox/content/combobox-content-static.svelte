@@ -1,11 +1,12 @@
 <script lang="ts" module>
   import { Combobox } from "bits-ui"
+  import { optionPanel } from "../../internal/option-classes.js"
   import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
   import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "max-h-72 overflow-hidden rounded-lg border border-border bg-surface p-0 text-foreground outline-none",
+    base: `${optionPanel} max-h-72 overflow-hidden`,
   })
 
   export type Props = ComponentProps<typeof Combobox.ContentStatic>

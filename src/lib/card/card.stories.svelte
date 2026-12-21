@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf"
 
-  import { Button, Card, Input } from "../index.ts"
+  import { Button, Card, Input, Label, Textarea } from "../index.ts"
 
   const { Story } = defineMeta({
-    title: "Card",
+    title: "Primitives/Card",
     component: Card.Root,
   })
 </script>
@@ -12,17 +12,21 @@
 <Story name="Default" asChild>
   <Card.Root class="max-w-sm">
     <Card.Header>
-      <Card.Title>Project settings</Card.Title>
-      <Card.Description>Manage the public details for this workspace.</Card.Description>
+      <Card.Title>Field notes</Card.Title>
+      <Card.Description>Record what you saw on your last visit.</Card.Description>
     </Card.Header>
-    <Card.Content>
-      <div class="grid gap-3">
-        <Input.Root value="Bloom" aria-label="Project name" />
-        <Input.Root value="Design system components" aria-label="Project description" />
+    <Card.Content class="grid gap-4">
+      <div class="grid gap-1.5">
+        <Label.Root for="plot-name">Plot</Label.Root>
+        <Input.Root id="plot-name" value="North meadow" />
+      </div>
+      <div class="grid gap-1.5">
+        <Label.Root for="observations">Observations</Label.Root>
+        <Textarea.Root id="observations" rows={3} value="Clover is emerging along the hedgerow." />
       </div>
     </Card.Content>
     <Card.Footer>
-      <Button.Root>Save</Button.Root>
+      <Button.Root>Save notes</Button.Root>
       <Button.Root intent="secondary">Cancel</Button.Root>
     </Card.Footer>
   </Card.Root>

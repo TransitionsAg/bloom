@@ -13,12 +13,13 @@ console.log(out)
 const args = process.argv.slice(2)
 const filter = args.filter(arg => !arg.startsWith('--'))
 const index = await (await fetch(`${base}/index.json`)).json()
-const groups = Object.groupBy(Object.values(index.entries).filter(e => e.type === 'story'), e => e.id.split('--')[0])
+const groups = Object.groupBy(Object.values(index.entries).filter(e => e.type === 'story'), e => e.id.split('--')[0].replace(/^primitives-/, ''))
 const queue = filter.length ? [...new Set(filter)] : Object.keys(groups)
 const requested = [...queue]
 if (!queue.length || queue.some(name => !Object.hasOwn(groups, name) || !/^[a-z-]+$/.test(name))) throw Error('Unknown component')
 
 // One representative interaction per family. All stories get a separate resting-state audit.
+const passive = new Set(['avatar', 'progress', 'card', 'separator', 'label'])
 const variants = { avatar: 'group', checkbox: 'default', 'date-field': 'with-value', select: 'multiple', switch: 'states', toggle: 'states' }
 const targets = {
   checkbox: '#checkbox-terms', 'date-picker': '[aria-label="Open calendar"]',
@@ -27,7 +28,7 @@ const targets = {
   tabs: '[role=tab]:not([aria-selected=true])', switch: '[role=switch][aria-checked=true]',
 }
 const keys = {
-  'date-field': 'ArrowUp', 'pin-input': '5', input: 'a', combobox: 'ArrowDown',
+  'date-field': 'ArrowUp', 'pin-input': '5', input: 'a', textarea: 'a', combobox: 'ArrowDown',
   'radio-group': 'ArrowDown', 'rating-group': 'ArrowRight', slider: 'ArrowRight',
   'scroll-area': 'PageDown', tabs: 'ArrowRight', 'toggle-group': 'ArrowRight',
   checkbox: 'Space', switch: 'Space', toggle: 'Space', tooltip: 'Escape', 'link-preview': 'Escape',
@@ -58,8 +59,8 @@ async function review(name, browser) {
     await writeFile(join(dir, `${id}.json`), JSON.stringify(result.violations, null, 2))
     if (id !== sample.id) continue
     await capture('rest')
-    if (['progress', 'avatar'].includes(name)) continue
-    const selector = targets[name] ?? 'button:not(:disabled),input:not([type=hidden]),a[href],[tabindex="0"]'
+    if (passive.has(name)) continue
+    const selector = targets[name] ?? 'button:not(:disabled),input:not([type=hidden]),textarea,a[href],[tabindex="0"]'
     const found = await browser('eval', `(() => {
       const target = document.querySelector('#storybook-root').querySelector(${JSON.stringify(selector)})
       if (!target) return false
@@ -133,7 +134,7 @@ for (const name of requested) {
   report.push(`${scans.length} stories scanned; ${failed.length} with findings.`)
   for (const [id, ids] of failed) report.push(`[${id}](${name}/${id}.json): ${ids.join(', ')}`)
   if (args.includes('--judge')) report.push(await read('review.md') || 'No verdict.')
-  const states = ['avatar', 'progress'].includes(name) ? ['rest'] : ['rest', 'hover', 'keyboard', 'after-key']
+  const states = passive.has(name) ? ['rest'] : ['rest', 'hover', 'keyboard', 'after-key']
   report.push(states.map(state => `[${state}](${name}/${state}.png)`).join(' · '))
 }
 await writeFile(join(out, 'report.md'), report.join('\n\n') + '\n')

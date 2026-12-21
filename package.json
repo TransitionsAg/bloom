@@ -86,6 +86,7 @@
 		"./slider": "./dist/slider/index.js",
 		"./switch": "./dist/switch/index.js",
 		"./tabs": "./dist/tabs/index.js",
+		"./textarea": "./dist/textarea/index.js",
 		"./time-field": "./dist/time-field/index.js",
 		"./time-range-field": "./dist/time-range-field/index.js",
 		"./toggle": "./dist/toggle/index.js",

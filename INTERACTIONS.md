@@ -9,7 +9,11 @@ Inventory: [Ark UI components](https://ark-ui.com/docs/components/accordion), ex
 - Tab through the controls. Verify visible focus independent of selection, then activate with the keyboard. Check invalid, read-only and disabled states. Keep error text associated with the control.
 - Test both directions, including interrupted transitions. Aim for 75–150 ms on press and hover, 150–240 ms for state changes. Verify reduced motion and forced colors separately.
 
-Run `pnpm dev` for the interactive sample or `pnpm storybook` for the Ark UI counterparts below. Add new counterparts to `arkComponents` in `.storybook/main.ts`.
+Run `pnpm dev` for the interactive sample or `pnpm storybook` for the Ark UI counterparts below and the **Primitives** group. Add new counterparts to `arkComponents` in `.storybook/main.ts`.
+
+## Bloom primitives
+
+Button, Card, Label, Separator and Textarea supplement Ark UI. Compose a Card from `Card.Root`, `Card.Header`, `Card.Title`, `Card.Description`, `Card.Content` and `Card.Footer`. Card and Scroll Area share a neutral gray frame; reserve green for interactive states.
 
 ## Run the interaction review
 
@@ -23,7 +27,7 @@ nix develop -c env TMPDIR=/tmp node scripts/judge-components.mjs
 nix develop -c env TMPDIR=/tmp node scripts/judge-components.mjs --judge checkbox select
 ```
 
-The runner prints the directory containing `report.md`, screenshots and axe details. It scans each resting story, then samples one interaction sequence per family at 520 × 500. Avatar and Progress get a resting frame only. Hover and Tab may target different controls. Do not edit stories during a run: hot reload can invalidate screenshots.
+The runner prints the directory containing `report.md`, screenshots and axe details. It scans each resting story, then samples one interaction sequence per family at 520 × 500. Avatar, Progress, Card, Label and Separator get a resting frame only. Hover and Tab may target different controls. Do not edit stories during a run: hot reload can invalidate screenshots.
 
 The opt-in judges receive only the sample screenshots, story identifiers, rule IDs and rubric. Use non-sensitive fixtures. Four workers run at most; each judge uses low thinking and no tools. Inspect REVIEW and BLOCK findings against the images before making changes. Only scan findings or runner failures cause a nonzero exit. These checks do not cover timing, touch, zoom, forced colors or every possible state combination.
 

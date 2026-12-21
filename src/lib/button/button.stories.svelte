@@ -4,7 +4,7 @@
   import { Button } from "../index.ts"
 
   const { Story } = defineMeta({
-    title: "Button",
+    title: "Primitives/Button",
     component: Button.Root,
     render: template,
     args: {

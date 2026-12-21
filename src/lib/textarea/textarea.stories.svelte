@@ -4,7 +4,7 @@
   import { Textarea } from "../index.ts"
 
   const { Story } = defineMeta({
-    title: "Textarea",
+    title: "Primitives/Textarea",
     component: Textarea.Root,
     render: template,
     args: {
@@ -30,12 +30,12 @@
 </script>
 
 {#snippet template(args: TextareaStoryArgs)}
-  <Textarea.Root {...args} class="max-w-sm" />
+  <Textarea.Root aria-label="Field notes" {...args} class="max-w-sm" />
 {/snippet}
 
 <Story name="Default" args={{ placeholder: "Tell us what you think" }} />
 <Story name="With Value" args={{ value: "Regenerative transitions start in the soil." }} />
 <Story name="Disabled" args={{ value: "Disabled textarea", disabled: true }} />
 <Story name="Invalid" asChild>
-  <Textarea.Root value="Too short" aria-invalid="true" class="max-w-sm" />
+  <Textarea.Root aria-label="Field notes" value="Too short" aria-invalid="true" class="max-w-sm" />
 </Story>

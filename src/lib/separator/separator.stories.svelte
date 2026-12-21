@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf"
 
-  import { Separator } from "../index.ts"
+  import { Card, Separator } from "../index.ts"
 
   const { Story } = defineMeta({
-    title: "Separator",
+    title: "Primitives/Separator",
     component: Separator.Root,
     render: template,
     args: {
@@ -40,7 +40,7 @@
 <Story name="Vertical" args={{ orientation: "vertical" }} />
 
 <Story name="Content Sections" asChild>
-  <div class="max-w-xl rounded-xl border-2 border-border bg-surface p-6 text-foreground">
+  <Card.Root class="max-w-xl">
     <div class="space-y-1">
       <h3 class="typo-title">Ferme des Saules · 2026 plan</h3>
       <p class="typo-caption">Separate dense content without another box.</p>
@@ -56,7 +56,7 @@
         <span class="rounded-md bg-highlight-soft px-2 py-0.5 typo-xs text-highlight-ink">In progress</span>
       </div>
     </div>
-  </div>
+  </Card.Root>
 </Story>
 
 <Story name="Inline Navigation" asChild>

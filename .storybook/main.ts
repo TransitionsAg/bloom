@@ -31,8 +31,11 @@ const arkComponents = [
   'tooltip',
 ];
 
+// Small composition primitives supplement the Ark catalog.
+const primitives = ['button', 'card', 'label', 'separator', 'textarea'];
+
 const config: StorybookConfig = {
-  "stories": arkComponents.map(name => `../src/lib/${name}/**/*.stories.svelte`),
+  "stories": [...primitives, ...arkComponents].map(name => `../src/lib/${name}/**/*.stories.svelte`),
   "addons": [
     "@storybook/addon-svelte-csf",
     "@chromatic-com/storybook",

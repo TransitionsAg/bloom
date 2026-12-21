@@ -3,7 +3,7 @@
   import type { HTMLAttributes } from "svelte/elements"
 
   export const variants = cva({
-    base: "flex items-center gap-3 pt-6",
+    base: "flex flex-wrap items-center gap-3 pt-6",
   })
 
   export type Props = HTMLAttributes<HTMLDivElement>

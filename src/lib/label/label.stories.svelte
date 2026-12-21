@@ -1,10 +1,10 @@
 <script lang="ts" module>
   import { defineMeta } from "@storybook/addon-svelte-csf"
 
-  import { Checkbox, Label } from "../index.ts"
+  import { Checkbox, Input, Label } from "../index.ts"
 
   const { Story } = defineMeta({
-    title: "Label",
+    title: "Primitives/Label",
     component: Label.Root,
     render: template,
     args: {
@@ -36,12 +36,7 @@
 <Story name="With Input" asChild>
   <div class="flex w-full max-w-sm flex-col gap-2">
     <Label.Root for="email">Email address</Label.Root>
-    <input
-      id="email"
-      type="email"
-      placeholder="name@example.com"
-      class="h-12 rounded border-2 border-border bg-field px-4 typo-label text-foreground placeholder:text-caption transition-all hover:bg-field-accent hover:border-border-accent focus-visible:border-primary focus-visible:outline-none"
-    />
+    <Input.Root id="email" type="email" placeholder="name@example.com" />
   </div>
 </Story>
 

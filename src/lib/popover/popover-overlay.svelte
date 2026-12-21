@@ -5,7 +5,7 @@
   import { softFade } from "../internal/motion.js"
 
   export const variants = cva({
-    base: "fixed inset-0 z-50 bg-primary-950/35 backdrop-blur-[3px]",
+    base: "fixed inset-0 z-50 bg-zinc-950/20 backdrop-blur-[2px]",
   })
 
   export type Props = ComponentProps<typeof Popover.Overlay>

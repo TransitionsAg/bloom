@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "text-surface [&>svg]:h-2 [&>svg]:w-4 [&>svg]:-translate-y-0.5 [&>svg]:overflow-visible",
+    base: "text-surface [&>svg]:h-2 [&>svg]:w-4 [&>svg]:-translate-y-px [&>svg]:overflow-visible",
   })
 
   export type Props = ComponentProps<typeof LinkPreview.Arrow>
@@ -16,6 +16,6 @@
 
 <LinkPreview.Arrow {...restProps} class={variants({ class: className })}>
   <svg viewBox="0 0 16 8" preserveAspectRatio="none" fill="currentColor" data-arrow="">
-    <path d="M0 0L8 7L16 0" stroke="var(--color-border)" stroke-width="2" vector-effect="non-scaling-stroke" />
+    <path d="M0 0L8 7L16 0" stroke="var(--color-border)" stroke-width="1" vector-effect="non-scaling-stroke" />
   </svg>
 </LinkPreview.Arrow>

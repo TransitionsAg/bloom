@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "overflow-hidden typo-md text-muted-foreground data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down data-[disabled]:text-disabled-foreground",
+    base: "overflow-hidden typo-md text-muted-foreground motion-safe:data-[state=closed]:animate-accordion-up motion-safe:data-[state=open]:animate-accordion-down data-[disabled]:text-disabled-foreground",
   })
 
   export type Props = ComponentProps<typeof Accordion.Content>

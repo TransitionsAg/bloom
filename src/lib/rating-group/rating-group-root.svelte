@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "inline-flex items-center gap-0.5 text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[disabled]:pointer-events-none data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-start",
+    base: "inline-flex items-center gap-0.5 rounded-md text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[disabled]:pointer-events-none data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-start",
   })
 
   export type Props = ComponentProps<typeof RatingGroup.Root>

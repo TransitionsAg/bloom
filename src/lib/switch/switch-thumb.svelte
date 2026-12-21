@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "pointer-events-none block h-5 w-5 shrink-0 rounded-full bg-surface shadow-sm ring-1 ring-foreground/10 transition-[translate,width] duration-300 ease-spring data-[state=checked]:translate-x-5 data-[state=unchecked]:translate-x-0 group-active/switch:w-6 group-active/switch:data-[state=checked]:translate-x-4 [[data-switch-root][data-disabled][data-state=unchecked]_&]:bg-disabled-border [[data-switch-root][data-disabled]_&]:shadow-none",
+    base: "pointer-events-none block h-5 w-5 shrink-0 rounded-full bg-foreground transition-[translate,width,background-color] duration-200 ease-out-soft motion-reduce:transition-none data-[state=checked]:translate-x-5 data-[state=checked]:bg-primary-foreground data-[state=unchecked]:translate-x-0 group-hover/switch:w-6 group-hover/switch:data-[state=checked]:translate-x-4 group-active/switch:w-7 group-active/switch:data-[state=checked]:translate-x-3 group-disabled/switch:bg-control",
   })
 
   export type Props = ComponentProps<typeof Switch.Thumb>

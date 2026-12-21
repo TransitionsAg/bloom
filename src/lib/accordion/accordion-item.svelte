@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "group border-b-2 border-border transition-colors duration-150 has-[[data-accordion-trigger]:hover]:border-border-accent last:border-b-0 data-[orientation=horizontal]:border-b-0 data-[orientation=horizontal]:border-r-2 data-[orientation=horizontal]:last:border-r-0 data-[disabled]:border-disabled-border [[data-variant=transparent]_&]:last:border-b-2",
+    base: "group border-b border-border last:border-b-0 data-[orientation=horizontal]:border-b-0 data-[orientation=horizontal]:border-r data-[orientation=horizontal]:last:border-r-0 data-[disabled]:border-disabled-border [[data-variant=transparent]_&]:last:border-b",
   })
 
   export type Props = ComponentProps<typeof Accordion.Item>

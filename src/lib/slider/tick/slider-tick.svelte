@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "z-20 rounded-full bg-control data-[orientation=horizontal]:size-1.5 data-[orientation=vertical]:size-1.5 data-[bounded]:bg-primary-foreground/40",
+    base: "z-20 size-1 rounded-full bg-foreground data-[bounded]:bg-primary-soft data-[disabled]:opacity-60",
   })
 
   export type Props = ComponentProps<typeof Slider.Tick>

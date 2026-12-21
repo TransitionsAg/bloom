@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "animate-rise-in rounded-xl bg-surface p-6 typo-md text-foreground shadow-xs inset-ring-2 inset-ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[orientation=vertical]:mt-0 data-[orientation=vertical]:flex-1",
+    base: "motion-safe:animate-rise-in rounded-xl bg-surface p-6 typo-md text-foreground inset-ring inset-ring-border focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[orientation=vertical]:mt-0 data-[orientation=vertical]:flex-1",
   })
 
   export type Props = ComponentProps<typeof Tabs.Content>

@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "overflow-hidden border-border typo-md text-muted-foreground transition-colors data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down data-[disabled]:border-disabled-border data-[disabled]:text-disabled-foreground [&:not([hidden])]:border-t-2 [[data-variant=transparent]_&]:border-t-0 [[data-collapsible-trigger]:hover+&]:border-border-accent",
+    base: "overflow-hidden border-border typo-md text-muted-foreground motion-safe:data-[state=closed]:animate-collapsible-up motion-safe:data-[state=open]:animate-collapsible-down data-[disabled]:border-disabled-border data-[disabled]:text-disabled-foreground [[data-variant=default]_&:not([hidden])]:border-t",
   })
 
   export type Props = ComponentProps<typeof Collapsible.Content>

@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "relative inline-flex shrink-0 overflow-hidden rounded-full bg-primary-soft align-middle text-primary-ink shadow-xs ring-2 ring-surface transition-[scale,box-shadow] duration-200 ease-spring data-[status=loaded]:bg-transparent",
+    base: "relative inline-flex shrink-0 overflow-hidden rounded-full bg-primary-soft align-middle text-primary-ink ring-2 ring-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[status=loaded]:bg-transparent",
     variants: {
       size: {
         sm: "size-8 [&_[data-avatar-fallback]]:text-[11px]",

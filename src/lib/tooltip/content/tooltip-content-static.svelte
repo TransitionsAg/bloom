@@ -5,7 +5,7 @@
   import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "z-50 max-w-64 rounded-md bg-foreground px-2.5 py-1.5 typo-label leading-5 text-background shadow-md outline-none",
+    base: "z-50 max-w-64 rounded-md bg-foreground px-2.5 py-1.5 typo-label leading-snug text-pretty wrap-anywhere text-background shadow-sm outline-none",
   })
 
   export type Props = ComponentProps<typeof Tooltip.ContentStatic>
@@ -22,7 +22,7 @@
   <Tooltip.ContentStatic {...restProps} {forceMount} class={variants({ class: className })}>
     {#snippet child({ props, open })}
       {#if open}
-        <div {...props} in:pop out:pop={{ duration: 120, distance: 4 }}>
+        <div {...props} in:pop={{ duration: 120, distance: 3, start: 0.98 }} out:pop={{ duration: 90, distance: 2, start: 0.98 }}>
           {@render children?.()}
         </div>
       {/if}

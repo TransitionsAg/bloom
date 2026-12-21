@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "absolute z-10 rounded-full bg-primary data-[disabled]:bg-disabled-foreground data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2",
+    base: "absolute z-10 rounded-full bg-primary-ink data-[disabled]:bg-disabled-foreground data-[orientation=horizontal]:h-2 data-[orientation=vertical]:w-2",
   })
 
   export type Props = ComponentProps<typeof Slider.Range>

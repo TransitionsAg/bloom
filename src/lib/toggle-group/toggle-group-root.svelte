@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "relative inline-flex max-w-full items-center gap-1 rounded-lg bg-surface p-1 text-foreground shadow-xs inset-ring-2 inset-ring-border data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[disabled]:shadow-none",
+    base: "relative inline-flex max-w-full items-center gap-1 rounded-lg bg-surface p-1 text-foreground inset-ring inset-ring-control data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch data-[disabled]:inset-ring-border",
   })
 
   export type Props = ComponentProps<typeof ToggleGroup.Root>

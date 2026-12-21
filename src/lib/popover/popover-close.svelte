@@ -5,7 +5,7 @@
   import { buttonBase, buttonIntent, buttonSize } from "../internal/button-classes.js"
 
   export const variants = cva({
-    base: `${buttonBase} ${buttonSize.sm}`,
+    base: `${buttonBase} ${buttonSize.sm} motion-reduce:transition-none`,
     variants: {
       intent: {
         primary: buttonIntent.primary,

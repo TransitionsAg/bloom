@@ -5,7 +5,7 @@
   import { buttonBase, buttonIntent, buttonSize } from "../internal/button-classes.js"
 
   export const variants = cva({
-    base: `${buttonBase} ${buttonSize.md} ${buttonIntent.primary}`,
+    base: `${buttonBase} ${buttonSize.md} ${buttonIntent.primary} data-[state=open]:underline data-[state=open]:underline-offset-4 motion-reduce:transition-none`,
   })
 
   export type Props = ComponentProps<typeof Popover.Trigger>

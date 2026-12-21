@@ -4,11 +4,11 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "relative flex w-full flex-col overflow-hidden rounded-xl text-foreground transition-colors data-[disabled]:text-disabled-foreground",
+    base: "relative flex w-full flex-col overflow-hidden rounded-xl text-foreground data-[disabled]:text-disabled-foreground",
     variants: {
       variant: {
         default:
-          "border-2 border-border bg-surface shadow-xs has-[[data-collapsible-trigger]:hover]:border-border-accent data-[disabled]:border-disabled-border data-[disabled]:shadow-none",
+          "border border-border bg-surface data-[disabled]:border-disabled-border",
         transparent: "bg-transparent",
       },
     },

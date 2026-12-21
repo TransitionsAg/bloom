@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "aspect-square h-full w-full object-cover animate-[rise-in_0.4s_var(--ease-out-soft)_both]",
+    base: "aspect-square h-full w-full object-cover motion-safe:animate-bloom-in",
   })
 
   export type Props = ComponentProps<typeof Avatar.Image>

@@ -3,8 +3,10 @@
   import { cva } from "../../internal/cva.js"
   import type { ComponentProps } from "svelte"
 
+  import { menuRow } from "../dropdown-menu-item.svelte"
+
   export const variants = cva({
-    base: "relative flex min-h-10 cursor-default select-none items-center gap-2.5 px-4 py-2 typo-label text-foreground outline-none transition-colors duration-100 data-[disabled]:pointer-events-none data-[disabled]:text-disabled-foreground data-[highlighted]:bg-surface-accent data-[highlighted]:text-foreground [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:text-muted-foreground data-[highlighted]:[&_svg]:text-foreground",
+    base: `${menuRow} aria-checked:font-semibold aria-checked:[&_svg:last-child]:text-current! motion-reduce:[&_svg]:animate-none!`,
   })
 
   export type Props = ComponentProps<typeof DropdownMenu.RadioItem>

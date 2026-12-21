@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "relative isolate inline-flex items-center gap-1 rounded-lg bg-surface p-1 text-muted-foreground shadow-xs inset-ring-2 inset-ring-border data-[orientation=vertical]:min-h-0 data-[orientation=vertical]:min-w-44 data-[orientation=vertical]:self-start data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
+    base: "relative isolate inline-flex items-center gap-1 rounded-lg bg-surface p-1 text-muted-foreground inset-ring inset-ring-border data-[orientation=vertical]:min-h-0 data-[orientation=vertical]:min-w-44 data-[orientation=vertical]:self-start data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch",
   })
 
   export type Props = ComponentProps<typeof Tabs.List>
@@ -58,8 +58,8 @@
     aria-hidden="true"
     data-bloom-tabs-indicator
     class={[
-      "pointer-events-none absolute left-0 top-0 -z-10 rounded-md bg-primary-soft inset-ring-2 inset-ring-primary-200",
-      settled && "transition-[translate,width,height,opacity] duration-300 ease-out-soft",
+      "pointer-events-none absolute left-0 top-0 -z-10 rounded-md bg-primary-soft",
+      settled && "transition-[translate,width,height,opacity] duration-200 ease-out-soft motion-reduce:transition-none",
     ]}
     style:translate="{box.x}px {box.y}px"
     style:width="{box.width}px"

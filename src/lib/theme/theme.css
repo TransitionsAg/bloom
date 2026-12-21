@@ -1,5 +1,9 @@
+@import "@fontsource-variable/newsreader/opsz.css";
+
 @theme {
-  --font-sans: "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader Variable", ui-serif, Georgia, serif;
+  --color-stage: oklch(0.97 0.018 125);
   --text-tiny: 0.675rem;
   --text-md: 0.9375rem;
   --text-md--line-height: 1.375rem;
@@ -32,24 +36,23 @@
   --animate-rise-in: rise-in 0.32s var(--ease-out-soft) both;
 
   /* ── Neutrals ───────────────────────────────────────────────────────
-     One family, tinted a touch toward the brand green so greys belong
-     to it. Every step is far enough from its neighbour to be seen. */
-  --color-background: #f6f7f3;
-  --color-foreground: #1d2119;
+     Zinc for the interface. Reserve lime for choice and emphasis. */
+  --color-background: #ffffff;
+  --color-foreground: #09090b;
 
   --color-surface: #ffffff;
-  --color-surface-accent: #f1f3ec;
+  --color-surface-accent: #f4f4f5;
 
-  --color-secondary: #eceee7;
-  --color-secondary-accent: #e2e5dc;
-  --color-secondary-foreground: #1d2119;
+  --color-secondary: #f4f4f5;
+  --color-secondary-accent: #e4e4e7;
+  --color-secondary-foreground: #18181b;
 
-  --color-muted: #f1f3ec;
-  --color-muted-accent: #e6e9e0;
-  --color-muted-foreground: #5f6559;
+  --color-muted: #fafafa;
+  --color-muted-accent: #e4e4e7;
+  --color-muted-foreground: #52525b;
 
-  --color-field: #f3f4ef;
-  --color-field-accent: #eceee7;
+  --color-field: #ffffff;
+  --color-field-accent: #fafafa;
   --color-field-foreground: var(--color-foreground);
 
   --color-caption: var(--color-muted-foreground);
@@ -57,22 +60,21 @@
   /* Containers use `border`; interactive outlines use `border-accent`
      on hover; small controls (checkbox, radio, switch) use `control`,
      which meets 3:1 so an unchecked box is always visible. */
-  --color-border: #e1e4d9;
-  --color-border-accent: #c9cebf;
-  --color-control: #8e9483;
-  --color-separator: #e1e4d9;
+  --color-border: #e4e4e7;
+  --color-border-accent: #71717a;
+  --color-control: #777780;
+  --color-separator: #e4e4e7;
 
-  --color-disabled: #eceee8;
-  --color-disabled-foreground: #9ba095;
-  --color-disabled-border: #e3e6dc;
+  --color-disabled: #f4f4f5;
+  --color-disabled-foreground: #63636d;
+  --color-disabled-border: #d4d4d8;
 
   /* ── Brand green ────────────────────────────────────────────────────
-     `primary` stays the brand hue. Text on it is deep green ink
-     (6.3:1), so the fill can stay bright. `primary-soft` + `primary-ink`
-     are for *selected* states (tabs, toggles, pages, menu choices);
-     solid `primary` is for the one action and for checked controls. */
+     Use zinc ink for primary actions. Lime marks checked controls,
+     with dark ink for their glyphs and outlines. Pair primary-soft
+     and primary-ink for selected tabs, pages and menu choices. */
   --color-primary-50: #f2f8ec;
-  --color-primary-100: #e4f1d8;
+  --color-primary-100: #eaf9d3;
   --color-primary-200: #c9e4b0;
   --color-primary-300: #a7d284;
   --color-primary-400: #8ac263;
@@ -83,16 +85,16 @@
   --color-primary-900: #2a431b;
   --color-primary-950: #152511;
 
-  --color-primary: var(--color-primary-500);
-  --color-primary-accent: #82bd5b;
-  --color-primary-pressed: #6aa843;
+  --color-primary: #a4d75c;
+  --color-primary-accent: #b6e877;
+  --color-primary-pressed: #93c94b;
   --color-primary-foreground: var(--color-primary-950);
   --color-primary-accent-foreground: var(--color-primary-950);
   --color-primary-soft: var(--color-primary-100);
-  --color-primary-soft-accent: #d6eac4;
+  --color-primary-soft-accent: #dbf3b3;
   --color-primary-ink: var(--color-primary-800);
 
-  --color-focus: var(--color-primary-600);
+  --color-focus: #256044;
 
   /* Harvest gold: ratings and highlights only. 3.4:1 on white. */
   --color-highlight: #bb800a;
@@ -316,8 +318,16 @@
   :root {
     /* Chevron for native selects (calendar month/year). */
     --bloom-select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%235f6559' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E");
+    letter-spacing: -0.011em;
     @apply bg-background text-foreground font-sans font-medium overflow-x-hidden
       antialiased;
+  }
+
+  @media (forced-colors: active) {
+    :focus-visible {
+      outline: 2px solid Highlight !important;
+      outline-offset: 2px;
+    }
   }
 
   ::selection {
@@ -326,19 +336,19 @@
   }
 
   h1 {
-    @apply text-4xl font-extrabold tracking-[-0.025em];
+    @apply text-4xl font-serif font-medium tracking-[-0.025em];
   }
 
   h2 {
-    @apply text-3xl font-extrabold tracking-[-0.02em];
+    @apply text-3xl font-serif font-medium tracking-[-0.02em];
   }
 
   h3 {
-    @apply text-2xl font-extrabold tracking-[-0.015em];
+    @apply text-2xl font-serif font-medium tracking-[-0.015em];
   }
 
   h4 {
-    @apply text-xl font-extrabold tracking-[-0.01em];
+    @apply text-xl font-serif font-medium tracking-[-0.01em];
   }
 
   p {
@@ -347,23 +357,23 @@
 }
 
 @utility typo-display {
-  @apply text-5xl leading-[1.05] font-extrabold tracking-[-0.03em];
+  @apply text-5xl leading-[1.05] font-serif font-medium tracking-[-0.03em];
 }
 
 @utility typo-h1 {
-  @apply text-4xl font-extrabold tracking-[-0.025em];
+  @apply text-4xl font-serif font-medium tracking-[-0.025em];
 }
 
 @utility typo-h2 {
-  @apply text-3xl font-extrabold tracking-[-0.02em];
+  @apply text-3xl font-serif font-medium tracking-[-0.02em];
 }
 
 @utility typo-h3 {
-  @apply text-2xl font-extrabold tracking-[-0.015em];
+  @apply text-2xl font-serif font-medium tracking-[-0.015em];
 }
 
 @utility typo-h4 {
-  @apply text-xl font-extrabold tracking-[-0.01em];
+  @apply text-xl font-serif font-medium tracking-[-0.01em];
 }
 
 @utility typo-title {
@@ -406,6 +416,8 @@
   *,
   *::before,
   *::after {
+    transition-delay: 0s !important;
+    animation-delay: 0s !important;
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 1ms !important;

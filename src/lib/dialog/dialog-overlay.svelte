@@ -5,7 +5,7 @@
   import { softFade } from "../internal/motion.js"
 
   export const variants = cva({
-    base: "fixed inset-0 z-50 bg-primary-950/35 backdrop-blur-[3px] data-nested:hidden",
+    base: "fixed inset-0 z-50 bg-foreground/35 backdrop-blur-[2px] data-nested:hidden",
   })
 
   export type Props = ComponentProps<typeof Dialog.Overlay>

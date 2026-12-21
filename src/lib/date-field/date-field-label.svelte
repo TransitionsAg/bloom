@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "select-none typo-sm text-foreground data-[disabled]:text-disabled-foreground data-[invalid]:text-destructive",
+    base: "select-none typo-sm font-medium text-foreground data-[invalid]:text-destructive data-[invalid]:underline data-[invalid]:decoration-dotted data-[invalid]:underline-offset-4 data-[disabled]:text-disabled-foreground",
   })
 
   export type Props = ComponentProps<typeof DateField.Label>

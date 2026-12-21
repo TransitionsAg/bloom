@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "flex touch-none select-none bg-transparent p-0.5 transition-[opacity,background-color] duration-200 data-[state=hidden]:opacity-0 data-[state=visible]:opacity-100 hover:bg-muted",
+    base: "flex touch-none select-none bg-transparent p-0.5 transition-[opacity,background-color] duration-150 motion-reduce:transition-none data-[state=hidden]:opacity-0 data-[state=visible]:opacity-100 hover:bg-muted",
     variants: {
       orientation: {
         vertical: "h-full w-3 border-l-2 border-l-transparent",

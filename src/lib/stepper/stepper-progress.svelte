@@ -37,7 +37,7 @@
     {@render children()}
   {:else}
     <div
-      class="h-full rounded-full bg-primary transition-transform duration-300 ease-out"
+      class="h-full rounded-full bg-primary-ink transition-transform duration-300 ease-out-soft motion-reduce:transition-none"
       style={`transform: translateX(-${100 - percentage}%)`}
     ></div>
   {/if}

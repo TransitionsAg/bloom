@@ -5,7 +5,7 @@
   import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "z-50 w-[min(22rem,calc(100vw-2rem))] overflow-visible rounded-lg border-2 border-border bg-surface p-4 text-foreground shadow-lg outline-none origin-(--bits-floating-transform-origin)",
+    base: "z-50 w-[min(22rem,calc(100vw-2rem))] overflow-visible rounded-lg border border-border bg-surface p-4 text-foreground shadow-md outline-none origin-(--bits-floating-transform-origin)",
   })
 
   export type Props = ComponentProps<typeof LinkPreview.Content>

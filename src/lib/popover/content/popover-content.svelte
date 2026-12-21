@@ -5,7 +5,7 @@
   import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "z-50 max-h-[var(--bits-popover-content-available-height)] min-w-72 max-w-[calc(100vw-2rem)] overflow-visible rounded-xl border-2 border-border bg-surface p-5 text-foreground shadow-lg outline-none origin-[var(--bits-popover-content-transform-origin)] origin-(--bits-floating-transform-origin)",
+    base: "z-50 max-h-[var(--bits-popover-content-available-height)] min-w-[min(18rem,calc(100vw-2rem))] max-w-[calc(100vw-2rem)] overflow-visible rounded-xl border border-border bg-surface p-4 text-foreground shadow-md outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus origin-[var(--bits-popover-content-transform-origin)] origin-(--bits-floating-transform-origin)",
   })
 
   export type Props = ComponentProps<typeof Popover.Content>

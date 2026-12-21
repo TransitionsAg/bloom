@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "inline-flex cursor-pointer items-center justify-center rounded text-foreground transition-colors hover:text-primary-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:text-disabled-foreground data-[state=open]:text-primary-ink",
+    base: "inline-flex cursor-pointer items-center justify-center rounded text-foreground underline-offset-4 transition-colors motion-reduce:transition-none enabled:hover:text-primary-ink enabled:hover:underline enabled:hover:decoration-dotted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:pointer-events-none disabled:text-disabled-foreground data-[state=open]:text-primary-ink",
   })
 
   export type Props = ComponentProps<typeof Tooltip.Trigger>

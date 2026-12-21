@@ -4,7 +4,7 @@
   import type { ComponentProps } from "svelte"
 
   export const variants = cva({
-    base: "relative w-full overflow-hidden rounded-full bg-secondary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[disabled]:bg-disabled",
+    base: "relative w-full overflow-hidden rounded-full bg-primary-soft inset-ring inset-ring-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus data-[disabled]:bg-disabled",
     variants: {
       size: {
         sm: "h-2",
@@ -52,10 +52,12 @@
     {@render children()}
   {:else}
     {#if value === null}
-      <div class="h-full w-full animate-indeterminate rounded-full bg-primary"></div>
+      <div
+        class="h-full w-full rounded-full bg-primary-ink motion-safe:animate-indeterminate motion-reduce:bg-transparent motion-reduce:text-primary-ink motion-reduce:bg-[repeating-linear-gradient(115deg,currentColor_0_4px,transparent_4px_8px)]"
+      ></div>
     {:else}
       <div
-        class="h-full rounded-full bg-primary transition-transform duration-500 ease-out-soft"
+        class="h-full rounded-full bg-primary-ink motion-safe:transition-transform duration-300 ease-out-soft"
         style={`transform: translateX(-${100 - percentage}%)`}
       ></div>
     {/if}

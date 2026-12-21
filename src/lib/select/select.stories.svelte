@@ -34,7 +34,7 @@
 
 {#snippet chevron()}
   <svg
-    class="size-5 text-muted-foreground"
+    class="ml-auto size-5 text-muted-foreground"
     viewBox="0 0 20 20"
     fill="none"
     stroke="currentColor"
@@ -127,7 +127,7 @@
     <Select.Root type="single" items={items} value={selectedHabitat}>
       <Select.Trigger aria-label="Select habitat">
         <Select.Value placeholder="Select habitat" />
-        <span class="ml-auto">{@render chevron()}</span>
+        {@render chevron()}
       </Select.Trigger>
       {@render menuContent()}
     </Select.Root>
@@ -139,7 +139,7 @@
     <Select.Root type="multiple" items={items} value={selectedSeasons}>
       <Select.Trigger aria-label="Select seasons">
         <Select.Value placeholder="Select seasons" />
-        <span class="ml-auto">{@render chevron()}</span>
+        {@render chevron()}
       </Select.Trigger>
       {@render menuContent()}
     </Select.Root>
@@ -151,7 +151,7 @@
     <Select.Root type="single" items={items} disabled>
       <Select.Trigger aria-label="Disabled select">
         <Select.Value placeholder="Unavailable" />
-        <span class="ml-auto">{@render chevron()}</span>
+        {@render chevron()}
       </Select.Trigger>
     </Select.Root>
   </div>

@@ -5,7 +5,7 @@
   import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "z-50 min-w-44 overflow-hidden rounded-lg border-2 border-border bg-surface text-foreground shadow-lg outline-none origin-(--bits-floating-transform-origin)",
+    base: "z-50 min-w-44 overflow-hidden rounded-lg border border-border bg-surface text-foreground shadow-lg outline-none origin-(--bits-floating-transform-origin)",
   })
 
   export type Props = ComponentProps<typeof DropdownMenu.SubContent>

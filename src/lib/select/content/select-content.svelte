@@ -5,7 +5,7 @@
   import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "z-50 max-h-[var(--bits-select-content-available-height)] min-w-[var(--bits-select-anchor-width)] overflow-hidden rounded-lg border-2 border-border bg-surface p-0 text-foreground shadow-lg outline-none origin-(--bits-floating-transform-origin)",
+    base: "z-50 max-h-[var(--bits-select-content-available-height)] min-w-[var(--bits-select-anchor-width)] overflow-hidden rounded-lg border border-border bg-surface p-0 text-foreground shadow-lg outline-none origin-(--bits-floating-transform-origin)",
   })
 
   export type Props = ComponentProps<typeof Select.Content>

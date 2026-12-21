@@ -5,7 +5,7 @@
   import { pop } from "../../internal/motion.js"
 
   export const variants = cva({
-    base: "rounded-xl border-2 border-border bg-surface p-2 text-foreground shadow-lg",
+    base: "rounded-xl border border-border bg-surface p-2 text-foreground shadow-lg",
   })
 
   export type Props = ComponentProps<typeof DatePicker.ContentStatic>
